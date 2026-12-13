@@ -35,6 +35,7 @@ def workbench(wb, trial):
     <h3>%s <span class="src">%s</span></h3>
     <div class="sub">%s · %s · %s star · %s</div>
     <p>%s</p>
+    <div class="wb-flow">%s<div class="src" style="margin-top:-6px">机制示意：客户端 → 推理 → 智能体 → 审查 → 产物</div></div>
     <div class="wb-scores">
       <div>业务适配<b>%.1f</b><span class="bar"><i style="width:%.0f%%"></i></span></div>
       <div>本地/远端<b>%.1f</b><span class="bar"><i style="width:%.0f%%"></i></span></div>
@@ -58,6 +59,7 @@ def workbench(wb, trial):
 </article>""" % (
             esc(it["id"]), it["rank"], esc(it["name"]), esc(it["repo"]), esc(it["version"]),
             esc(it["released"]), format(it["stars"], ","), esc(it["license"]), esc(it["role"]),
+            flow_svg(it["flow"], "f-" + it["id"]),
             s["fit"], s["fit"] * 10, s["localremote"], s["localremote"] * 10,
             s["tracking"], s["tracking"] * 10, s["maint"], s["maint"] * 10,
             ev, esc(it["try_cmd"]), esc(it["try_pass"]), esc(it["verified"]),
@@ -95,6 +97,20 @@ def workbench(wb, trial):
 </div></section>
 
 <section class="section"><div class="wrap">
+  <div class="sec-head rv"><div><div class="kicker">先分清三种模式</div><h2>手动切、按任务选、<br>多智能体协作</h2></div>
+  <p>这三件事经常被混成一句「支持多模型多智能体」。它们的成本、可观测性和失败方式完全不同，选型时先确认你要哪一种。</p></div>
+  <div class="table-wrap rv"><table class="t-modes">
+    <thead><tr><th>模式</th><th>谁在做（本项目中的例子）</th><th>判断依据</th><th>主要风险</th></tr></thead>
+    <tbody>
+      <tr><td><b>手动切换</b></td><td>Cherry Studio、Open WebUI、Jan、Chatbox</td><td>同一个界面列出本地与远端模型，由人选择</td><td>人会偷懒：难例也用便宜模型；切换没有记录</td></tr>
+      <tr><td><b>按任务自动选</b></td><td>AgentScope 的 ModelRouter、Mastra 的 model routing、Agno 的 Team 路由、Dify 的节点级模型</td><td>按角色、步骤或单次回复的难度路由</td><td>路由理由不可见时，出错无法归因；成本会悄悄上升</td></tr>
+      <tr><td><b>多智能体协作</b></td><td>DeerFlow（coordinator → planner/researcher/coder）、Orca（机队）、OpenHands（多会话 + automation）、AgentScope TeamPipeline</td><td>任务被拆给不同角色的 agent，结果汇总或交回人</td><td>交接丢上下文；并行改同一份文件；责任边界模糊</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small mt-2">本站的试跑用的是第三种的最小版本：解析员 → 审查员。结果见下方「试跑记录」：工具式 handoff 被 7B 模型短路，改成显式两段才稳定。</p>
+</div></section>
+
+<section class="section"><div class="wrap">
   <div class="sec-head rv"><div><div class="kicker">排名总表</div><h2>20 个，按加权总分</h2></div>
   <p>版本与发布日期取自 GitHub release（核验日）。「实测通过」只有一项：OpenAI Agents SDK 用本机 Ollama 跑通了显式两段编排；其余为源码/文档可见。</p></div>
   <div class="table-wrap rv"><table>
@@ -102,10 +118,14 @@ def workbench(wb, trial):
     <tbody>%s</tbody>
   </table></div>
   <p class="small mt-2">未入选但值得知道：<ul class="small">%s</ul></p>
+  <figure class="rv mt-4" style="margin-left:0;margin-right:0">
+    <img src="assets/img/oh-ui.jpg" alt="OpenHands Automations 界面：左侧是会话列表，右侧是自动化的运行与调度" style="width:100%%;border:1px solid var(--line)" loading="lazy">
+    <figcaption class="src mt-1">真实界面：OpenHands 的 Automations 页。左侧会话按最近活动排序（1s / 6h / 18h），右侧是 Active 与 Inactive 的自动化，每个都标了触发方式（Weekdays at 09:00 / Runs on every push）和 Run now。来源：OpenHands README 官方截图（assets.openhands.dev），2026-12-13 抓取。界面为英文。</figcaption>
+  </figure>
 </div></section>
 
 <section class="section"><div class="wrap">
-  <div class="sec-head rv"><div><div class="kicker">逐项图解</div><h2>每个项目，一条自己的链路</h2></div>
+  <div class="sec-head rv"><div><div class="kicker">逐项图解</div><h2>每个项目，<br>一条自己的链路</h2></div>
   <p>图是机制示意，不是界面截图：五段分别是客户端、推理位置、智能体交接、审查点、产物与恢复。下面的事实按「客户端在哪跑、推理在哪发生、智能体怎么交接、数据存在哪」四项核对。</p></div>
   %s
 </div></section>
@@ -293,13 +313,13 @@ def judge():
   <div class="sec-head rv"><div><div class="kicker">分层</div><h2>四档，四种用法</h2></div>
   <p>薪资越高，AI 承担的「执行」越少，「反证与推演」越多；人守住目标函数与风险底线。下表是角色差异，不是能力鄙视链。</p></div>
   <div class="rv">%s</div>
-  <div class="table-wrap mt-3 rv"><table>
+  <div class="table-wrap mt-3 rv"><table class="t-modes">
     <thead><tr><th>年包</th><th>AI 的角色</th><th>人的核心工作</th><th>典型失效</th></tr></thead>
     <tbody>%s</tbody></table></div>
 </div></section>
 
 <section class="section dark"><div class="wrap">
-  <div class="sec-head rv"><div><div class="kicker">七问</div><h2>用同一个问题链，拆这座图谱</h2></div>
+  <div class="sec-head rv"><div><div class="kicker">七问</div><h2>用同一套问题，<br>拆这座图谱</h2></div>
   <p>问题本身比答案重要。下面是这套问题在本项目上的实际答案，可以直接换成你的项目再问一遍。</p></div>
   <div class="timeline rv">%s</div>
 </div></section>

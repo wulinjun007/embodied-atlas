@@ -89,25 +89,42 @@ def foot():
 </body></html>""" % "".join('<li><a href="%s">%s</a></li>' % (h, t) for h, t in NAV)
 
 
-def flow_svg(labels, uid, w=880, h=158):
+def _wrap(text, max_em):
+    """Greedy wrap by visual width: CJK ~1em, latin ~0.55em."""
+    out, cur, w = [], "", 0.0
+    for ch in text:
+        cw = 1.0 if ord(ch) > 0x2E80 else 0.55
+        if w + cw > max_em and cur:
+            out.append(cur)
+            cur, w = "", 0.0
+        cur += ch
+        w += cw
+    if cur:
+        out.append(cur)
+    return out
+
+
+def flow_svg(labels, uid, w=880, h=176):
     """Five-stage flow: client -> model -> agents -> review -> artifact."""
     n = len(labels)
-    gap = 16
+    gap = 14
     bw = (w - gap * (n - 1)) / n
-    bh = 66
-    top = 52
+    bh = 92
+    top = 46
     parts = []
     heads = ["客户端", "推理", "智能体", "审查", "产物 / 恢复"]
     for i in range(n):
         x = i * (bw + gap)
         parts.append('<rect class="dg-box%s" x="%.1f" y="%d" width="%.1f" height="%d" rx="3"/>' % (
             " dg-box-accent" if i == 2 else "", x, top, bw - 2, bh))
-        parts.append('<text class="dg-label" x="%.1f" y="34">%s</text>' % (x, esc(heads[i] if i < len(heads) else "")))
-        lines = str(labels[i]).split("\n")
-        for j, ln in enumerate(lines[:3]):
+        parts.append('<text class="dg-label" x="%.1f" y="32">%s</text>' % (x, esc(heads[i] if i < len(heads) else "")))
+        lines = []
+        for seg in str(labels[i]).split("\n"):
+            lines.extend(_wrap(seg, (bw - 18) / 11.5))
+        for j, ln in enumerate(lines[:4]):
             cls = "dg-node-title" if j == 0 else "dg-node-sub"
             parts.append('<text class="%s" x="%.1f" y="%d">%s</text>' % (
-                cls, x + 9, top + 22 + j * 15, esc(ln[:20])))
+                cls, x + 9, top + 20 + j * 15, esc(ln)))
         if i < n - 1:
             ax = x + bw - 2
             ay = top + bh / 2

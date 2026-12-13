@@ -407,3 +407,9 @@ html.js-reveal .rv.is-in { opacity: 1; transform: none; }
 .nav a:focus-visible, .chip:focus-visible, .entity:focus-visible, .video:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 3px;
 }
+
+.wb-flow { margin: 14px 0 10px; }
+.wb-flow svg { max-width: 100%; }
+
+
+.t-modes td:first-child { white-space: nowrap; }
