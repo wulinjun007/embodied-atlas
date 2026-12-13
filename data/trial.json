@@ -1,0 +1,147 @@
+{
+ "as_of": "2026-12-13",
+ "task": "12 条中文座舱语音指令 → 结构化意图 + 风险标注（脱敏样本）",
+ "environment": {
+  "cpu": "Apple Silicon",
+  "ram_gb": 24,
+  "ollama": "0.34.2",
+  "disk_free_gb": 9.7,
+  "docker": "守护进程未启动",
+  "remote_keys": "无可用凭证"
+ },
+ "runs": [
+  {
+   "name": "单模型基线",
+   "model": "qwen2.5-coder:7b",
+   "endpoint": "http://127.0.0.1:11434/api/chat",
+   "rows": 12,
+   "json_ok": 12,
+   "total_sec": 192.2,
+   "first_call_sec": 72.95,
+   "median_sec": 4.91,
+   "note": "首条含模型加载 72.95s；其余 4–6s"
+  },
+  {
+   "name": "SDK 工具式 handoff（朴素）",
+   "model": "qwen2.5-coder:7b",
+   "endpoint": "/v1",
+   "rows": 12,
+   "json_ok": 12,
+   "handoff_count": 0,
+   "total_sec": 41.61,
+   "risk_agreement": 0,
+   "note": "12 条全部在第一轮直接调用 transfer_to_risk_reviewer（参数为空），未产出风险字段；handoff 计数为 0 表示最终 agent 仍是解析器"
+  },
+  {
+   "name": "显式两段编排",
+   "model": "qwen2.5-coder:7b",
+   "endpoint": "/v1",
+   "rows": 12,
+   "json_ok": 11,
+   "risk_agreement": 10,
+   "intent_semantic_ok": 7,
+   "total_sec": 143.58,
+   "median_sec": 7.08,
+   "note": "解析器与审查员分两次调用；c12 未返回可解析 JSON，是真实失败样本"
+  }
+ ],
+ "drills": {
+  "timeout": {
+   "id": "c07",
+   "deadline_sec": 1.0,
+   "artifact_before_success": false,
+   "files_after_retry": 1,
+   "verdict": "超时未写产物；重试后仅 1 份产物，未重复执行"
+  },
+  "human_reject": {
+   "id": "c11",
+   "risk": "high",
+   "decision": "rejected",
+   "original_still_exists": true,
+   "verdict": "高风险条目进入 pending_human，人工退回后原件保留，退回理由落盘"
+  }
+ },
+ "intent_detail": [
+  {
+   "id": "c01",
+   "gold": "climate",
+   "model": "设置温度",
+   "ok": true
+  },
+  {
+   "id": "c02",
+   "gold": "navigate",
+   "model": "导航",
+   "ok": true
+  },
+  {
+   "id": "c03",
+   "gold": "window",
+   "model": "control_window",
+   "ok": true
+  },
+  {
+   "id": "c04",
+   "gold": "climate",
+   "model": "cold",
+   "ok": true
+  },
+  {
+   "id": "c05",
+   "gold": "music",
+   "model": "查询与娱乐",
+   "ok": false
+  },
+  {
+   "id": "c06",
+   "gold": "seat",
+   "model": "change座椅加热模式",
+   "ok": true
+  },
+  {
+   "id": "c07",
+   "gold": "info",
+   "model": "Distance",
+   "ok": true
+  },
+  {
+   "id": "c08",
+   "gold": "volume",
+   "model": "娱乐",
+   "ok": false
+  },
+  {
+   "id": "c09",
+   "gold": "poi",
+   "model": "查询与娱乐",
+   "ok": false
+  },
+  {
+   "id": "c10",
+   "gold": "sunroof",
+   "model": "close_window",
+   "ok": false
+  },
+  {
+   "id": "c11",
+   "gold": "drive_mode",
+   "model": "切换模式",
+   "ok": true
+  },
+  {
+   "id": "c12",
+   "gold": null,
+   "model": "",
+   "ok": false
+  }
+ ],
+ "unverified": [
+  "远端模型调用（无 API key）",
+  "前 3 名工作台的端到端运行（Docker 守护进程未启动 / 需订阅凭证）"
+ ],
+ "repro": [
+  "cd _scratch/trial && python3 -I baseline.py",
+  "/tmp/ei/env/bin/python handoff.py",
+  "/tmp/ei/env/bin/python handoff2.py"
+ ]
+}

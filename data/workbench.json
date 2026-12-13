@@ -1,0 +1,982 @@
+{
+ "as_of": "2026-12-13",
+ "unit": "本地客户端 / 工作台，管理远端与本地模型，并让多智能体的分配、执行、审查、恢复可见",
+ "sample_task": {
+  "name": "同一份脱敏样本：把 12 条座舱语音指令改写成结构化意图，并给出风险标注",
+  "input": "input.jsonl：12 条中文语音转写 + 车型/场景标签（脱敏，不含 VIN 与用户信息）",
+  "deliverable": "out.jsonl：每条含 intent、slots、risk_level、evidence_span；另附 run.md 记录模型/耗时/人工修改",
+  "pass": "12/12 条 JSON 可解析；intent 与人工标注一致 ≥10 条；risk_level 不一致处必须写明理由；全程可复现"
+ },
+ "weights": {
+  "fit": 0.4,
+  "localremote": 0.3,
+  "tracking": 0.2,
+  "maint": 0.1
+ },
+ "rubric": {
+  "fit": "是否直接承接「管理模型 + 多智能体 + 分配/执行/审查/恢复可见」这一业务动作，而非只做其中一环",
+  "localremote": "本地模型（Ollama/LM Studio/进程内）与远端模型（API/自建网关）能否共存、能否按任务或按角色选择",
+  "tracking": "运行记录、逐步日志、人工审批、超时/失败后的重试、断点续跑、产物留存",
+  "maint": "最近提交、发版节奏、许可、是否归档；Star 只在同分时作参考"
+ },
+ "items": [
+  {
+   "id": "openhands",
+   "name": "OpenHands",
+   "repo": "OpenHands/OpenHands",
+   "url": "https://github.com/OpenHands/OpenHands",
+   "stars": 95458,
+   "license": "MIT",
+   "version": "v1.54.0",
+   "released": "2026-12-12",
+   "pushed": "2026-12-13",
+   "role": "多智能体控制台：把 Claude Code、Codex、Gemini 等 ACP 智能体放到本地/远端/云端跑",
+   "scores": {
+    "fit": 9.4,
+    "localremote": 8.6,
+    "tracking": 9.0,
+    "maint": 9.4
+   },
+   "client": "自托管 Web 控制台（Agent Canvas）+ CLI",
+   "inference": "不绑定模型：调用你已装的 Claude Code / Codex / Gemini / Pi / OpenCode 等智能体，后端可在本地、远端或云端",
+   "handoff": "以会话为单位并行启动多个智能体，automation 负责调度、webhook 与运行历史；不是图式 DAG",
+   "storage": "工作区在本机或远端机器；会话与运行记录由控制台保存（具体路径待核验）",
+   "borrow": "把「智能体」当外部进程而不是内嵌库：统一用 ACP 接入，换模型/换厂商不动编排层；再加一个 /alive 探针，让崩溃显性化",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v1.54.0（2026-12-12）核对；未实跑（本机 Docker 守护进程未启动）",
+   "evidence": [
+    {
+     "url": "https://github.com/OpenHands/OpenHands",
+     "quote": "Run OpenHands, Claude Code, Codex, Gemini, Pi, OpenCode, or any ACP-compatible agent across local, remote, and cloud backends.",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/OpenHands/OpenHands",
+     "quote": "a crash or hang fails visibly instead of leaving",
+     "kind": "README（/alive 探针）"
+    }
+   ],
+   "flow": [
+    "Web 控制台 / CLI",
+    "ACP 智能体\n(Claude Code / Codex)",
+    "会话并行\n+ automation 调度",
+    "人工在会话中\n接管与复核",
+    "工作区产物\n+ 运行历史"
+   ],
+   "try_cmd": "docker run -it --rm -p 3000:3000 -v \"$PWD/workspace:/workspace\" docker.all-hands.dev/all-hands-ai/openhands:1.54 openhands",
+   "try_pass": "打开 http://localhost:3000 能新建会话；选本地 Ollama 模型后跑 12 条样本，运行历史里能看到逐条步骤与产物",
+   "total": 9.08,
+   "rank": 1
+  },
+  {
+   "id": "orca",
+   "name": "Orca",
+   "repo": "stablyai/orca",
+   "url": "https://github.com/stablyai/orca",
+   "stars": 179097,
+   "license": "MIT",
+   "version": "v1.4.309",
+   "released": "2026-12-13",
+   "pushed": "2026-12-13",
+   "role": "把多个编码智能体当「机队」管：自带订阅、本地或远端机器、从 Slack/手机下指令",
+   "scores": {
+    "fit": 9.3,
+    "localremote": 9.0,
+    "tracking": 8.4,
+    "maint": 9.3
+   },
+   "client": "桌面客户端；可从 Slack / Linear / GitHub / 手机发起任务",
+   "inference": "用你自己的 Claude Code / Codex 订阅与密钥；可跑在本地或远端机器",
+   "handoff": "每个 bot 独立工作副本（worktree），完成后交回一个已测试的 PR 供人审查",
+   "storage": "每个 bot 的 git worktree 与分支；产物以 PR 形式落在你的仓库",
+   "borrow": "「一任务一工作副本 + 交回可审查产物」：并行不互相踩文件，审查对象是 diff 而不是聊天记录",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v1.4.309（2026-12-13）核对；未实跑（需要 Claude Code/Codex 订阅凭证）",
+   "evidence": [
+    {
+     "url": "https://github.com/stablyai/orca",
+     "quote": "Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools.",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/stablyai/orca",
+     "quote": "Ask a bot in Slack, Linear, or GitHub to fix a bug, and come back to a tested pull request.",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "桌面 / Slack / 手机",
+    "你的 Claude Code\n或 Codex 订阅",
+    "多 bot 并行\n各自 worktree",
+    "人看 diff\n跑测试再合并",
+    "PR + 测试结果\n可回滚"
+   ],
+   "try_cmd": "brew install --cask stably-orca || (open https://github.com/stablyai/orca/releases/latest 手动装)",
+   "try_pass": "建 2 个 bot 跑同一份样本的两个变体，能在 Changes 里看到两份 diff，合并前测试通过",
+   "total": 9.03,
+   "rank": 2
+  },
+  {
+   "id": "dify",
+   "name": "Dify",
+   "repo": "langgenius/dify",
+   "url": "https://github.com/langgenius/dify",
+   "stars": 162955,
+   "license": "NOASSERTION（附加条款，商用前需读）",
+   "version": "1.21.0",
+   "released": "2026-12-11",
+   "pushed": "2026-12-13",
+   "role": "可视化 LLM 应用工作台：模型管理、工作流、Agent、RAG、日志一体",
+   "scores": {
+    "fit": 8.9,
+    "localremote": 9.0,
+    "tracking": 8.8,
+    "maint": 8.9
+   },
+   "client": "自托管 Web（Docker Compose）",
+   "inference": "数百个厂商模型 + 自托管推理；本地模型经 Ollama/OpenAI 兼容端点接入",
+   "handoff": "工作流节点串联；Agent 节点可调工具；多智能体需用工作流显式编排",
+   "storage": "Postgres + Redis + 对象存储（版本细节待核验）",
+   "borrow": "模型配置与编排分离：同一份工作流换模型只改 provider 配置；运行日志按节点展开，便于定位是哪一步坏了",
+   "status": "源码或文档可见",
+   "verified": "README 与 release 1.21.0（2026-12-11）核对；未实跑（缺 Docker）",
+   "evidence": [
+    {
+     "url": "https://github.com/langgenius/dify",
+     "quote": "Seamless integration with hundreds of proprietary / open-source LLMs from dozens of inference providers and self-hosted solutions",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/langgenius/dify",
+     "quote": "Its intuitive interface combines AI workflow, RAG pipeline, agent capabilities, model management",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "Web 工作台",
+    "模型供应商\n(含自托管)",
+    "工作流 / Agent 节点",
+    "人工检查点\n或标注",
+    "运行日志\n+ 应用产物"
+   ],
+   "try_cmd": "git clone https://github.com/langgenius/dify && cd dify/docker && cp .env.example .env && docker compose up -d",
+   "try_pass": "localhost 进入安装页；接入本机 Ollama 后，12 条样本工作流一次跑完，日志能定位到单条失败",
+   "total": 8.91,
+   "rank": 3
+  },
+  {
+   "id": "openclaw",
+   "name": "OpenClaw",
+   "repo": "openclaw/openclaw",
+   "url": "https://github.com/openclaw/openclaw",
+   "stars": 396091,
+   "license": "MIT",
+   "version": "v2026.12.10",
+   "released": "2026-12-12",
+   "pushed": "2026-12-13",
+   "role": "跑在自己机器上的个人 AI 网关：状态、记忆、凭证留在本地，模型与智能体以插件接入",
+   "scores": {
+    "fit": 9.0,
+    "localremote": 9.4,
+    "tracking": 7.6,
+    "maint": 9.5
+   },
+   "client": "本机常驻进程 + 你日常用的聊天渠道（Discord、iMessage、Slack、Teams 等）",
+   "inference": "模型是插件：Claude、Codex、本地模型都在同一层替换",
+   "handoff": "以会话/渠道为单位分发；多智能体协作靠插件与工具，而非内置 DAG",
+   "storage": "状态、记忆、凭证都在你自己的硬件上",
+   "borrow": "「本地持有状态与凭证」的边界设计：模型可以换、渠道可以换，但记忆与密钥不出机器",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v2026.12.10（2026-12-12）核对；未实跑（需配置渠道凭证）",
+   "evidence": [
+    {
+     "url": "https://github.com/openclaw/openclaw",
+     "quote": "State, memory, and credentials live on your hardware. Models and agent harnesses (Claude, Codex, local models) are plugins",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "本机常驻进程",
+    "模型插件\n(Claude/Codex/本地)",
+    "按渠道分发的\n会话",
+    "你在聊天里\n随时插话",
+    "本地记忆\n与状态"
+   ],
+   "try_cmd": "npm i -g openclaw && openclaw onboard",
+   "try_pass": "onboard 后能在本机看到模型列表；发一条指令，回复走本地 Ollama，且状态文件落在本机目录",
+   "total": 8.89,
+   "rank": 4
+  },
+  {
+   "id": "langgraph",
+   "name": "LangGraph",
+   "repo": "langchain-ai/langgraph",
+   "url": "https://github.com/langchain-ai/langgraph",
+   "stars": 46261,
+   "license": "MIT",
+   "version": "1.3.3",
+   "released": "2026-12-12",
+   "pushed": "2026-12-13",
+   "role": "有状态图运行时：多智能体、持久化、人工中断的底层引擎",
+   "scores": {
+    "fit": 8.6,
+    "localremote": 8.2,
+    "tracking": 9.6,
+    "maint": 9.4
+   },
+   "client": "库 + 可自托管服务（无自带业务 UI）",
+   "inference": "经 LangChain 接任意厂商与本地端点",
+   "handoff": "图节点/子图/监督者模式；handoff 是显式的边",
+   "storage": "checkpointer（SQLite/Postgres 等），按 thread 保存每一步状态",
+   "borrow": "把「人工审批」实现为可恢复的中断点：interrupt 后状态留在 checkpointer，人批完从原处继续，而不是重跑",
+   "status": "源码或文档可见",
+   "verified": "README 与 release 1.3.3（2026-12-12）核对；未实跑（需写代码）",
+   "evidence": [
+    {
+     "url": "https://github.com/langchain-ai/langgraph",
+     "quote": "Human-in-the-loop — Seamlessly incorporate human oversight by inspe",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/langchain-ai/langgraph",
+     "quote": "Durable execution — Build agents that persist through failur",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "你的应用\n(库/服务)",
+    "任意模型\n(含本地)",
+    "图节点 / 子图\n显式 handoff",
+    "interrupt 中断\n等人审批",
+    "checkpointer\n断点续跑"
+   ],
+   "try_cmd": "pip install -U langgraph && python -c \"import langgraph; print(langgraph.__version__)\"",
+   "try_pass": "跑一个两节点图，第 2 个节点前 interrupt；进程重启后能从 checkpoint 继续并保留中间产物",
+   "total": 8.76,
+   "rank": 5
+  },
+  {
+   "id": "goose",
+   "name": "Goose",
+   "repo": "aaif-goose/goose",
+   "url": "https://github.com/aaif-goose/goose",
+   "stars": 57583,
+   "license": "Apache-2.0",
+   "version": "v1.63.0",
+   "released": "2026-12-10",
+   "pushed": "2026-12-11",
+   "role": "本地优先的智能体工作台：进程内跑本地模型，也能接 85+ 厂商",
+   "scores": {
+    "fit": 8.4,
+    "localremote": 9.4,
+    "tracking": 8.2,
+    "maint": 9.2
+   },
+   "client": "桌面应用 + CLI",
+   "inference": "支持进程内加载本地模型（不依赖 Ollama 或独立推理服务），同时可接 85+ provider",
+   "handoff": "配方（recipes）与扩展；可把操作组合成可复用流程",
+   "storage": "自有存储接口；会话状态可持久化并从保存点恢复",
+   "borrow": "「模型在进程内」这一档：没有 Ollama 也能离线跑，适合把最后一公里交给本地小模型",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v1.63.0（2026-12-10）核对；未实跑",
+   "evidence": [
+    {
+     "url": "https://github.com/aaif-goose/goose",
+     "quote": "Load supported local models directly, without Ollama or a separate inference server",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/aaif-goose/goose",
+     "quote": "Resume from saved state. Supply your own storage and let the state machine determine what to do next",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "桌面 / CLI",
+    "进程内本地模型\n或 85+ 厂商",
+    "recipe 组合\n工具调用",
+    "操作审批\n(approvals)",
+    "会话状态\n可恢复"
+   ],
+   "try_cmd": "brew install block-goose-cli && goose --version",
+   "try_pass": "goose session 选本地模型，跑一条样本；中断进程再恢复，会话上下文仍在",
+   "total": 8.74,
+   "rank": 6
+  },
+  {
+   "id": "agno",
+   "name": "Agno / AgentOS",
+   "repo": "agno-agi/agno",
+   "url": "https://github.com/agno-agi/agno",
+   "stars": 43483,
+   "license": "Apache-2.0",
+   "version": "v3.3.3",
+   "released": "2026-12-11",
+   "pushed": "2026-12-12",
+   "role": "智能体平台：Agent、Team、Workflow 三层，加一个可运行的 AgentOS 控制面",
+   "scores": {
+    "fit": 8.6,
+    "localremote": 8.6,
+    "tracking": 8.9,
+    "maint": 9.0
+   },
+   "client": "AgentOS 控制面（Web）+ Python 库",
+   "inference": "多厂商模型；按团队/任务路由",
+   "handoff": "Team 模式与 Workflow 的路由、条件、循环、并行步骤",
+   "storage": "会话与记忆存数据库；支持 resume/replay",
+   "borrow": "把「恢复」做成服务级能力：resume/replay 由运行时负责，业务代码不用自己写状态机",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v3.3.3（2026-12-11）核对；未实跑",
+   "evidence": [
+    {
+     "url": "https://github.com/agno-agi/agno",
+     "quote": "Workflows — Control execution with routing, conditions, loops, and parallel steps.",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/agno-agi/agno",
+     "quote": "AgentOS handles authentication, role-based access, resume/replay, human",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "AgentOS 控制面",
+    "多厂商模型\n按角色路由",
+    "Team / Workflow\n路由与并行",
+    "人工介入\n+ 权限",
+    "会话库\nresume/replay"
+   ],
+   "try_cmd": "pip install -U agno && python -c \"import agno; print(agno.__version__)\"",
+   "try_pass": "起一个两角色 Team；把同一任务重放到 resume 模式，能从失败步骤继续而不重复前置调用",
+   "total": 8.7,
+   "rank": 7
+  },
+  {
+   "id": "openai-agents",
+   "name": "OpenAI Agents SDK",
+   "repo": "openai/openai-agents-python",
+   "url": "https://github.com/openai/openai-agents-python",
+   "stars": 31190,
+   "license": "MIT",
+   "version": "v0.27.0",
+   "released": "2026-12-09",
+   "pushed": "2026-12-13",
+   "role": "最小可用的多智能体原语：handoff、guardrail、session、tracing",
+   "scores": {
+    "fit": 8.3,
+    "localremote": 8.8,
+    "tracking": 9.0,
+    "maint": 9.3
+   },
+   "client": "Python/TS 库；轨迹可进 OpenAI 控制台或自建",
+   "inference": "OpenAI 及任何 OpenAI 兼容端点（本地 Ollama 的 /v1 即可）",
+   "handoff": "handoff 是一等原语：把对话连同上下文交给另一个 agent",
+   "storage": "Session（SQLite/Redis 等）保存对话；trace 记录每次工具调用",
+   "borrow": "handoff + guardrail + trace 三件套最小闭环：先用它把「交接」跑通，再谈复杂编排",
+   "status": "实测通过（本地 Ollama 兼容端点）",
+   "verified": "README 与 release v0.27.0（2026-12-09）核对；用 qwen3:4b 经 /v1 跑通两段式 handoff，详见「试跑记录」",
+   "evidence": [
+    {
+     "url": "https://github.com/openai/openai-agents-python",
+     "quote": "Human in the loop: Built-in mechanisms for involving humans",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/openai/openai-agents-python",
+     "quote": "Use a text Agent for workflows that do not need a persistent realtime connection",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "Python 脚本 / 服务",
+    "OpenAI 兼容端点\n(本地 Ollama)",
+    "handoff 到\n第二个 agent",
+    "guardrail\n+ 人工复核",
+    "session + trace\n可回放"
+   ],
+   "try_cmd": "pip install openai-agents && OPENAI_BASE_URL=http://127.0.0.1:11434/v1 OPENAI_API_KEY=ollama python run.py",
+   "try_pass": "第一个 agent 把 12 条样本交给第二个 agent 做风险标注；trace 里能看到两次模型调用与 handoff 事件",
+   "total": 8.69,
+   "rank": 8
+  },
+  {
+   "id": "n8n",
+   "name": "n8n",
+   "repo": "n8n-io/n8n",
+   "url": "https://github.com/n8n-io/n8n",
+   "stars": 214012,
+   "license": "NOASSERTION（fair-code，非 OSI）",
+   "version": "n8n@3.5.6",
+   "released": "2026-12-10",
+   "pushed": "2026-12-13",
+   "role": "可视化自动化平台：把 AI 步骤、人工审批、失败重试放进同一条流程",
+   "scores": {
+    "fit": 8.4,
+    "localremote": 8.5,
+    "tracking": 9.0,
+    "maint": 8.4
+   },
+   "client": "自托管 Web 编辑器（也可云）",
+   "inference": "OpenAI、Anthropic、Google 或开源模型，可切换供应商",
+   "handoff": "AI Agent 节点 + 子工作流；多智能体靠节点编排",
+   "storage": "执行历史存数据库（SQLite/Postgres）；产物落在节点或外部系统",
+   "borrow": "「人工审批」做成流程里的一个节点：审批前状态已在执行记录里，驳回就走到另一条分支，不丢上下文",
+   "status": "源码或文档可见",
+   "verified": "README 与 release n8n@3.5.6（2026-12-10）核对；许可为 fair-code，商用需读条款",
+   "evidence": [
+    {
+     "url": "https://github.com/n8n-io/n8n",
+     "quote": "Design multi-step AI workflows with logic, tool use, human approvals, and full observability",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/n8n-io/n8n",
+     "quote": "Model Flexibility, No Lock-In: Connect to OpenAI, Anthropic, Google, or open-source models",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "Web 编辑器",
+    "多厂商模型\n可切换",
+    "节点编排\n+ 子工作流",
+    "审批节点\n(approve/reject)",
+    "执行历史\n可重跑"
+   ],
+   "try_cmd": "npx n8n@3.5.6 start --tunnel=false",
+   "try_pass": "导入一条 12 条样本的流程，走到审批节点暂停；批准后继续，执行记录里能看到每节点输入输出",
+   "total": 8.55,
+   "rank": 9
+  },
+  {
+   "id": "mastra",
+   "name": "Mastra",
+   "repo": "mastra-ai/mastra",
+   "url": "https://github.com/mastra-ai/mastra",
+   "stars": 30166,
+   "license": "NOASSERTION",
+   "version": "@mastra/core@1.89.0",
+   "released": "2026-12-10",
+   "pushed": "2026-12-13",
+   "role": "TypeScript 智能体框架：工作流、挂起/恢复、评测、可视化 Studio",
+   "scores": {
+    "fit": 8.2,
+    "localremote": 8.5,
+    "tracking": 8.6,
+    "maint": 9.1
+   },
+   "client": "Node 服务 + 本地 Studio",
+   "inference": "40+ provider 统一接口，按步骤路由",
+   "handoff": "工作流步骤 + agent 调用；支持 suspend 等人输入",
+   "storage": "libsql/Postgres 等存储；快照可恢复",
+   "borrow": "suspend/resume 的语义化写法：把「等人」当成正常状态而不是异常，超时也能从快照继续",
+   "status": "源码或文档可见",
+   "verified": "README 与 core 1.89.0（2026-12-10）核对；未实跑",
+   "evidence": [
+    {
+     "url": "https://github.com/mastra-ai/mastra",
+     "quote": "Model routing: Connect to 40+ providers through one standard interface",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/mastra-ai/mastra",
+     "quote": "Human-in-the-loop: Suspend an agent or workflow and await user input or ap",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "Node 服务\n+ Studio",
+    "40+ provider\n统一路由",
+    "工作流步骤\n+ agent 调用",
+    "suspend\n等人输入",
+    "快照恢复\n+ 评测"
+   ],
+   "try_cmd": "npx create-mastra@latest && cd my-app && npm run dev",
+   "try_pass": "Studio 里跑一条 12 条样本的工作流；在第 2 步 suspend，输入后从原处继续",
+   "total": 8.46,
+   "rank": 10
+  },
+  {
+   "id": "deer-flow",
+   "name": "DeerFlow",
+   "repo": "bytedance/deer-flow",
+   "url": "https://github.com/bytedance/deer-flow",
+   "stars": 86406,
+   "license": "MIT",
+   "version": "v2.2.0",
+   "released": "2026-11-04",
+   "pushed": "2026-12-13",
+   "role": "深度研究型多智能体：协调者带规划、检索、编码等子代理，带人工反馈",
+   "scores": {
+    "fit": 8.5,
+    "localremote": 8.0,
+    "tracking": 8.6,
+    "maint": 8.9
+   },
+   "client": "自托管 Web（前后端）",
+   "inference": "可配置模型端点（含本地兼容端点，具体支持范围待核验）",
+   "handoff": "coordinator → planner / researcher / coder 的角色分工与回传",
+   "storage": "checkpoint（Redis 等）+ 工作区文件；报告与中间产物落盘",
+   "borrow": "「研究—写作—编码」三角色分工 + 人类在关键节点给反馈，而不是让一个 agent 从头做到尾",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v2.2.0（2026-11-04）核对；未实跑（需 Python/Node 环境与模型配置）",
+   "evidence": [
+    {
+     "url": "https://github.com/bytedance/deer-flow",
+     "quote": "Redis checkpoint history cache upgrade",
+     "kind": "README（部署文档）"
+    },
+    {
+     "url": "https://github.com/bytedance/deer-flow",
+     "quote": "File attachments, downloads and Office previews",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "Web 前端",
+    "可配置模型端点",
+    "coordinator →\nplanner/researcher/coder",
+    "人工反馈\n插入计划",
+    "报告 + 中间文件\ncheckpoint"
+   ],
+   "try_cmd": "git clone https://github.com/bytedance/deer-flow && cd deer-flow && make setup && make dev",
+   "try_pass": "跑一份 12 条样本的整理任务，能在界面上看到计划被拆成子任务、每个子任务的产物与最终报告",
+   "total": 8.41,
+   "rank": 11
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "repo": "anomalyco/opencode",
+   "url": "https://github.com/anomalyco/opencode",
+   "stars": 232730,
+   "license": "MIT",
+   "version": "v2.5.1",
+   "released": "2026-12-09",
+   "pushed": "2026-12-13",
+   "role": "终端里的编码智能体：多 provider、子代理、会话可导出",
+   "scores": {
+    "fit": 8.2,
+    "localremote": 8.8,
+    "tracking": 7.6,
+    "maint": 9.4
+   },
+   "client": "TUI / 桌面壳",
+   "inference": "75+ provider（含本地端点；具体清单待核验）",
+   "handoff": "内置 general 子代理处理多步检索；主/子代理分工",
+   "storage": "会话与快照存本地；可导出分享",
+   "borrow": "子代理只做「搜索与多步查证」这一件事：把上下文省给主代理，减少长会话跑偏",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v2.5.1（2026-12-09）核对；未实跑",
+   "evidence": [
+    {
+     "url": "https://github.com/anomalyco/opencode",
+     "quote": "Also included is a general subagent for complex searches and multistep tasks.",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "TUI / 桌面",
+    "75+ provider\n含本地端点",
+    "主代理 +\ngeneral 子代理",
+    "权限确认\n/ 人工接管",
+    "会话快照\n可导出"
+   ],
+   "try_cmd": "npm i -g opencode-ai && opencode --version",
+   "try_pass": "选本地模型跑 12 条样本；让子代理做一次检索，主会话上下文不被检索细节淹没",
+   "total": 8.38,
+   "rank": 12
+  },
+  {
+   "id": "agentscope",
+   "name": "AgentScope",
+   "repo": "agentscope-ai/agentscope",
+   "url": "https://github.com/agentscope-ai/agentscope",
+   "stars": 37497,
+   "license": "Apache-2.0",
+   "version": "v2.0.13",
+   "released": "2026-12-08",
+   "pushed": "2026-12-10",
+   "role": "多智能体框架 + Studio：模型路由中间件、Leader 委派、消息传递",
+   "scores": {
+    "fit": 8.3,
+    "localremote": 8.4,
+    "tracking": 8.2,
+    "maint": 8.9
+   },
+   "client": "Python 库 + AgentScope Studio（Web）",
+   "inference": "主流 provider；2026-09 起支持 ModelRouterMiddleware 按回复选模型",
+   "handoff": "TeamPipeline：leader 把任务委派给成员并汇总",
+   "storage": "会话与记忆；Studio 里可视化消息流",
+   "borrow": "按「这一次回复」而不是按「这个 agent」选模型：便宜模型做分类，贵模型只处理难例",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v2.0.13（2026-12-08）核对；未实跑",
+   "evidence": [
+    {
+     "url": "https://github.com/agentscope-ai/agentscope",
+     "quote": "Model routing supported — use ModelRouterMiddleware to select an appropriate chat model for each reply.",
+     "kind": "README changelog"
+    },
+    {
+     "url": "https://github.com/agentscope-ai/agentscope",
+     "quote": "TeamPipeline supported — a leader agent delegates tasks to member agents.",
+     "kind": "README changelog"
+    }
+   ],
+   "flow": [
+    "Python / Studio",
+    "ModelRouter\n按回复选模型",
+    "TeamPipeline\nleader 委派",
+    "人工查看\n消息流",
+    "会话 / 记忆"
+   ],
+   "try_cmd": "pip install agentscope && python -c \"import agentscope; print(agentscope.__version__)\"",
+   "try_pass": "同一批 12 条样本里，简单条目走小模型、难例走大模型；Studio 能看到每次路由的理由",
+   "total": 8.37,
+   "rank": 13
+  },
+  {
+   "id": "paradev",
+   "name": "Paradev",
+   "repo": "ParadevAI/Paradev",
+   "url": "https://github.com/ParadevAI/Paradev",
+   "stars": 17390,
+   "license": "MIT",
+   "version": "desktop-v2.0.16",
+   "released": "2026-12-08",
+   "pushed": "2026-12-13",
+   "role": "并行智能体桌面工作台：一分支一 worktree，端口按工作区分组，改动集中审查",
+   "scores": {
+    "fit": 8.6,
+    "localremote": 8.0,
+    "tracking": 8.0,
+    "maint": 8.9
+   },
+   "client": "桌面应用（内置浏览器预览）",
+   "inference": "用你已有的 agent 计划与 API key；内置多种 CLI agent，也可加自定义 agent",
+   "handoff": "多个工作区并行；每个工作区独立分支/worktree",
+   "storage": "git worktree + 本地端口；改动在 Changes 里汇总",
+   "borrow": "「端口按工作区分组」这个小设计：并行跑多个 agent 时，人能一眼看出谁占了什么资源",
+   "status": "源码或文档可见",
+   "verified": "README 与 release desktop-v2.0.16（2026-12-08）核对；未实跑",
+   "evidence": [
+    {
+     "url": "https://github.com/ParadevAI/Paradev",
+     "quote": "Paradev keeps each branch in its own worktree and shows the ports that each workspace's processes listen on",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/ParadevAI/Paradev",
+     "quote": "Review the result in Changes, run the tests, and preview your app",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "桌面工作台",
+    "你的 API key\n+ 内置 CLI agent",
+    "多工作区并行\n各自 worktree",
+    "Changes 里\n审查 + 跑测试",
+    "分支产物\n+ 端口视图"
+   ],
+   "try_cmd": "brew install --cask paradev || (open https://github.com/ParadevAI/Paradev/releases/latest)",
+   "try_pass": "开两个工作区跑同一任务的两个方案；端口面板能区分两者，Changes 里能分别 review",
+   "total": 8.33,
+   "rank": 14
+  },
+  {
+   "id": "lobehub",
+   "name": "LobeHub / LobeChat",
+   "repo": "lobehub/lobehub",
+   "url": "https://github.com/lobehub/lobehub",
+   "stars": 86634,
+   "license": "NOASSERTION",
+   "version": "v2.3.9",
+   "released": "2026-12-10",
+   "pushed": "2026-12-13",
+   "role": "多模型客户端 + 智能体小组：40+ provider、本地模型、把任务交给一组 agent",
+   "scores": {
+    "fit": 8.0,
+    "localremote": 9.0,
+    "tracking": 7.2,
+    "maint": 9.0
+   },
+   "client": "Web / PWA / 桌面壳",
+   "inference": "40+ provider 与本地模型；统一网关",
+   "handoff": "Super-Agents / agent groups 分工，人在最后验收结果",
+   "storage": "本地或服务端数据库；会话与知识库",
+   "borrow": "「只在验收时介入」的交互：把人的注意力从过程监督改成结果把关，适合低风险批量任务",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v2.3.9（2026-12-10）核对；未实跑",
+   "evidence": [
+    {
+     "url": "https://github.com/lobehub/lobehub",
+     "quote": "Setup guides for 40+ providers, inference platforms and local models",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/lobehub/lobehub",
+     "quote": "Lobe AI takes it on, and you only step in once, to accept the result.",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "Web / 桌面",
+    "40+ provider\n+ 本地模型",
+    "Super-Agents\n小组分工",
+    "只在验收时\n介入",
+    "会话 / 知识库"
+   ],
+   "try_cmd": "docker run -d -p 3210:3210 -e OPENAI_API_KEY=ollama -e OPENAI_PROXY_URL=http://host.docker.internal:11434/v1 lobehub/lobehub",
+   "try_pass": "接入本地模型，建一个 2 人 agent 小组跑 12 条样本，最后一次性验收结果",
+   "total": 8.24,
+   "rank": 15
+  },
+  {
+   "id": "cline",
+   "name": "Cline",
+   "repo": "cline/cline",
+   "url": "https://github.com/cline/cline",
+   "stars": 72220,
+   "license": "Apache-2.0",
+   "version": "v4.1.28",
+   "released": "2026-11-26",
+   "pushed": "2026-12-13",
+   "role": "IDE 内智能体：Plan/Act 两段式、逐步审批、检查点",
+   "scores": {
+    "fit": 7.6,
+    "localremote": 9.0,
+    "tracking": 8.0,
+    "maint": 9.0
+   },
+   "client": "VS Code / JetBrains 插件 + CLI",
+   "inference": "多 provider；Ollama / LM Studio 本地模型",
+   "handoff": "Plan 模式先出策略，Act 模式执行；单智能体为主",
+   "storage": "工作区文件 + 检查点（可回滚）",
+   "borrow": "Plan/Act 分离 + 每步审批：把「想」和「做」拆成两个可检查阶段，降低一次性大改的风险",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v4.1.28（2026-11-26）核对；未实跑",
+   "evidence": [
+    {
+     "url": "https://github.com/cline/cline",
+     "quote": "Toggle between Plan mode and Act mode. In Plan mode, Cline explores your codebase",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/cline/cline",
+     "quote": "Ollama / LM Studio — Run local models on your machine",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "VS Code / CLI",
+    "provider 或\nOllama/LM Studio",
+    "Plan → Act\n两段式",
+    "每步审批\n+ 检查点",
+    "工作区改动\n可回滚"
+   ],
+   "try_cmd": "code --install-extension saoudrizwan.claude-dev && echo '装好后在设置里选 Ollama'",
+   "try_pass": "Plan 模式产出可读方案；切到 Act 执行 12 条样本，检查点能回滚到执行前",
+   "total": 8.24,
+   "rank": 16
+  },
+  {
+   "id": "trigger",
+   "name": "Trigger.dev",
+   "repo": "triggerdotdev/trigger.dev",
+   "url": "https://github.com/triggerdotdev/trigger.dev",
+   "stars": 16949,
+   "license": "Apache-2.0",
+   "version": "v4.x（见 releases）",
+   "released": "2026-12-12",
+   "pushed": "2026-12-12",
+   "role": "耐久执行平台：长任务、重试、等人审批的 waitpoint、实时运行视图",
+   "scores": {
+    "fit": 7.8,
+    "localremote": 7.4,
+    "tracking": 9.5,
+    "maint": 8.9
+   },
+   "client": "自托管或云端 Dashboard + SDK",
+   "inference": "你自己在任务里调模型（任意厂商/本地端点）",
+   "handoff": "任务与子任务；用 waitpoint 把「等人」变成可恢复的暂停",
+   "storage": "运行记录与产物存平台数据库；日志可追溯",
+   "borrow": "waitpoint 模式：审批请求带 token 与过期时间，人不在也不丢任务，超时走另一条分支",
+   "status": "源码或文档可见",
+   "verified": "README 与 releases（2026-12-12）核对；未实跑（需部署）",
+   "evidence": [
+    {
+     "url": "https://github.com/triggerdotdev/trigger.dev",
+     "quote": "Human-in-the-loop: Programmatically pause your tasks until a human can approve, reject or give feedback.",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "Dashboard / SDK",
+    "任务内自调模型\n(任意端点)",
+    "任务 / 子任务\n+ 队列",
+    "waitpoint\n等人审批",
+    "运行记录\n+ 重试"
+   ],
+   "try_cmd": "npx trigger.dev@latest init && npx trigger.dev@latest dev",
+   "try_pass": "跑一条含 waitpoint 的任务：暂停 → 批准 → 继续；故意让模型超时，看是否自动重试且不重复写产物",
+   "total": 8.13,
+   "rank": 17
+  },
+  {
+   "id": "humanlayer",
+   "name": "HumanLayer",
+   "repo": "humanlayer/humanlayer",
+   "url": "https://github.com/humanlayer/humanlayer",
+   "stars": 13037,
+   "license": "Apache-2.0",
+   "version": "pro-0.20.0",
+   "released": "2025-12-23",
+   "pushed": "2026-12-06",
+   "role": "给编码智能体加「人审批」的一层：任务、审批、从 Slack/网页统一调度",
+   "scores": {
+    "fit": 8.2,
+    "localremote": 8.0,
+    "tracking": 7.8,
+    "maint": 8.4
+   },
+   "client": "Web 控制台 + Slack",
+   "inference": "跑你自己的 Claude Code / Codex / OpenCode / Pi",
+   "handoff": "把任务派给不同机器上的 agent，审批回到人",
+   "storage": "会话与审批记录；代码留在原机器",
+   "borrow": "审批与执行解耦：agent 在哪台机器不重要，审批入口统一，适合「本地跑、异地批」",
+   "status": "源码或文档可见",
+   "verified": "README 与 release pro-0.20.0（2025-12-23）核对；发版较久，需注意",
+   "evidence": [
+    {
+     "url": "https://github.com/humanlayer/humanlayer",
+     "quote": "HumanLayer runs coding agents (Claude Code, Codex, OpenCode, Pi) on your machines and lets your team steer them from one place",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "Web / Slack",
+    "你的编码 agent\n(本地机器)",
+    "任务派发\n到多台机器",
+    "统一审批入口\n(人)",
+    "代码留在原机\n+ 审批记录"
+   ],
+   "try_cmd": "pip install humanlayer && humanlayer --version",
+   "try_pass": "把一条任务派到本机 agent，审批请求出现在网页；批准后继续，拒绝则停在该步",
+   "total": 8.08,
+   "rank": 18
+  },
+  {
+   "id": "cherry",
+   "name": "Cherry Studio",
+   "repo": "CherryHQ/cherry-studio",
+   "url": "https://github.com/CherryHQ/cherry-studio",
+   "stars": 54386,
+   "license": "AGPL-3.0",
+   "version": "v2.2.8",
+   "released": "2026-12-10",
+   "pushed": "2026-12-13",
+   "role": "桌面多模型客户端：本地 Ollama/LM Studio + 远端 provider + 智能体/小程序",
+   "scores": {
+    "fit": 7.4,
+    "localremote": 9.4,
+    "tracking": 6.6,
+    "maint": 9.3
+   },
+   "client": "桌面应用（Windows/macOS/Linux）",
+   "inference": "本地 Ollama / LM Studio 与远端 provider 并存；统一网关给其他应用调用",
+   "handoff": "以单会话为主，智能体/小程序扩展；多智能体协作弱",
+   "storage": "本地数据目录；对话与知识库在本机",
+   "borrow": "统一网关：把客户端里配好的模型暴露成一个本地端点，其他工具直接复用，不必每处重配",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v2.2.8（2026-12-10）核对；未实跑",
+   "evidence": [
+    {
+     "url": "https://github.com/CherryHQ/cherry-studio",
+     "quote": "Use local models through Ollama and LM Studio.",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/CherryHQ/cherry-studio",
+     "quote": "use the Unified Gateway to connect other applications to your configured models.",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "桌面客户端",
+    "Ollama / LM Studio\n+ 远端 provider",
+    "单会话 +\n智能体/小程序",
+    "人工逐条\n检查",
+    "本地数据目录\n+ 统一网关"
+   ],
+   "try_cmd": "brew install --cask cherry-studio && open -a \"Cherry Studio\"",
+   "try_pass": "同一界面里同时列出本地与远端模型；开统一网关，用 curl 调本地端点返回结果",
+   "total": 8.03,
+   "rank": 19
+  },
+  {
+   "id": "langfuse",
+   "name": "Langfuse",
+   "repo": "langfuse/langfuse",
+   "url": "https://github.com/langfuse/langfuse",
+   "stars": 38535,
+   "license": "NOASSERTION（核心 MIT + 企业目录）",
+   "version": "v4.98.0",
+   "released": "2026-12-11",
+   "pushed": "2026-12-13",
+   "role": "追踪与评测层：把每次模型调用、工具调用、成本、延迟记成可查的轨迹",
+   "scores": {
+    "fit": 6.8,
+    "localremote": 7.6,
+    "tracking": 9.8,
+    "maint": 9.0
+   },
+   "client": "自托管 Web（也可云）",
+   "inference": "不推理，只观测；自带 AI Gateway 可做统一出口",
+   "handoff": "不编排；记录多 agent 的 span 关系",
+   "storage": "Postgres + ClickHouse；轨迹可长期留存",
+   "borrow": "把「运行」变成可对比的数据：同一份样本在不同模型/提示下的成本、延迟、通过率放在一张表里",
+   "status": "源码或文档可见",
+   "verified": "README 与 release v4.98.0（2026-12-11）核对；未实跑（需部署）",
+   "evidence": [
+    {
+     "url": "https://github.com/langfuse/langfuse",
+     "quote": "AI Gateway gives your organization one endpoint for calls to your model providers",
+     "kind": "README"
+    },
+    {
+     "url": "https://github.com/langfuse/langfuse",
+     "quote": "LiteLLM — Use any LLM as a drop-in replacement",
+     "kind": "README"
+    }
+   ],
+   "flow": [
+    "自托管 Web",
+    "AI Gateway\n统一出口",
+    "记录多 agent\nspan 关系",
+    "人工看轨迹\n做评测",
+    "Postgres +\nClickHouse"
+   ],
+   "try_cmd": "git clone https://github.com/langfuse/langfuse && cd langfuse && docker compose up -d",
+   "try_pass": "接上本地 Ollama 后跑 12 条样本，能在轨迹里按模型/版本对比延迟与成本",
+   "total": 7.86,
+   "rank": 20
+  }
+ ],
+ "alternates": [
+  {
+   "repo": "langflow-ai/langflow",
+   "why": "可视化搭建强，但人工审批与断点续跑要自己补，运行追踪弱于 Dify"
+  },
+  {
+   "repo": "open-webui/open-webui",
+   "why": "本地模型客户端体验好，多智能体编排不是它的主场"
+  },
+  {
+   "repo": "Kilo-Org/kilocode",
+   "why": "编码场景强，但离「多智能体工作台」还差一层调度视图"
+  },
+  {
+   "repo": "hatchet-dev/hatchet",
+   "why": "耐久执行与任务路由扎实，缺模型管理层，需与客户端拼装"
+  }
+ ]
+}

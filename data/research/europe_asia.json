@@ -1,0 +1,1293 @@
+{
+  "scope": "欧洲/日韩/其他",
+  "as_of": "2026-12-13",
+  "entities": [
+    {
+      "id": "agile-robots",
+      "name_zh": "思灵机器人（Agile Robots）",
+      "name_en": "Agile Robots SE",
+      "kind": "company",
+      "layer": "body",
+      "region": "欧洲",
+      "country": "德国（含中国业务）",
+      "hq": "慕尼黑",
+      "founded": "2018",
+      "one_line_zh": "DLR 分拆的工业机器人公司，2026 年 Series F 后估值 85 亿美元，累计部署 2 万套方案",
+      "products_models": [
+        {
+          "name": "Agile ONE SN",
+          "date": "2026-10-21",
+          "fact_zh": "与 NVIDIA 在 GTC Berlin 联合发布的紧凑型人形研发参考平台，基于 NVIDIA Isaac GR00T 开发平台，覆盖示范采集、仿真、训练、部署与真机测试全流程；定位为实验室到产线的桥。",
+          "source": "https://www.agile-robots.com/en/news/detail/agile-robots-launches-agile-one-sn/"
+        },
+        {
+          "name": "Agile ONE",
+          "date": "",
+          "fact_zh": "面向工业的人形机器人，官网列出的任务含物料抓取与搬运、pick-and-place、上下料、工具使用与精细操作；与 Agile Hand、FR3 力控臂、Diana 7、Thor 系列、AMR/AGV 同属 AgileCore 软件平台之下。",
+          "source": "https://www.agile-robots.com/en/news/detail/agile-robots-launches-humanoid-robot-for-industry-agile-one/"
+        }
+      ],
+      "deployments": [
+        {
+          "customer": "未披露（汽车、消费电子、医疗、服务行业）",
+          "fact_zh": "官网称累计为汽车、消费电子、物流等行业部署了 2 万套工业机器人方案；未点名任何客户，也未披露人形机器人的付费部署。",
+          "scale": "20,000 套（累计，含机械臂等非人形产品）",
+          "date": "2026-11-12",
+          "tier": "paid",
+          "source": "https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/"
+        }
+      ],
+      "money": [
+        {
+          "date": "2026-11-12",
+          "item_zh": "Series F，SoftBank Group 领投，NVIDIA、Hitachi（含 Hitachi Ventures）、T.Capital 等参投；投后估值 85 亿美元，累计融资 20 亿美元。",
+          "value": "$500M @ $8.5B；累计 $2B",
+          "source": "https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/"
+        }
+      ],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "官网未披露模型权重或数据开放情况，只说明 AgileCore 是统一软件平台；旗下 Franka 研究臂的开放程度未在本次抓取中核实。",
+        "source": "https://www.agile-robots.com/en/news/detail/agile-robots-launches-humanoid-robot-for-industry-agile-one/"
+      },
+      "numbers": [
+        {
+          "label_zh": "累计部署机器人方案",
+          "value": "20,000+",
+          "unit": "套",
+          "date": "2026-11-12",
+          "source": "https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/"
+        },
+        {
+          "label_zh": "慕尼黑 Fürstenfeldbruck 新厂年产能",
+          "value": "10,000",
+          "unit": "台/年（足式与轮式人形）",
+          "date": "2026-11-12",
+          "source": "https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/"
+        },
+        {
+          "label_zh": "专利数",
+          "value": "650+",
+          "unit": "项",
+          "date": "2026-11-12",
+          "source": "https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/"
+        },
+        {
+          "label_zh": "员工数",
+          "value": "3,500+",
+          "unit": "人（来自近 60 个国家）",
+          "date": "2026-11-12",
+          "source": "https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/"
+        }
+      ],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/",
+          "publisher": "Agile Robots SE",
+          "title": "Physical AI leader Agile Robots raises $500 million Series F at $8.5 billion valuation",
+          "date": "2026-11-12",
+          "type": "official",
+          "grade": "A",
+          "quote": "raised $500 million at a valuation of $8.5 billion"
+        },
+        {
+          "url": "https://www.agile-robots.com/en/news/detail/agile-robots-launches-agile-one-sn/",
+          "publisher": "Agile Robots SE",
+          "title": "Agile Robots Launches Agile ONE SN – a Humanoid Reference Platform Built on NVIDIA Isaac GR00T",
+          "date": "2026-10-21",
+          "type": "official",
+          "grade": "A",
+          "quote": "launched Agile ONE SN together with NVIDIA at NVIDIA GTC"
+        }
+      ],
+      "failure_or_counter_zh": "官方新闻只给产能与估值，未给 Agile ONE 的量产台数与交付时间表；2026 年 10 月新发的 SN 版本被定位为面向 R&D 的参考平台，而非量产机型，说明工业人形仍处验证阶段。官网全程未点名任何客户。",
+      "confidence": "high"
+    },
+    {
+      "id": "neura-robotics",
+      "name_zh": "NEURA Robotics",
+      "name_en": "NEURA Robotics GmbH",
+      "kind": "company",
+      "layer": "body",
+      "region": "欧洲",
+      "country": "德国",
+      "hq": "Metzingen（梅青根）",
+      "founded": "",
+      "one_line_zh": "做认知机器人 4NE-1 与 Neuraverse 生态，2026 年拿下最高 14 亿美元 Series C",
+      "products_models": [
+        {
+          "name": "4NE-1 Gen 4",
+          "date": "2026-10-29",
+          "fact_zh": "第四代人形：整机比上一代轻 20%，织物外壳；搭载多模态 Physical AI 基座模型 NEURON AI，3D 视觉、力/触觉与听觉在机上本地推理；官网称已在 NEURA Gyms 中运行、正在为量产做准备。高 180cm，负载 10–20kg，速度 5km/h。",
+          "source": "https://neura-robotics.com/products/4ne1/"
+        },
+        {
+          "name": "NEURA Gyms（训练场网络）",
+          "date": "2026-06-10",
+          "fact_zh": "面向认知机器人的实体训练环境网络，结合真实传感器交互、仿真与多模态学习管线；2026 年新增 RWTH Aachen 站点。",
+          "source": "https://www.businesswire.com/news/home/20260610204575/en/NEURA-Robotics-Announces-Record-Series-C-of-up-to-%241.4-Billion-to-Accelerate-the-Worlds-Leading-Physical-AI-Platform"
+        }
+      ],
+      "deployments": [
+        {
+          "customer": "NEURA Gyms（自有训练设施，含 RWTH Aachen）",
+          "fact_zh": "4NE-1 Gen 4 已在自有 Gyms 内运行，用真机数据训练；这是内部训练部署，不是客户产线。",
+          "scale": "未披露台数",
+          "date": "2026-10-29",
+          "tier": "internal",
+          "source": "https://neura-robotics.com/products/4ne1/"
+        }
+      ],
+      "money": [
+        {
+          "date": "2026-06-10",
+          "item_zh": "Series C，总额最高 14 亿美元；投资方含 Tether、Qualcomm、Amazon、NVIDIA、imec.xpand、Bosch、Schaeffler、欧洲投资银行（EIB）、Lingotto Horizon、InterAlpen Partners。官方称是 full-stack 机器人公司史上最大一轮。",
+          "value": "up to $1.4B",
+          "source": "https://neura-robotics.com/record-series-c/"
+        }
+      ],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "主打 Neuraverse 开放生态（机器间共享技能），但未披露权重、数据集或代码许可；开放的是生态接入，不是模型。",
+        "source": "https://www.businesswire.com/news/home/20260610204575/en/NEURA-Robotics-Announces-Record-Series-C-of-up-to-%241.4-Billion-to-Accelerate-the-Worlds-Leading-Physical-AI-Platform"
+      },
+      "numbers": [
+        {
+          "label_zh": "4NE-1 Gen 4 身高",
+          "value": "180",
+          "unit": "cm",
+          "date": "2026-10-29",
+          "source": "https://neura-robotics.com/products/4ne1/"
+        },
+        {
+          "label_zh": "4NE-1 Gen 4 负载",
+          "value": "10-20",
+          "unit": "kg",
+          "date": "2026-10-29",
+          "source": "https://neura-robotics.com/products/4ne1/"
+        }
+      ],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://neura-robotics.com/record-series-c/",
+          "publisher": "NEURA Robotics",
+          "title": "NEURA Robotics Announces Record Series C of up to $1.4B",
+          "date": "2026-06-10",
+          "type": "official",
+          "grade": "A",
+          "quote": "total round size of up to $1.4 billion"
+        },
+        {
+          "url": "https://neura-robotics.com/products/4ne1/",
+          "publisher": "NEURA Robotics",
+          "title": "Humanoid Robot 4NE1 for Work and Life",
+          "date": "2026-10-29",
+          "type": "official",
+          "grade": "A",
+          "quote": "being prepared for series production"
+        },
+        {
+          "url": "https://www.businesswire.com/news/home/20260610204575/en/NEURA-Robotics-Announces-Record-Series-C-of-up-to-%241.4-Billion-to-Accelerate-the-Worlds-Leading-Physical-AI-Platform",
+          "publisher": "Business Wire（NEURA 发布）",
+          "title": "NEURA Robotics Announces Record Series C of up to $1.4 Billion",
+          "date": "2026-06-10",
+          "type": "official",
+          "grade": "A",
+          "quote": "multi-billion Euro order book with leading global customers"
+        }
+      ],
+      "failure_or_counter_zh": "反面信号明确：2026 年 10 月的 4NE-1 Gen 4 官网措辞仍是「正在为量产做准备」，说明截至 2026 年底尚未进入批量交付；「数亿欧元订单簿」来自投资方引语，公司未公布订单金额、客户名或交付台数。量产目标（2030 年数百万台）为宣传口径。",
+      "confidence": "medium"
+    },
+    {
+      "id": "wandelbots",
+      "name_zh": "Wandelbots",
+      "name_en": "Wandelbots GmbH",
+      "kind": "company",
+      "layer": "brain",
+      "region": "欧洲",
+      "country": "德国",
+      "hq": "德累斯顿",
+      "founded": "2017",
+      "one_line_zh": "无代码示教起家，2026 年转为 Wandelbots NOVA 物理 AI 平台，被 Schaeffler 定为标准",
+      "products_models": [
+        {
+          "name": "Wandelbots NOVA",
+          "date": "2026-10-22",
+          "fact_zh": "厂商无关的机器人编程/仿真/部署平台：用 NVIDIA Omniverse 与 Isaac Sim 做虚拟验证，把已验证方案跨机型、跨厂区复用，并以 skill store 沉淀应用、模型与工艺知识。",
+          "source": "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88223233"
+        },
+        {
+          "name": "NOVA 支持 Techman Robot",
+          "date": "2026-10-12",
+          "fact_zh": "NOVA 新增对 Techman TM AI Cobot 的支持，强调厂商无关的编程、仿真与部署。",
+          "source": "https://www.wandelbots.com/news/"
+        }
+      ],
+      "deployments": [
+        {
+          "customer": "Schaeffler",
+          "fact_zh": "技术合作：以 NOVA 建 Schaeffler 的物理 AI 平台，目标是全球所有 Schaeffler 工厂可用，并把自动化方案全生命周期成本降最多 40%；先在单厂验证再跨厂复制。",
+          "scale": "全球工厂网络（未给台数/站点数）",
+          "date": "2026-10-22",
+          "tier": "paid",
+          "source": "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88223233"
+        },
+        {
+          "customer": "CURRENTA、T-Systems",
+          "fact_zh": "三方探索用数字孪生与机器人软件做更灵活的实验室自动化（ELARA）。",
+          "scale": "探索性项目",
+          "date": "2026-11-10",
+          "tier": "pilot",
+          "source": "https://www.wandelbots.com/news/"
+        }
+      ],
+      "money": [
+        {
+          "date": "2022-01",
+          "item_zh": "Series C 8400 万美元，Insight Partners 领投；此后未见新一轮披露（聚合站口径，未能取到一手新闻稿）。",
+          "value": "$84M；累计 $121.9M",
+          "source": "https://indexed.vc/companies/wandelbots"
+        }
+      ],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "平台层强调开放（厂商无关、支持第三方机器人），但自身模型与代码未开源。",
+        "source": "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88223233"
+      },
+      "numbers": [],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88223233",
+          "publisher": "Schaeffler Group",
+          "title": "Physical AI: Schaeffler and Wandelbots enter into technology partnership",
+          "date": "2026-10-22",
+          "type": "customer",
+          "grade": "A",
+          "quote": "reduce the life cycle costs of automation solutions by up to 40 percent"
+        },
+        {
+          "url": "https://www.wandelbots.com/news/",
+          "publisher": "Wandelbots",
+          "title": "News",
+          "date": "2026-11-10",
+          "type": "official",
+          "grade": "A",
+          "quote": "Wandelbots, CURRENTA and T-Systems Explore Flexible Laboratory Automation with ELARA"
+        },
+        {
+          "url": "https://indexed.vc/companies/wandelbots",
+          "publisher": "Indexed.vc",
+          "title": "Wandelbots Funding History: $121.9M",
+          "date": "2026-12-13",
+          "type": "media",
+          "grade": "C",
+          "quote": "Last Round $84.0M Series C Jan 2022"
+        }
+      ],
+      "failure_or_counter_zh": "融资断档是最硬的反面证据：聚合站口径显示最后一轮停在 2022 年 1 月的 8400 万美元 Series C，2026 年全年只有合作公告、没有新融资。公司叙事也已从「无代码示教」整体转向「物理 AI 平台」，示教产品不再是主角。",
+      "confidence": "medium"
+    },
+    {
+      "id": "intrinsic",
+      "name_zh": "Intrinsic",
+      "name_en": "Intrinsic Innovation LLC（Alphabet 旗下，2026 年并入 Google）",
+      "kind": "company",
+      "layer": "brain",
+      "region": "欧洲",
+      "country": "美国（Alphabet）／欧洲业务在德国、意大利",
+      "hq": "Mountain View（原 Alphabet Other Bet）",
+      "founded": "2021",
+      "one_line_zh": "Alphabet 的工业机器人软件平台，2026 年 2 月并入 Google，主推 Flowstate 开发环境",
+      "products_models": [
+        {
+          "name": "Intrinsic Flowstate",
+          "date": "2026-02-25",
+          "fact_zh": "一体化开发环境：建工作单元数字孪生、标定真实世界、用 Python/C++ SDK 或图形界面写 skill、用行为树组织流程（含失败恢复），再部署到产线。",
+          "source": "https://www.intrinsic.ai/flowstate"
+        },
+        {
+          "name": "并入 Google（组织变动）",
+          "date": "2026-02-25",
+          "fact_zh": "作为 Google 内部的一个独立 group 继续演进平台，接入 Gemini 与 Google Cloud，并与 Google DeepMind 紧密合作；CEO Wendy Tan White 留任。",
+          "source": "https://www.intrinsic.ai/blog/posts/intrinsic-joins-google-to-accelerate-physical-ai"
+        }
+      ],
+      "deployments": [
+        {
+          "customer": "Comau（意大利）",
+          "fact_zh": "Comau 是 Flowstate 的首个产业伙伴，用 Flowstate 装配 PHEV supermodule 的刚性部件，作为真实用例验证平台。",
+          "scale": "单用例验证",
+          "date": "2023-06-06",
+          "tier": "pilot",
+          "source": "https://www.intrinsic.ai/blog/posts/going-behind-the-scenes-to-build-with-comau"
+        }
+      ],
+      "money": [],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "官网导航设有 Open Source / Intrinsic Core 入口，但本次未抓到许可证文本，不能据此判定开源程度。",
+        "source": "https://www.intrinsic.ai/blog/posts/intrinsic-joins-google-to-accelerate-physical-ai"
+      },
+      "numbers": [],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://www.intrinsic.ai/blog/posts/intrinsic-joins-google-to-accelerate-physical-ai",
+          "publisher": "Intrinsic",
+          "title": "Intrinsic joins Google to accelerate the future of physical AI",
+          "date": "2026-02-25",
+          "type": "official",
+          "grade": "A",
+          "quote": "As a distinct group within Google"
+        },
+        {
+          "url": "https://www.intrinsic.ai/blog/posts/going-behind-the-scenes-to-build-with-comau",
+          "publisher": "Intrinsic",
+          "title": "Going behind the scenes to build with Comau",
+          "date": "2023-06-06",
+          "type": "official",
+          "grade": "A",
+          "quote": "we also introduced our first industry partner: Comau"
+        }
+      ],
+      "failure_or_counter_zh": "2026 年 2 月从 Alphabet 的 Other Bet 并入 Google，是组织层面的收缩而非扩张；公开可查的最新具名产业伙伴仍是 2023 年的 Comau，2026 年没有新的付费客户公告。",
+      "confidence": "medium"
+    },
+    {
+      "id": "anybotics",
+      "name_zh": "ANYbotics",
+      "name_en": "ANYbotics AG",
+      "kind": "company",
+      "layer": "body",
+      "region": "欧洲",
+      "country": "瑞士",
+      "hq": "苏黎世",
+      "founded": "2016",
+      "one_line_zh": "苏黎世四足巡检机器人，2026 年 10 月推出全球首台防爆认证四足 ANYmal X",
+      "products_models": [
+        {
+          "name": "ANYmal X",
+          "date": "2026-10-27",
+          "fact_zh": "全球首台通过独立防爆认证的四足巡检机器人，用 11 项自有专利把电池、电机、接插件与散热重新设计到可认证；采集视觉、热成像与声学数据并接入维护系统。",
+          "source": "https://www.automate.org/robotics/industry-insights/anybotics-builds-the-first-explosive-proof-inspection-robot"
+        }
+      ],
+      "deployments": [
+        {
+          "customer": "Equinor、DSM-firmenich",
+          "fact_zh": "ANYmal X 已开始向早期客户发货，名为 Equinor 与 DSM-firmenich；此前与 BP、Shell 于 2023 年起做现场测试。",
+          "scale": "早期客户，台数未披露",
+          "date": "2026-10-29",
+          "tier": "paid",
+          "source": "https://www.automate.org/robotics/industry-insights/anybotics-builds-the-first-explosive-proof-inspection-robot"
+        }
+      ],
+      "money": [
+        {
+          "date": "",
+          "item_zh": "Climate Investment 追加 2000 万美元，累计融资超过 1.5 亿美元（该文写于 ANYmal X 上市前，故为 2025 年或更早，具体日期未能确认）。",
+          "value": "+$20M；累计 >$150M",
+          "source": "https://www.equitypitcher.com/stories/anybotics-exceeds-150-million-in-funding"
+        }
+      ],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "提供 gRPC 的 ANYmal API 以便接入客户既有系统与数据平台，但模型/权重不开放。",
+        "source": "https://www.automate.org/robotics/industry-insights/anybotics-builds-the-first-explosive-proof-inspection-robot"
+      },
+      "numbers": [
+        {
+          "label_zh": "防爆机型自有专利",
+          "value": "11",
+          "unit": "项",
+          "date": "2026-10-29",
+          "source": "https://www.automate.org/robotics/industry-insights/anybotics-builds-the-first-explosive-proof-inspection-robot"
+        },
+        {
+          "label_zh": "系统自主率",
+          "value": "93",
+          "unit": "%（厂商口径）",
+          "date": "2026-10-29",
+          "source": "https://www.automate.org/robotics/industry-insights/anybotics-builds-the-first-explosive-proof-inspection-robot"
+        }
+      ],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://www.automate.org/robotics/industry-insights/anybotics-builds-the-first-explosive-proof-inspection-robot",
+          "publisher": "A3 / Automate",
+          "title": "ANYbotics Builds the First Explosive Proof Inspection Robot",
+          "date": "2026-10-29",
+          "type": "media",
+          "grade": "B",
+          "quote": "There's no standard on how to certify a robot"
+        },
+        {
+          "url": "https://www.equitypitcher.com/stories/anybotics-exceeds-150-million-in-funding",
+          "publisher": "EquityPitcher Ventures",
+          "title": "ANYbotics exceeds $150 million in funding",
+          "date": "",
+          "type": "media",
+          "grade": "B",
+          "quote": "ANYbotics has raised a total of over USD 150 million"
+        }
+      ],
+      "failure_or_counter_zh": "取证花了 8 年：CEO 称没有机器人认证标准可循，只能按 2000 多页条款逐条做物理验证，近 8 人专职多年。市场仍是油气/化工等高门槛小池塘，客户名单短、台数不披露。anybotics.com 全站对本次抓取返回 403，只能用 A3 的采访与投资方公告替代一手新闻稿。",
+      "confidence": "medium"
+    },
+    {
+      "id": "humanoid-ltd",
+      "name_zh": "Humanoid（英国）",
+      "name_en": "Humanoid（SKL Robotics Ltd）",
+      "kind": "company",
+      "layer": "body",
+      "region": "欧洲",
+      "country": "英国",
+      "hq": "伦敦",
+      "founded": "2024",
+      "one_line_zh": "2024 年成立的英国人形公司，靠 Schaeffler 四位数轮式人形订单和 1.52 亿美元 A 轮立足",
+      "products_models": [
+        {
+          "name": "HMND 01 Alpha Wheeled",
+          "date": "2026-08-07",
+          "fact_zh": "轮式工业人形：负载 15kg，单次续航 4 小时，29 个自由度（不含末端），由四层 AI 框架 KinetIQ 驱动、跑在 NVIDIA 算力上。",
+          "source": "https://thehumanoid.ai/"
+        },
+        {
+          "name": "KinetIQ",
+          "date": "2026-02-05",
+          "fact_zh": "面向人形机器人车队端到端编排的自有 AI 框架，KinetIQ 与 KinetIQ Ascend 两级，让机器人在真实工业任务中试错学习。",
+          "source": "https://thehumanoid.ai/"
+        }
+      ],
+      "deployments": [
+        {
+          "customer": "Schaeffler",
+          "fact_zh": "有约束力的分阶段部署与供货协议：2032 年前在 Schaeffler 全球工厂部署四位数轮式人形，首批 2026 年底在德国上线；首阶段 2026-12 至 2027-06 落在 Herzogenaurach（箱体搬运）与 Schweinfurt（3 个月能力演示+3 个月连续运行验证），按 RaaS 模式交付。",
+          "scale": "四位数（1000+），2032 年前",
+          "date": "2026-05-13",
+          "tier": "paid",
+          "source": "https://thehumanoid.ai/humanoid-secures-landmark-deal-with-schaeffler-to-deploy-thousands-of-humanoid-robots/"
+        },
+        {
+          "customer": "Bosch",
+          "fact_zh": "2026 年 3 月完成联合 POC 后签署合作，进入规模化生产阶段。",
+          "scale": "未披露",
+          "date": "2026-05-21",
+          "tier": "pilot",
+          "source": "https://thehumanoid.ai/newsroom/"
+        },
+        {
+          "customer": "SAP、Martur Fompak",
+          "fact_zh": "完成汽车制造物流场景的 POC。",
+          "scale": "单场景 POC",
+          "date": "2026-03-30",
+          "tier": "pilot",
+          "source": "https://thehumanoid.ai/newsroom/"
+        }
+      ],
+      "money": [
+        {
+          "date": "2026-07-21",
+          "item_zh": "Series A 1.52 亿美元，投后估值 13.5 亿美元，公司称是欧洲人形公司史上最大 A 轮，成为英国及欧洲大陆首家纯人形独角兽。",
+          "value": "$152M @ $1.35B post-money",
+          "source": "https://thehumanoid.ai/humanoid-raises-152-million-at-1-35-billion-post-money-valuation-becoming-europes-first-pure-play-humanoid-robotics-unicorn/"
+        }
+      ],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "KinetIQ 为专有框架，未见权重或数据开放；硬件依赖 NVIDIA 平台。",
+        "source": "https://thehumanoid.ai/"
+      },
+      "numbers": [
+        {
+          "label_zh": "HMND 01 Alpha 轮式负载",
+          "value": "15",
+          "unit": "kg",
+          "date": "2026-08-07",
+          "source": "https://thehumanoid.ai/"
+        },
+        {
+          "label_zh": "HMND 01 Alpha 轮式续航",
+          "value": "4",
+          "unit": "小时",
+          "date": "2026-08-07",
+          "source": "https://thehumanoid.ai/"
+        }
+      ],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://thehumanoid.ai/humanoid-secures-landmark-deal-with-schaeffler-to-deploy-thousands-of-humanoid-robots/",
+          "publisher": "Humanoid",
+          "title": "Humanoid Secures Landmark Deal with Schaeffler to Deploy Thousands of Humanoid Robots",
+          "date": "2026-05-13",
+          "type": "official",
+          "grade": "A",
+          "quote": "four-digit number of wheeled units across Schaeffler's global facilities by 2032"
+        },
+        {
+          "url": "https://thehumanoid.ai/humanoid-raises-152-million-at-1-35-billion-post-money-valuation-becoming-europes-first-pure-play-humanoid-robotics-unicorn/",
+          "publisher": "Humanoid",
+          "title": "Humanoid Raises $152 Million at $1.35 Billion Post-Money Valuation",
+          "date": "2026-07-21",
+          "type": "official",
+          "grade": "A",
+          "quote": "$152 million Series A financing at a $1.35 billion post-money valuation"
+        },
+        {
+          "url": "https://thehumanoid.ai/",
+          "publisher": "Humanoid",
+          "title": "Humanoid: Pioneering Humanoid Robots for the Future",
+          "date": "2026-08-07",
+          "type": "official",
+          "grade": "A",
+          "quote": "Handles up to 15 kg with precision and reliability"
+        }
+      ],
+      "failure_or_counter_zh": "标题写「Thousands」，正文口径是「四位数、2032 年前」，首批要到 2026 年 12 月才进德国两座工厂，且 Schweinfurt 先做 3 个月演示再谈量产；成立仅两年、无历史交付记录，估值（13.5 亿美元）先于收入。",
+      "confidence": "medium"
+    },
+    {
+      "id": "engineered-arts",
+      "name_zh": "Engineered Arts",
+      "name_en": "Engineered Arts Ltd",
+      "kind": "company",
+      "layer": "body",
+      "region": "欧洲",
+      "country": "英国",
+      "hq": "Falmouth, Cornwall",
+      "founded": "",
+      "one_line_zh": "以表情社交人形 Ameca 知名的英国小厂，2026 年靠两笔债务融资 2650 万美元续血",
+      "products_models": [
+        {
+          "name": "Ameca（Gen 3）",
+          "date": "2026-08-07",
+          "fact_zh": "上半身社交人形，靠面部与手势表达做 HRI；配 Tritium 软件栈整合语音识别、NLP 与 TTS，面向企业与研究展示。",
+          "source": "https://engineeredarts.com/robots/ameca"
+        }
+      ],
+      "deployments": [],
+      "money": [
+        {
+          "date": "2026-11-20",
+          "item_zh": "两份 Form D 于 11 月 20 日提交：第一笔目标 1500 万、实售 1450 万（38 名投资人，首笔 2 月 6 日）；第二笔目标 1500 万、实售 1200 万（10 名投资人，首笔 11 月 9 日）；均为带期权/认股权的债务，非股权融资。",
+          "value": "$26.5M（债务）",
+          "source": "https://dealroom.co/news/174885-ameca-maker-engineered-arts-raised-26-5m-in-debt-filings-show/"
+        }
+      ],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "未见模型或数据开放；Tritium 为闭源商业软件栈。",
+        "source": "https://engineeredarts.com/robots/ameca"
+      },
+      "numbers": [],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://dealroom.co/news/174885-ameca-maker-engineered-arts-raised-26-5m-in-debt-filings-show/",
+          "publisher": "Dealroom News",
+          "title": "Ameca maker Engineered Arts raised $26.5M in debt, filings show",
+          "date": "2026-11-20",
+          "type": "media",
+          "grade": "B",
+          "quote": "sold $26.5 million in debt securities across two 2026 offerings"
+        }
+      ],
+      "failure_or_counter_zh": "最硬的反面证据是融资结构：2026 年两笔都是带认股权的债务而非股权，规模（2650 万美元）虽超过 2024 年公布的 1620 万美元累计融资，但报道明确指出 filings 无法说明这是成长投资还是流动性需求。官网为纯 JS 渲染，正文与规格（自由度、价格、装机量）均未取到，故本条目产品与部署字段留空。",
+      "confidence": "low"
+    },
+    {
+      "id": "toyota-research-institute",
+      "name_zh": "丰田研究院",
+      "name_en": "Toyota Research Institute (TRI)",
+      "kind": "lab",
+      "layer": "brain",
+      "region": "日韩",
+      "country": "美国（丰田旗下，日本总部联动）",
+      "hq": "Los Altos, California",
+      "founded": "2015",
+      "one_line_zh": "提出 Large Behavior Models 路线，2026 年在 Science Robotics 系统评估 LBM 的可扩展性",
+      "products_models": [
+        {
+          "name": "LBM（Large Behavior Models）论文",
+          "date": "2026",
+          "fact_zh": "用扩散 Transformer 预测未来 16 步（1.6 秒）动作；训练混合 468 小时自采双臂遥操作、45 小时仿真遥操作、32 小时 UMI 数据与约 1150 小时 X-Embodiment；在 29 个任务上做 4200 次 rollout，结论是规模化预训练可行但数据归一化等细节会显著影响结果。",
+          "source": "https://toyotaresearchinstitute.github.io/lbm1/"
+        }
+      ],
+      "deployments": [],
+      "money": [],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "论文公开方法与评测协议，但未声明权重开源；训练数据为自采+公开数据集混合。",
+        "source": "https://toyotaresearchinstitute.github.io/lbm1/"
+      },
+      "numbers": [
+        {
+          "label_zh": "自采双臂遥操作数据",
+          "value": "468",
+          "unit": "小时",
+          "date": "2026",
+          "source": "https://toyotaresearchinstitute.github.io/lbm1/"
+        },
+        {
+          "label_zh": "评测 rollout 次数",
+          "value": "4,200",
+          "unit": "次（29 个任务）",
+          "date": "2026",
+          "source": "https://toyotaresearchinstitute.github.io/lbm1/"
+        }
+      ],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://toyotaresearchinstitute.github.io/lbm1/",
+          "publisher": "Toyota Research Institute",
+          "title": "A Careful Examination of Large Behavior Models for Multitask Dexterous Manipulation",
+          "date": "2026",
+          "type": "paper",
+          "grade": "A",
+          "quote": "Science Robotics, 2026"
+        }
+      ],
+      "failure_or_counter_zh": "论文自身给出的是审慎结论：LBM 并非在所有任务上稳定优于基线，作者提醒很多机器人论文测到的可能只是统计噪声（50 次 rollout 时置信区间可达 20%–30% 绝对成功率）。TRI 未公布任何产线部署或付费客户。",
+      "confidence": "high"
+    },
+    {
+      "id": "honda",
+      "name_zh": "本田",
+      "name_en": "Honda（本田技研工業）",
+      "kind": "company",
+      "layer": "body",
+      "region": "日韩",
+      "country": "日本",
+      "hq": "东京",
+      "founded": "1948",
+      "one_line_zh": "ASIMO 之后转向遥操作分身：56 自由度 Avatar Robot + 单手 16 自由度多指手",
+      "products_models": [
+        {
+          "name": "Honda Avatar Robot",
+          "date": "2026-10",
+          "fact_zh": "上半身+轮式底盘的分身机器人：高 1700mm、110kg、56 自由度（头 3、双臂各 8、双手各 16、腰 3、轮 2），移动 1.0m/s；多指手追求与人同等的灵巧与力量，配 AI 辅助系统降低遥操作难度。目标场景为医疗、设备维护、灾害应对与太空。",
+          "source": "https://global.honda/jp/RandD/field/hgrx/honda-multi-fingered-hand/avatar-robot.html"
+        }
+      ],
+      "deployments": [
+        {
+          "customer": "CEATEC 2026（公开展示）",
+          "fact_zh": "在 CEATEC 2026 现场演示遥操作作业；尚未有客户现场部署公告。",
+          "scale": "展会演示",
+          "date": "2026-10",
+          "tier": "demo",
+          "source": "https://global.honda/jp/RandD/field/hgrx/honda-multi-fingered-hand/avatar-robot.html"
+        }
+      ],
+      "money": [],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "企业研发项目，未披露模型或数据开放。",
+        "source": "https://global.honda/jp/RandD/field/hgrx/honda-multi-fingered-hand/avatar-robot.html"
+      },
+      "numbers": [
+        {
+          "label_zh": "Avatar Robot 自由度",
+          "value": "56",
+          "unit": "DoF",
+          "date": "2026-10",
+          "source": "https://global.honda/jp/RandD/field/hgrx/honda-multi-fingered-hand/avatar-robot.html"
+        },
+        {
+          "label_zh": "单手自由度",
+          "value": "16",
+          "unit": "DoF/手",
+          "date": "2026-10",
+          "source": "https://global.honda/jp/RandD/field/hgrx/honda-multi-fingered-hand/avatar-robot.html"
+        },
+        {
+          "label_zh": "整机重量",
+          "value": "110",
+          "unit": "kg",
+          "date": "2026-10",
+          "source": "https://global.honda/jp/RandD/field/hgrx/honda-multi-fingered-hand/avatar-robot.html"
+        }
+      ],
+      "video": [
+        {
+          "platform": "youtube",
+          "id": "6twIyFYhMYg",
+          "title": "【Honda R&D】アバターロボット | 遠隔操縦による作業",
+          "publisher": "Honda R&D",
+          "date": "",
+          "why_zh": "官方频道演示遥操作作业，可直接看到多指手与 AI 辅助的配合方式。"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://global.honda/jp/RandD/field/hgrx/honda-multi-fingered-hand/avatar-robot.html",
+          "publisher": "Honda R&D",
+          "title": "Honda アバターロボット",
+          "date": "2026-10",
+          "type": "official",
+          "grade": "A",
+          "quote": "全高1700mm、総自由度56"
+        }
+      ],
+      "failure_or_counter_zh": "路线与主流人形相反：不做自主决策，靠人遥操作+AI 辅助，本质是「远程出勤」而非「替代劳动力」；官网未给商业化时间表、价格或客户，2026 年仍处展示阶段。",
+      "confidence": "high"
+    },
+    {
+      "id": "kawasaki-kaleido",
+      "name_zh": "川崎重工（Kaleido）",
+      "name_en": "Kawasaki Heavy Industries / Kawasaki Robotics",
+      "kind": "company",
+      "layer": "body",
+      "region": "日韩",
+      "country": "日本",
+      "hq": "神户",
+      "founded": "1896",
+      "one_line_zh": "2015 年起自研人形，2026 年推到第九代 Kaleido 9，主打抗摔与 HMD 遥操作",
+      "products_models": [
+        {
+          "name": "Kaleido 9",
+          "date": "2026-03-25",
+          "fact_zh": "第九代人形：为商用重做腿部结构以严守部件额定值，失衡时能快速迈步找回稳定；用 LiDAR SLAM 自主行走、识别台阶并自动调整步幅；支持头显实时遥操作，已在灾害救援场景演示。",
+          "source": "https://kawasakirobotics.com/asia-oceania/blog/20260316_kaleido9/"
+        }
+      ],
+      "deployments": [
+        {
+          "customer": "灾害救援演示（未具名）",
+          "fact_zh": "官方称遥操作方案已在灾害应对场景中演示，但未给客户名、台数或采购。",
+          "scale": "演示",
+          "date": "2026-03-25",
+          "tier": "demo",
+          "source": "https://kawasakirobotics.com/asia-oceania/blog/20260316_kaleido9/"
+        }
+      ],
+      "money": [],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "企业内部研发平台，未见开放数据或权重。",
+        "source": "https://kawasakirobotics.com/asia-oceania/blog/20260316_kaleido9/"
+      },
+      "numbers": [],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://kawasakirobotics.com/asia-oceania/blog/20260316_kaleido9/",
+          "publisher": "Kawasaki Robotics",
+          "title": "The Current Goals of Kaleido 9 as a Humanoid Robot",
+          "date": "2026-03-25",
+          "type": "official",
+          "grade": "A",
+          "quote": "Around 2030, humanoid robots are expected to be used primarily in controlled environments"
+        }
+      ],
+      "failure_or_counter_zh": "公司自己把规模化时点放在 2030 年前后，且明确届时仍是「人在决策、机器出力」的远程操作模式；Kaleido 至今无商业销售、无客户名单，研发已 11 年（2015 起）仍未产品化。",
+      "confidence": "high"
+    },
+    {
+      "id": "preferred-networks",
+      "name_zh": "Preferred Networks",
+      "name_en": "Preferred Networks, Inc. (PFN)",
+      "kind": "company",
+      "layer": "part",
+      "region": "日韩",
+      "country": "日本",
+      "hq": "东京千代田",
+      "founded": "2014",
+      "one_line_zh": "自研 MN-Core AI 芯片，2026 年把 PLaMo 基座模型下沉到室内移动机器人",
+      "products_models": [
+        {
+          "name": "MN-Core L2000",
+          "date": "2026-11-16",
+          "fact_zh": "与 SEMIFIVE 合作开发的下一代 AI 推理芯片，内存带宽目标为 L1000 的两倍以上，2027 年 Q1 tape-out；上一代 L1000 计划 2027 年发售。",
+          "source": "https://www.preferred.jp/en/news/pr20261116"
+        },
+        {
+          "name": "PLaMo-SemGround",
+          "date": "2026-09-09",
+          "fact_zh": "与 Preferred Robotics 共同开发的室内移动机器人环境理解基座模型，20 亿参数以下，从自然语言+RGB+深度判断可行驶/禁行区域与复杂作业条件；属 NEDO GENIAC 机器人基座模型项目。",
+          "source": "https://www.preferred.jp/ja/news/pr20260909"
+        }
+      ],
+      "deployments": [
+        {
+          "customer": "Preferred Robotics（集团内）",
+          "fact_zh": "模型先在集团内移动机器人产品线上落地，用于降低导入与运维的人力。",
+          "scale": "集团内产品",
+          "date": "2026-09-09",
+          "tier": "internal",
+          "source": "https://www.preferred.jp/ja/news/pr20260909"
+        }
+      ],
+      "money": [],
+      "openness": {
+        "weights": null,
+        "data": "",
+        "license": "",
+        "note_zh": "本次未核实 PLaMo 系列权重是否开放；仅确认 SemGround 为 2B 参数以下的小模型、面向边缘部署。",
+        "source": "https://www.preferred.jp/ja/news/pr20260909"
+      },
+      "numbers": [
+        {
+          "label_zh": "SemGround 参数量上限",
+          "value": "2B 以下",
+          "unit": "参数",
+          "date": "2026-09-09",
+          "source": "https://www.preferred.jp/ja/news/pr20260909"
+        }
+      ],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://www.preferred.jp/en/news/pr20261116",
+          "publisher": "Preferred Networks",
+          "title": "PFN and SEMIFIVE Collaborate to Develop the MN-Core L2000 Series",
+          "date": "2026-11-16",
+          "type": "official",
+          "grade": "A",
+          "quote": "tape-out scheduled in the first quarter of 2027"
+        },
+        {
+          "url": "https://www.preferred.jp/ja/news/pr20260909",
+          "publisher": "Preferred Networks",
+          "title": "PFNとPFR、屋内移動ロボット向け環境高度理解基盤モデル PLaMo-SemGround を共同開発開始",
+          "date": "2026-09-09",
+          "type": "official",
+          "grade": "A",
+          "quote": "20億（2B）パラメータ級以下の小型の環境高度理解基盤モデル"
+        }
+      ],
+      "failure_or_counter_zh": "芯片节奏偏慢：L1000 要到 2027 年才发售，L2000 要到 2027 年 Q1 才 tape-out，2026 年机器人侧只能用外部算力；机器人业务仍停留在集团内移动底盘（搬运/巡检），未进人形本体。",
+      "confidence": "medium"
+    },
+    {
+      "id": "hyundai-boston-dynamics",
+      "name_zh": "现代汽车集团 / Boston Dynamics",
+      "name_en": "Hyundai Motor Group & Boston Dynamics",
+      "kind": "company",
+      "layer": "deploy",
+      "region": "日韩",
+      "country": "韩国（集团）／美国（Boston Dynamics）",
+      "hq": "首尔 / 波士顿",
+      "founded": "1967 / 1992",
+      "one_line_zh": "在 HMGMA 建 RMAC 训练 Atlas，计划几年内向现代与起亚全球工厂投放 2.5 万台",
+      "products_models": [
+        {
+          "name": "Atlas（电动版）",
+          "date": "2026-01",
+          "fact_zh": "CES 2026 由现代媒体日首次公开亮相，随后进入 HMGMA 的 RMAC 做零件排序与物流上料的真机训练，2030 年前扩展到部件装配。",
+          "source": "https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/"
+        }
+      ],
+      "deployments": [
+        {
+          "customer": "Hyundai Motor Group Metaplant America（HMGMA, 佐治亚）",
+          "fact_zh": "RMAC 于 2026-09-21 在 HMGMA 园区内启用，Atlas 在真实产线环境训练零件准备与排序；2027 年迁入约 10 倍面积的新楼，并开始探索非汽车行业用例。",
+          "scale": "首期单中心（台数未披露）",
+          "date": "2026-09-21",
+          "tier": "internal",
+          "source": "https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/"
+        }
+      ],
+      "money": [],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "未披露模型开放策略；训练数据来自自有工厂与既有 Spot/Stretch 客户现场的采集合作。",
+        "source": "https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/"
+      },
+      "numbers": [
+        {
+          "label_zh": "计划投放现代/起亚全球工厂的 Atlas 数量",
+          "value": "25,000",
+          "unit": "台（未来数年）",
+          "date": "2026-09-21",
+          "source": "https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/"
+        },
+        {
+          "label_zh": "美国新工厂规划年产能",
+          "value": "30,000",
+          "unit": "台/年",
+          "date": "2026-09-21",
+          "source": "https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/"
+        }
+      ],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/",
+          "publisher": "Boston Dynamics",
+          "title": "Boston Dynamics Opens Robotics Metaplant Application Center to Train Humanoid Robots for Manufacturing Tasks",
+          "date": "2026-09-21",
+          "type": "official",
+          "grade": "A",
+          "quote": "beginning with 25,000 units at Hyundai Motor and Kia's global plants"
+        }
+      ],
+      "failure_or_counter_zh": "2.5 万台与 3 万台/年产能都是「计划」：2026 年的实际状态只是单中心训练，Atlas 在厂内做的是零件排序等辅助工序，官方把部件装配推到 2030 年前；另需建 3 万台/年新厂，资本与供应链尚未落地。",
+      "confidence": "high"
+    },
+    {
+      "id": "rainbow-robotics",
+      "name_zh": "Rainbow Robotics",
+      "name_en": "Rainbow Robotics Inc.（KOSDAQ: 277810）",
+      "kind": "company",
+      "layer": "body",
+      "region": "日韩",
+      "country": "韩国",
+      "hq": "大田（大德）",
+      "founded": "2011",
+      "one_line_zh": "KAIST HUBO 血统的韩国全栈机器人公司，三星入股后转向轮式人形，仍在亏损",
+      "products_models": [
+        {
+          "name": "RB-Y1（移动双臂人形）",
+          "date": "2026-01",
+          "fact_zh": "在 CES 2026 的 M.AX 联盟联合展台演示；2026 年公司收入口径中「移动人形」占前三季累计营收 29.8%。",
+          "source": "https://zdnet.co.kr/view/?no=20261116183333"
+        },
+        {
+          "name": "双足转轮式路线",
+          "date": "2026-11-12",
+          "fact_zh": "ZDNet Korea 同日相关报道标题为「두 발 대신 바퀴 택했다」（放弃双脚、改选轮子），指向公司商业化路线转向轮式；正文未抓取，仅据标题记录。",
+          "source": "https://zdnet.co.kr/view/?no=20261116183333"
+        }
+      ],
+      "deployments": [],
+      "money": [],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "官网称软件免费提供、核心部件自研以压低初始成本；未提模型或数据开放。",
+        "source": "https://rainbow-robotics.com/en"
+      },
+      "numbers": [
+        {
+          "label_zh": "2026 年 Q3 营收",
+          "value": "139",
+          "unit": "亿韩元（同比 +29.9%）",
+          "date": "2026-11-16",
+          "source": "https://zdnet.co.kr/view/?no=20261116183333"
+        },
+        {
+          "label_zh": "2026 年前三季累计营收",
+          "value": "353",
+          "unit": "亿韩元（同比 +67.3%）",
+          "date": "2026-11-16",
+          "source": "https://zdnet.co.kr/view/?no=20261116183333"
+        },
+        {
+          "label_zh": "2026 年前三季累计营业亏损",
+          "value": "54",
+          "unit": "亿韩元",
+          "date": "2026-11-16",
+          "source": "https://zdnet.co.kr/view/?no=20261116183333"
+        },
+        {
+          "label_zh": "内销占营收比",
+          "value": "81.6",
+          "unit": "%",
+          "date": "2026-11-16",
+          "source": "https://zdnet.co.kr/view/?no=20261116183333"
+        }
+      ],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://zdnet.co.kr/view/?no=20261116183333",
+          "publisher": "ZDNet Korea",
+          "title": "레인보우로보틱스, 3분기 매출 30%↑...영업손실 2.5배 확대",
+          "date": "2026-11-16",
+          "type": "media",
+          "grade": "B",
+          "quote": "3분기 매출이 139억원으로 전년 동기 대비 29.9% 늘었다"
+        },
+        {
+          "url": "https://biz.chosun.com/en/en-finance/2026/12/10/EDB253RYCZG2TO36QUOQ3DKW5Y/",
+          "publisher": "Chosun Biz",
+          "title": "Rainbow Robotics shares rise 7% as Samsung role concerns ease",
+          "date": "2026-12-10",
+          "type": "media",
+          "grade": "B",
+          "quote": "Rainbow Robotics would handle research and development (R&D) and initial supply"
+        },
+        {
+          "url": "https://rainbow-robotics.com/en",
+          "publisher": "Rainbow Robotics",
+          "title": "Full-Stack Robotics Company, Rooted in Humanoid Technology",
+          "date": "2026-10-12",
+          "type": "official",
+          "grade": "A",
+          "quote": "The software is provided free of charge"
+        }
+      ],
+      "failure_or_counter_zh": "三重反面信号：① 2026 年前三季累计营业亏损 54 亿韩元、Q3 单季亏 18 亿，规模增长没换来盈利；② 三星 2026 年 7 月设 RX 事业部自研人形，市场一度担心 Rainbow 被边缘化，券商才出面解释「双轨」分工（Rainbow 做研发与首批供货、三星做量产）；③ 公司放弃双足改走轮式，等于承认双足商业化不成立。另：营收 81.6% 依赖内销。",
+      "confidence": "medium"
+    },
+    {
+      "id": "mentee-robotics",
+      "name_zh": "Mentee Robotics（现属 Mobileye）",
+      "name_en": "Mentee Robotics Ltd. / Mentee by Mobileye",
+      "kind": "company",
+      "layer": "body",
+      "region": "其他",
+      "country": "以色列",
+      "hq": "以色列（Mobileye 体系内独立运营）",
+      "founded": "2022",
+      "one_line_zh": "以色列 AI-first 人形公司，2026 年 1 月被 Mobileye 整体收购、成为其体内独立单元",
+      "products_models": [
+        {
+          "name": "MenteeBot（第三代）",
+          "date": "2026-01-06",
+          "fact_zh": "Mobileye 公告称其拥有第三代、垂直整合的人形机器人：关键硬件与嵌入式软件全部自研；AI 侧用视觉-语言-动作与大规模仿真+Sim2Real 迁移。",
+          "source": "https://www.mobileye.com/news/mobileye-to-acquire-mentee-robotics-to-accelerate-physical-ai-leadership/"
+        }
+      ],
+      "deployments": [],
+      "money": [
+        {
+          "date": "2026-01-06",
+          "item_zh": "Mobileye 在 CES 2026 宣布签署最终协议收购 Mentee，Mentee 作为独立单元并入；Mobileye 称交易将使 2026 年运营费用小幅（低个位数百分比）上升。公告未披露交易金额。",
+          "value": "金额未披露",
+          "source": "https://www.mobileye.com/news/mobileye-to-acquire-mentee-robotics-to-accelerate-physical-ai-leadership/"
+        }
+      ],
+      "openness": {
+        "weights": "closed",
+        "data": "",
+        "license": "",
+        "note_zh": "未披露模型或数据开放；技术栈强调自研垂直整合。",
+        "source": "https://www.mobileye.com/news/mobileye-to-acquire-mentee-robotics-to-accelerate-physical-ai-leadership/"
+      },
+      "numbers": [],
+      "video": [],
+      "sources": [
+        {
+          "url": "https://www.mobileye.com/news/mobileye-to-acquire-mentee-robotics-to-accelerate-physical-ai-leadership/",
+          "publisher": "Mobileye",
+          "title": "Mobileye To Acquire Mentee Robotics to accelerate physical AI leadership",
+          "date": "2026-01-06",
+          "type": "official",
+          "grade": "A",
+          "quote": "Mentee will operate as an independent unit within Mobileye"
+        },
+        {
+          "url": "https://menteebot.com/blog/",
+          "publisher": "Mentee Robotics",
+          "title": "The next phase for Mentee",
+          "date": "2026-01",
+          "type": "official",
+          "grade": "A",
+          "quote": "Mentee has signed an agreement to be acquired by Mobileye"
+        }
+      ],
+      "failure_or_counter_zh": "作为独立公司的路径在 2026 年 1 月终止：被 Mobileye 收购后不再独立融资，官网首页已改成「Mentee Robotics is now Mentee by Mobileye」。公开信息里没有任何付费部署或客户；创始人 Amnon Shashua 同时是 Mobileye CEO 与大股东，交易由他回避表决、Intel 作为 B 类股东批准，治理上属关联交易。",
+      "confidence": "high"
+    }
+  ],
+  "cross_cutting": {
+    "stats": [
+      {
+        "label_zh": "2025 年全球工业机器人装机量",
+        "value": "603,000",
+        "unit": "台（同比 +11%）",
+        "date": "2026-09-24",
+        "scope_zh": "全球",
+        "source": "https://ifr.org/worldrobotics/report-2026",
+        "grade": "A",
+        "quote": "603,000 industrial robots were installed in 2025"
+      },
+      {
+        "label_zh": "新增装机区域占比",
+        "value": "亚洲 76% / 欧洲 12% / 美洲 9%",
+        "unit": "%",
+        "date": "2026-09-24",
+        "scope_zh": "全球",
+        "source": "https://ifr.org/worldrobotics/report-2026",
+        "grade": "A",
+        "quote": "Asia accounted for 76% of new deployments in 2025"
+      },
+      {
+        "label_zh": "日本 2025 年装机量",
+        "value": "36,219",
+        "unit": "台（-19%）",
+        "date": "2026-09-24",
+        "scope_zh": "日本",
+        "source": "https://ifr.org/worldrobotics/report-2026",
+        "grade": "A",
+        "quote": "36,219 units installed in 2025"
+      },
+      {
+        "label_zh": "韩国 2025 年装机量",
+        "value": "30,000",
+        "unit": "台（-1%）",
+        "date": "2026-09-24",
+        "scope_zh": "韩国",
+        "source": "https://ifr.org/worldrobotics/report-2026",
+        "grade": "A",
+        "quote": "installed 30,000 units in 2025 – down 1%"
+      },
+      {
+        "label_zh": "德国 2025 年装机量",
+        "value": "24,800",
+        "unit": "台（占欧盟 41%）",
+        "date": "2026-09-24",
+        "scope_zh": "德国",
+        "source": "https://ifr.org/worldrobotics/report-2026",
+        "grade": "A",
+        "quote": "24,800 industrial robot installations account for 41% of the total EU market"
+      }
+    ],
+    "trends": [
+      {
+        "title_zh": "欧洲人形「订单先行、量产在后」",
+        "evidence_zh": "Humanoid 与 Schaeffler 签有约束力协议但首批 2026 年底才上线、四位数规模要到 2032 年；NEURA 拿到最高 14 亿美元 C 轮，4NE-1 Gen 4 的官方措辞仍是「正在为量产做准备」；Agile 在 Fürstenfeldbruck 建成 1 万台/年产能，却先发面向 R&D 的 Agile ONE SN。",
+        "source": "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88223233"
+      },
+      {
+        "title_zh": "资本向少数平台集中，二线被并购或债务续命",
+        "evidence_zh": "2026 年欧洲/日韩线上：NEURA 最高 14 亿美元、Agile 5 亿美元@85 亿估值、Humanoid 1.52 亿美元@13.5 亿估值；同期 Mentee 被 Mobileye 收购、Intrinsic 并入 Google、Engineered Arts 只能发 2650 万美元债务。",
+        "source": "https://www.mobileye.com/news/mobileye-to-acquire-mentee-robotics-to-accelerate-physical-ai-leadership/"
+      },
+      {
+        "title_zh": "日本走「遥操作+部件」路线，不赌全自主",
+        "evidence_zh": "Honda Avatar Robot 以人遥操作+AI 辅助补正指端，整机 56 自由度；川崎把 2030 年的场景定义为「受控环境内、人在决策、机器出力」，Kaleido 9 的核心卖点是抗摔与 HMD 遥操作。",
+        "source": "https://kawasakirobotics.com/asia-oceania/blog/20260316_kaleido9/"
+      },
+      {
+        "title_zh": "韩国出现「财阀量产 + 被投企业研发」的双轨分工",
+        "evidence_zh": "三星 2026 年 7 月设 RX 事业部自研人形，券商解读为 Rainbow 做研发与首批供货、三星做商业化与量产；Rainbow 前三季营收 353 亿韩元但营业亏损 54 亿。",
+        "source": "https://biz.chosun.com/en/en-finance/2026/12/10/EDB253RYCZG2TO36QUOQ3DKW5Y/"
+      },
+      {
+        "title_zh": "软件层被大厂收编，独立平台转向单一大客户",
+        "evidence_zh": "Intrinsic 2026 年 2 月并入 Google；Wandelbots 的 2026 年主线是把 NOVA 做成 Schaeffler 的全球标准，并靠 Schaeffler/SCHUNK/Tech Mahindra 等合作维持存在，自 2022 年后无新融资披露。",
+        "source": "https://www.intrinsic.ai/blog/posts/intrinsic-joins-google-to-accelerate-physical-ai"
+      }
+    ],
+    "bottlenecks": [
+      {
+        "title_zh": "真实世界训练数据稀缺",
+        "evidence_zh": "NEURA 把 Gyms 定义为解决「the scarcity of real-world training data」，并为此铺全球训练场网络；TRI 的 LBM 也只能靠 468 小时自采遥操作+约 1150 小时公开数据集拼装。",
+        "source": "https://www.businesswire.com/news/home/20260610204575/en/NEURA-Robotics-Announces-Record-Series-C-of-up-to-%241.4-Billion-to-Accelerate-the-Worlds-Leading-Physical-AI-Platform"
+      },
+      {
+        "title_zh": "缺认证标准，安全合规靠逐条硬啃",
+        "evidence_zh": "ANYbotics 为拿到防爆认证花了 8 年，CEO 直言没有机器人认证标准可循，只能按 2000 多页条款做物理验证，最终做出 11 项专利。",
+        "source": "https://www.automate.org/robotics/industry-insights/anybotics-builds-the-first-explosive-proof-inspection-robot"
+      },
+      {
+        "title_zh": "单位经济性未验证，规模化仍靠外部输血",
+        "evidence_zh": "Rainbow 2026 年前三季营收 +67% 但营业亏损扩大到 54 亿韩元；Engineered Arts 用带认股权的债务而非股权融资；Humanoid 的 Schaeffler 订单按 RaaS 计价，尚未公布单价与毛利。",
+        "source": "https://zdnet.co.kr/view/?no=20261116183333"
+      },
+      {
+        "title_zh": "算力与芯片节奏拖住机器人侧迭代",
+        "evidence_zh": "PFN 的 MN-Core L1000 要到 2027 年才发售、L2000 2027 年 Q1 才 tape-out，2026 年的机器人基座模型只能用外部算力。",
+        "source": "https://www.preferred.jp/en/news/pr20261116"
+      }
+    ],
+    "failures": [
+      {
+        "date": "2026-01-06",
+        "what_zh": "Mentee Robotics 被 Mobileye 收购，终止独立融资与独立上市路径",
+        "source": "https://www.mobileye.com/news/mobileye-to-acquire-mentee-robotics-to-accelerate-physical-ai-leadership/",
+        "grade": "A"
+      },
+      {
+        "date": "2026-02-25",
+        "what_zh": "Intrinsic 从 Alphabet 的 Other Bet 并入 Google，独立实体地位消失",
+        "source": "https://www.intrinsic.ai/blog/posts/intrinsic-joins-google-to-accelerate-physical-ai",
+        "grade": "A"
+      },
+      {
+        "date": "2026-11-20",
+        "what_zh": "Engineered Arts 以两笔带认股权的债务融资 2650 万美元，而非股权融资",
+        "source": "https://dealroom.co/news/174885-ameca-maker-engineered-arts-raised-26-5m-in-debt-filings-show/",
+        "grade": "B"
+      },
+      {
+        "date": "2026-12-10",
+        "what_zh": "三星自研人形引发 Rainbow Robotics 被边缘化担忧，股价异动后靠券商报告安抚",
+        "source": "https://biz.chosun.com/en/en-finance/2026/12/10/EDB253RYCZG2TO36QUOQ3DKW5Y/",
+        "grade": "B"
+      },
+      {
+        "date": "2026-12-13",
+        "what_zh": "anybotics.com 全站对抓取返回 403（含 /news、/robotics/anymal-x、info 子域），一手新闻稿无法取得，只能用 A3 采访替代",
+        "source": "https://www.anybotics.com/news/anymal-x-launch/",
+        "grade": "C"
+      }
+    ]
+  },
+  "unverified": [
+    {
+      "claim_zh": "Mobileye 以 9 亿美元收购 Mentee Robotics（TechCrunch、WSJ、Globes 标题均如此，官方公告未披露金额）",
+      "tried": "抓取 mobileye.com 官方新闻稿全文（无金额、只提 8-K）；reuters.com 返回 401；wsj.com 付费墙未抓"
+    },
+    {
+      "claim_zh": "三星电子持有 Rainbow Robotics 约 35% 股权、并拥有最高约 60% 的看涨期权",
+      "tried": "抓取 rainbow-robotics.com 官网与 Samsung Newsroom 搜索页（均无股权数据）；仅见韩文博客与券商转述，属 C 级，未采信"
+    },
+    {
+      "claim_zh": "Wandelbots 自 2022 年 1 月 8400 万美元 C 轮后未再融资",
+      "tried": "抓取 wandelbots.com/news（只有合作公告）；indexed.vc 显示 Last Round $84.0M Series C Jan 2022，但为聚合站 C 级；PR Newswire 原始稿未抓"
+    },
+    {
+      "claim_zh": "Agile Robots 的具名客户（如汽车主机厂）与 Agile ONE 的量产时间表/交付台数",
+      "tried": "抓取 agile-robots.com 首页与两篇人形新闻，均只写行业不写客户名；未找到客户方公告"
+    },
+    {
+      "claim_zh": "NEURA Robotics 的订单簿金额、客户名单与 4NE-1 实际交付台数",
+      "tried": "抓取 neura-robotics.com 两页与 Business Wire 全文，仅有投资方引语 multi-billion Euro order book，无具体数字"
+    },
+    {
+      "claim_zh": "Engineered Arts 的 Ameca 装机量、自由度规格与售价",
+      "tried": "engineeredarts.com/robots/ameca 与 /news/robots/ameca-desktop 均为纯 JS 渲染，正文与 raw HTML 都取不到规格；仅有第三方评测（C 级）"
+    },
+    {
+      "claim_zh": "ANYbotics 累计融资与最新一轮的准确日期/金额",
+      "tried": "anybotics.com 全站 403；EquityPitcher 只写 +2000 万美元、累计超 1.5 亿，未给日期"
+    },
+    {
+      "claim_zh": "Honda Avatar Robot 的 2030 年实用化目标与多指手 12kgf 指尖力",
+      "tried": "只抓到 global.honda 官方规格页（无时间表、无指尖力数据）；日媒 MONOist/robotstart 标题提及但属二手，未采信"
+    },
+    {
+      "claim_zh": "Intrinsic Core 的开源许可证类型",
+      "tried": "intrinsic.ai 仅有导航项 Open Source / Intrinsic Core，未抓到仓库或许可证页"
+    },
+    {
+      "claim_zh": "Mentee 在 2026 年的 POC 部署进展（WSJ 称 proof-of-concept deployments expected in 2026）",
+      "tried": "抓取 menteebot.com/blog 与 mobileye.com 新闻稿，均未提部署"
+    }
+  ]
+}

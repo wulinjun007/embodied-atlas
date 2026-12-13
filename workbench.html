@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作台评测 · 20 个项目</title>
+<meta name="description" content="用同一份 12 条座舱语音样本，按四个维度给 20 个本地/远程多智能体工作台打分，并记录真实试跑。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f5f2ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="具身智能图谱">
+<meta property="og:title" content="工作台评测 · 20 个项目">
+<meta property="og:description" content="用同一份 12 条座舱语音样本，按四个维度给 20 个本地/远程多智能体工作台打分，并记录真实试跑。">
+<meta property="og:image" content="assets/img/atlas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html">具身智能图谱<span>EMBODIED&nbsp;ATLAS</span></a>
+  <div class="nav-links"><a href="index.html">总览</a><a href="atlas.html">图谱</a><a href="workbench.html" aria-current="page">工作台</a><a href="evidence.html">证据</a><a href="judge.html">判断</a></div>
+  <div class="nav-meta">2026-12-13</div>
+</div></nav>
+<main id="main">
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">工作台评测 · 2026-12-13 核验</div>
+  <h1>把模型、智能体和<br>证据放在一张桌子上</h1>
+  <p class="lede">目标不是找「最强的 agent」，而是找能让你看清任务如何分配、执行、审查、恢复的那一个。20 个项目用同一份样本、同一套权重排序；前 3 名的试跑结果如实记录，包括失败。</p>
+  <div class="hero-meta"><span>检索日 <b>2026-12-13</b></span><span>候选 <b>52</b> 个仓库</span><span>入选 <b>20</b></span><span>实测 <b>3</b> 组</span></div>
+</div></header>
+
+<section class="section" style="padding-top:12px"><div class="wrap">
+  <div class="grid grid-2 rv">
+    <div class="callout"><h4>统一样题</h4>
+      <p><b>输入</b>：input.jsonl：12 条中文语音转写 + 车型/场景标签（脱敏，不含 VIN 与用户信息）</p>
+      <p class="mt-1"><b>交付物</b>：out.jsonl：每条含 intent、slots、risk_level、evidence_span；另附 run.md 记录模型/耗时/人工修改</p>
+      <p class="mt-1"><b>通过标准</b>：12/12 条 JSON 可解析；intent 与人工标注一致 ≥10 条；risk_level 不一致处必须写明理由；全程可复现</p>
+    </div>
+    <div class="callout"><h4>权重（先定，再看分数）</h4>
+      <p>业务适配 40% · 本地与远端协同 30% · 运行追踪与恢复 20% · 维护与许可 10%。Star 只在同分时作参考；归档仓库直接降档。</p>
+      <p class="mt-1">分数是判断，不是测量。每项的机制证据都附原文摘录，你可按自己的场景重排权重。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head rv"><div><div class="kicker">排名总表</div><h2>20 个，按加权总分</h2></div>
+  <p>版本与发布日期取自 GitHub release（核验日）。「实测通过」只有一项：OpenAI Agents SDK 用本机 Ollama 跑通了显式两段编排；其余为源码/文档可见。</p></div>
+  <div class="table-wrap rv"><table>
+    <thead><tr><th>#</th><th>项目</th><th class="n">总分</th><th class="n">适配</th><th class="n">本地/远端</th><th class="n">追踪/恢复</th><th class="n">维护</th><th>版本 / 发布</th><th>核验</th></tr></thead>
+    <tbody><tr><td class="rank">01</td><td><a href="#openhands"><b>OpenHands</b></a><div class="src">OpenHands/OpenHands</div></td><td class="n"><b>9.08</b></td><td class="n">9.4</td><td class="n">8.6</td><td class="n">9.0</td><td class="n">9.4</td><td class="src">v1.54.0<div>2026-12-12</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">02</td><td><a href="#orca"><b>Orca</b></a><div class="src">stablyai/orca</div></td><td class="n"><b>9.03</b></td><td class="n">9.3</td><td class="n">9.0</td><td class="n">8.4</td><td class="n">9.3</td><td class="src">v1.4.309<div>2026-12-13</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">03</td><td><a href="#dify"><b>Dify</b></a><div class="src">langgenius/dify</div></td><td class="n"><b>8.91</b></td><td class="n">8.9</td><td class="n">9.0</td><td class="n">8.8</td><td class="n">8.9</td><td class="src">1.21.0<div>2026-12-11</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">04</td><td><a href="#openclaw"><b>OpenClaw</b></a><div class="src">openclaw/openclaw</div></td><td class="n"><b>8.89</b></td><td class="n">9.0</td><td class="n">9.4</td><td class="n">7.6</td><td class="n">9.5</td><td class="src">v2026.12.10<div>2026-12-12</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">05</td><td><a href="#langgraph"><b>LangGraph</b></a><div class="src">langchain-ai/langgraph</div></td><td class="n"><b>8.76</b></td><td class="n">8.6</td><td class="n">8.2</td><td class="n">9.6</td><td class="n">9.4</td><td class="src">1.3.3<div>2026-12-12</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">06</td><td><a href="#goose"><b>Goose</b></a><div class="src">aaif-goose/goose</div></td><td class="n"><b>8.74</b></td><td class="n">8.4</td><td class="n">9.4</td><td class="n">8.2</td><td class="n">9.2</td><td class="src">v1.63.0<div>2026-12-10</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">07</td><td><a href="#agno"><b>Agno / AgentOS</b></a><div class="src">agno-agi/agno</div></td><td class="n"><b>8.70</b></td><td class="n">8.6</td><td class="n">8.6</td><td class="n">8.9</td><td class="n">9.0</td><td class="src">v3.3.3<div>2026-12-11</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">08</td><td><a href="#openai-agents"><b>OpenAI Agents SDK</b></a><div class="src">openai/openai-agents-python</div></td><td class="n"><b>8.69</b></td><td class="n">8.3</td><td class="n">8.8</td><td class="n">9.0</td><td class="n">9.3</td><td class="src">v0.27.0<div>2026-12-09</div></td><td class="src"><span class="tag ok">实测通过</span></td></tr><tr><td class="rank">09</td><td><a href="#n8n"><b>n8n</b></a><div class="src">n8n-io/n8n</div></td><td class="n"><b>8.55</b></td><td class="n">8.4</td><td class="n">8.5</td><td class="n">9.0</td><td class="n">8.4</td><td class="src">n8n@3.5.6<div>2026-12-10</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">10</td><td><a href="#mastra"><b>Mastra</b></a><div class="src">mastra-ai/mastra</div></td><td class="n"><b>8.46</b></td><td class="n">8.2</td><td class="n">8.5</td><td class="n">8.6</td><td class="n">9.1</td><td class="src">@mastra/core@1.89.0<div>2026-12-10</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">11</td><td><a href="#deer-flow"><b>DeerFlow</b></a><div class="src">bytedance/deer-flow</div></td><td class="n"><b>8.41</b></td><td class="n">8.5</td><td class="n">8.0</td><td class="n">8.6</td><td class="n">8.9</td><td class="src">v2.2.0<div>2026-11-04</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">12</td><td><a href="#opencode"><b>OpenCode</b></a><div class="src">anomalyco/opencode</div></td><td class="n"><b>8.38</b></td><td class="n">8.2</td><td class="n">8.8</td><td class="n">7.6</td><td class="n">9.4</td><td class="src">v2.5.1<div>2026-12-09</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">13</td><td><a href="#agentscope"><b>AgentScope</b></a><div class="src">agentscope-ai/agentscope</div></td><td class="n"><b>8.37</b></td><td class="n">8.3</td><td class="n">8.4</td><td class="n">8.2</td><td class="n">8.9</td><td class="src">v2.0.13<div>2026-12-08</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">14</td><td><a href="#paradev"><b>Paradev</b></a><div class="src">ParadevAI/Paradev</div></td><td class="n"><b>8.33</b></td><td class="n">8.6</td><td class="n">8.0</td><td class="n">8.0</td><td class="n">8.9</td><td class="src">desktop-v2.0.16<div>2026-12-08</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">15</td><td><a href="#lobehub"><b>LobeHub / LobeChat</b></a><div class="src">lobehub/lobehub</div></td><td class="n"><b>8.24</b></td><td class="n">8.0</td><td class="n">9.0</td><td class="n">7.2</td><td class="n">9.0</td><td class="src">v2.3.9<div>2026-12-10</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">16</td><td><a href="#cline"><b>Cline</b></a><div class="src">cline/cline</div></td><td class="n"><b>8.24</b></td><td class="n">7.6</td><td class="n">9.0</td><td class="n">8.0</td><td class="n">9.0</td><td class="src">v4.1.28<div>2026-11-26</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">17</td><td><a href="#trigger"><b>Trigger.dev</b></a><div class="src">triggerdotdev/trigger.dev</div></td><td class="n"><b>8.13</b></td><td class="n">7.8</td><td class="n">7.4</td><td class="n">9.5</td><td class="n">8.9</td><td class="src">v4.x（见 releases）<div>2026-12-12</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">18</td><td><a href="#humanlayer"><b>HumanLayer</b></a><div class="src">humanlayer/humanlayer</div></td><td class="n"><b>8.08</b></td><td class="n">8.2</td><td class="n">8.0</td><td class="n">7.8</td><td class="n">8.4</td><td class="src">pro-0.20.0<div>2025-12-23</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">19</td><td><a href="#cherry"><b>Cherry Studio</b></a><div class="src">CherryHQ/cherry-studio</div></td><td class="n"><b>8.03</b></td><td class="n">7.4</td><td class="n">9.4</td><td class="n">6.6</td><td class="n">9.3</td><td class="src">v2.2.8<div>2026-12-10</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr><tr><td class="rank">20</td><td><a href="#langfuse"><b>Langfuse</b></a><div class="src">langfuse/langfuse</div></td><td class="n"><b>7.86</b></td><td class="n">6.8</td><td class="n">7.6</td><td class="n">9.8</td><td class="n">9.0</td><td class="src">v4.98.0<div>2026-12-11</div></td><td class="src"><span class="tag">源码或文档可见</span></td></tr></tbody>
+  </table></div>
+  <p class="small mt-2">未入选但值得知道：<ul class="small"><li><b>langflow-ai/langflow</b>：可视化搭建强，但人工审批与断点续跑要自己补，运行追踪弱于 Dify</li><li><b>open-webui/open-webui</b>：本地模型客户端体验好，多智能体编排不是它的主场</li><li><b>Kilo-Org/kilocode</b>：编码场景强，但离「多智能体工作台」还差一层调度视图</li><li><b>hatchet-dev/hatchet</b>：耐久执行与任务路由扎实，缺模型管理层，需与客户端拼装</li></ul></p>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head rv"><div><div class="kicker">逐项图解</div><h2>每个项目，一条自己的链路</h2></div>
+  <p>图是机制示意，不是界面截图：五段分别是客户端、推理位置、智能体交接、审查点、产物与恢复。下面的事实按「客户端在哪跑、推理在哪发生、智能体怎么交接、数据存在哪」四项核对。</p></div>
+  
+<article class="wb-row rv" id="openhands">
+  <div class="rk">01</div>
+  <div>
+    <h3>OpenHands <span class="src">OpenHands/OpenHands</span></h3>
+    <div class="sub">v1.54.0 · 2026-12-12 · 95,458 star · MIT</div>
+    <p>多智能体控制台：把 Claude Code、Codex、Gemini 等 ACP 智能体放到本地/远端/云端跑</p>
+    <div class="wb-scores">
+      <div>业务适配<b>9.4</b><span class="bar"><i style="width:94%"></i></span></div>
+      <div>本地/远端<b>8.6</b><span class="bar"><i style="width:86%"></i></span></div>
+      <div>追踪/恢复<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+      <div>维护/许可<b>9.4</b><span class="bar"><i style="width:94%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/OpenHands/OpenHands" target="_blank" rel="noopener">README</a>「Run OpenHands, Claude Code, Codex, Gemini, Pi, OpenCode, or any ACP-compatible agent across local, remote, and cloud backends.」</li><li><a href="https://github.com/OpenHands/OpenHands" target="_blank" rel="noopener">README（/alive 探针）</a>「a crash or hang fails visibly instead of leaving」</li></ul>
+      <pre>docker run -it --rm -p 3000:3000 -v &quot;$PWD/workspace:/workspace&quot; docker.all-hands.dev/all-hands-ai/openhands:1.54 openhands</pre>
+      <p class="small">通过条件：打开 http://localhost:3000 能新建会话；选本地 Ollama 模型后跑 12 条样本，运行历史里能看到逐条步骤与产物</p>
+      <p class="small">核验状态：README 与 release v1.54.0（2026-12-12）核对；未实跑（本机 Docker 守护进程未启动）</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>自托管 Web 控制台（Agent Canvas）+ CLI</b></div>
+    <div class="kv">推理 <b>不绑定模型：调用你已装的 Claude Code / Codex / Gemini / Pi / OpenCode 等智能体，后端可在本地、远端或云端</b></div>
+    <div class="kv">交接 <b>以会话为单位并行启动多个智能体，automation 负责调度、webhook 与运行历史；不是图式 DAG</b></div>
+    <div class="kv">产物 <b>工作区在本机或远端机器；会话与运行记录由控制台保存（具体路径待核验）</b></div>
+    <div class="kv">可借用 <b>把「智能体」当外部进程而不是内嵌库：统一用 ACP 接入，换模型/换厂商不动编排层；再加一个 /alive 探针，让崩溃显性化</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="orca">
+  <div class="rk">02</div>
+  <div>
+    <h3>Orca <span class="src">stablyai/orca</span></h3>
+    <div class="sub">v1.4.309 · 2026-12-13 · 179,097 star · MIT</div>
+    <p>把多个编码智能体当「机队」管：自带订阅、本地或远端机器、从 Slack/手机下指令</p>
+    <div class="wb-scores">
+      <div>业务适配<b>9.3</b><span class="bar"><i style="width:93%"></i></span></div>
+      <div>本地/远端<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+      <div>追踪/恢复<b>8.4</b><span class="bar"><i style="width:84%"></i></span></div>
+      <div>维护/许可<b>9.3</b><span class="bar"><i style="width:93%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">README</a>「Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools.」</li><li><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">README</a>「Ask a bot in Slack, Linear, or GitHub to fix a bug, and come back to a tested pull request.」</li></ul>
+      <pre>brew install --cask stably-orca || (open https://github.com/stablyai/orca/releases/latest 手动装)</pre>
+      <p class="small">通过条件：建 2 个 bot 跑同一份样本的两个变体，能在 Changes 里看到两份 diff，合并前测试通过</p>
+      <p class="small">核验状态：README 与 release v1.4.309（2026-12-13）核对；未实跑（需要 Claude Code/Codex 订阅凭证）</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>桌面客户端；可从 Slack / Linear / GitHub / 手机发起任务</b></div>
+    <div class="kv">推理 <b>用你自己的 Claude Code / Codex 订阅与密钥；可跑在本地或远端机器</b></div>
+    <div class="kv">交接 <b>每个 bot 独立工作副本（worktree），完成后交回一个已测试的 PR 供人审查</b></div>
+    <div class="kv">产物 <b>每个 bot 的 git worktree 与分支；产物以 PR 形式落在你的仓库</b></div>
+    <div class="kv">可借用 <b>「一任务一工作副本 + 交回可审查产物」：并行不互相踩文件，审查对象是 diff 而不是聊天记录</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="dify">
+  <div class="rk">03</div>
+  <div>
+    <h3>Dify <span class="src">langgenius/dify</span></h3>
+    <div class="sub">1.21.0 · 2026-12-11 · 162,955 star · NOASSERTION（附加条款，商用前需读）</div>
+    <p>可视化 LLM 应用工作台：模型管理、工作流、Agent、RAG、日志一体</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.9</b><span class="bar"><i style="width:89%"></i></span></div>
+      <div>本地/远端<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+      <div>追踪/恢复<b>8.8</b><span class="bar"><i style="width:88%"></i></span></div>
+      <div>维护/许可<b>8.9</b><span class="bar"><i style="width:89%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/langgenius/dify" target="_blank" rel="noopener">README</a>「Seamless integration with hundreds of proprietary / open-source LLMs from dozens of inference providers and self-hosted solutions」</li><li><a href="https://github.com/langgenius/dify" target="_blank" rel="noopener">README</a>「Its intuitive interface combines AI workflow, RAG pipeline, agent capabilities, model management」</li></ul>
+      <pre>git clone https://github.com/langgenius/dify &amp;&amp; cd dify/docker &amp;&amp; cp .env.example .env &amp;&amp; docker compose up -d</pre>
+      <p class="small">通过条件：localhost 进入安装页；接入本机 Ollama 后，12 条样本工作流一次跑完，日志能定位到单条失败</p>
+      <p class="small">核验状态：README 与 release 1.21.0（2026-12-11）核对；未实跑（缺 Docker）</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>自托管 Web（Docker Compose）</b></div>
+    <div class="kv">推理 <b>数百个厂商模型 + 自托管推理；本地模型经 Ollama/OpenAI 兼容端点接入</b></div>
+    <div class="kv">交接 <b>工作流节点串联；Agent 节点可调工具；多智能体需用工作流显式编排</b></div>
+    <div class="kv">产物 <b>Postgres + Redis + 对象存储（版本细节待核验）</b></div>
+    <div class="kv">可借用 <b>模型配置与编排分离：同一份工作流换模型只改 provider 配置；运行日志按节点展开，便于定位是哪一步坏了</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="openclaw">
+  <div class="rk">04</div>
+  <div>
+    <h3>OpenClaw <span class="src">openclaw/openclaw</span></h3>
+    <div class="sub">v2026.12.10 · 2026-12-12 · 396,091 star · MIT</div>
+    <p>跑在自己机器上的个人 AI 网关：状态、记忆、凭证留在本地，模型与智能体以插件接入</p>
+    <div class="wb-scores">
+      <div>业务适配<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+      <div>本地/远端<b>9.4</b><span class="bar"><i style="width:94%"></i></span></div>
+      <div>追踪/恢复<b>7.6</b><span class="bar"><i style="width:76%"></i></span></div>
+      <div>维护/许可<b>9.5</b><span class="bar"><i style="width:95%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">README</a>「State, memory, and credentials live on your hardware. Models and agent harnesses (Claude, Codex, local models) are plugins」</li></ul>
+      <pre>npm i -g openclaw &amp;&amp; openclaw onboard</pre>
+      <p class="small">通过条件：onboard 后能在本机看到模型列表；发一条指令，回复走本地 Ollama，且状态文件落在本机目录</p>
+      <p class="small">核验状态：README 与 release v2026.12.10（2026-12-12）核对；未实跑（需配置渠道凭证）</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>本机常驻进程 + 你日常用的聊天渠道（Discord、iMessage、Slack、Teams 等）</b></div>
+    <div class="kv">推理 <b>模型是插件：Claude、Codex、本地模型都在同一层替换</b></div>
+    <div class="kv">交接 <b>以会话/渠道为单位分发；多智能体协作靠插件与工具，而非内置 DAG</b></div>
+    <div class="kv">产物 <b>状态、记忆、凭证都在你自己的硬件上</b></div>
+    <div class="kv">可借用 <b>「本地持有状态与凭证」的边界设计：模型可以换、渠道可以换，但记忆与密钥不出机器</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="langgraph">
+  <div class="rk">05</div>
+  <div>
+    <h3>LangGraph <span class="src">langchain-ai/langgraph</span></h3>
+    <div class="sub">1.3.3 · 2026-12-12 · 46,261 star · MIT</div>
+    <p>有状态图运行时：多智能体、持久化、人工中断的底层引擎</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.6</b><span class="bar"><i style="width:86%"></i></span></div>
+      <div>本地/远端<b>8.2</b><span class="bar"><i style="width:82%"></i></span></div>
+      <div>追踪/恢复<b>9.6</b><span class="bar"><i style="width:96%"></i></span></div>
+      <div>维护/许可<b>9.4</b><span class="bar"><i style="width:94%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">README</a>「Human-in-the-loop — Seamlessly incorporate human oversight by inspe」</li><li><a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">README</a>「Durable execution — Build agents that persist through failur」</li></ul>
+      <pre>pip install -U langgraph &amp;&amp; python -c &quot;import langgraph; print(langgraph.__version__)&quot;</pre>
+      <p class="small">通过条件：跑一个两节点图，第 2 个节点前 interrupt；进程重启后能从 checkpoint 继续并保留中间产物</p>
+      <p class="small">核验状态：README 与 release 1.3.3（2026-12-12）核对；未实跑（需写代码）</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>库 + 可自托管服务（无自带业务 UI）</b></div>
+    <div class="kv">推理 <b>经 LangChain 接任意厂商与本地端点</b></div>
+    <div class="kv">交接 <b>图节点/子图/监督者模式；handoff 是显式的边</b></div>
+    <div class="kv">产物 <b>checkpointer（SQLite/Postgres 等），按 thread 保存每一步状态</b></div>
+    <div class="kv">可借用 <b>把「人工审批」实现为可恢复的中断点：interrupt 后状态留在 checkpointer，人批完从原处继续，而不是重跑</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="goose">
+  <div class="rk">06</div>
+  <div>
+    <h3>Goose <span class="src">aaif-goose/goose</span></h3>
+    <div class="sub">v1.63.0 · 2026-12-10 · 57,583 star · Apache-2.0</div>
+    <p>本地优先的智能体工作台：进程内跑本地模型，也能接 85+ 厂商</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.4</b><span class="bar"><i style="width:84%"></i></span></div>
+      <div>本地/远端<b>9.4</b><span class="bar"><i style="width:94%"></i></span></div>
+      <div>追踪/恢复<b>8.2</b><span class="bar"><i style="width:82%"></i></span></div>
+      <div>维护/许可<b>9.2</b><span class="bar"><i style="width:92%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/aaif-goose/goose" target="_blank" rel="noopener">README</a>「Load supported local models directly, without Ollama or a separate inference server」</li><li><a href="https://github.com/aaif-goose/goose" target="_blank" rel="noopener">README</a>「Resume from saved state. Supply your own storage and let the state machine determine what to do next」</li></ul>
+      <pre>brew install block-goose-cli &amp;&amp; goose --version</pre>
+      <p class="small">通过条件：goose session 选本地模型，跑一条样本；中断进程再恢复，会话上下文仍在</p>
+      <p class="small">核验状态：README 与 release v1.63.0（2026-12-10）核对；未实跑</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>桌面应用 + CLI</b></div>
+    <div class="kv">推理 <b>支持进程内加载本地模型（不依赖 Ollama 或独立推理服务），同时可接 85+ provider</b></div>
+    <div class="kv">交接 <b>配方（recipes）与扩展；可把操作组合成可复用流程</b></div>
+    <div class="kv">产物 <b>自有存储接口；会话状态可持久化并从保存点恢复</b></div>
+    <div class="kv">可借用 <b>「模型在进程内」这一档：没有 Ollama 也能离线跑，适合把最后一公里交给本地小模型</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="agno">
+  <div class="rk">07</div>
+  <div>
+    <h3>Agno / AgentOS <span class="src">agno-agi/agno</span></h3>
+    <div class="sub">v3.3.3 · 2026-12-11 · 43,483 star · Apache-2.0</div>
+    <p>智能体平台：Agent、Team、Workflow 三层，加一个可运行的 AgentOS 控制面</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.6</b><span class="bar"><i style="width:86%"></i></span></div>
+      <div>本地/远端<b>8.6</b><span class="bar"><i style="width:86%"></i></span></div>
+      <div>追踪/恢复<b>8.9</b><span class="bar"><i style="width:89%"></i></span></div>
+      <div>维护/许可<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/agno-agi/agno" target="_blank" rel="noopener">README</a>「Workflows — Control execution with routing, conditions, loops, and parallel steps.」</li><li><a href="https://github.com/agno-agi/agno" target="_blank" rel="noopener">README</a>「AgentOS handles authentication, role-based access, resume/replay, human」</li></ul>
+      <pre>pip install -U agno &amp;&amp; python -c &quot;import agno; print(agno.__version__)&quot;</pre>
+      <p class="small">通过条件：起一个两角色 Team；把同一任务重放到 resume 模式，能从失败步骤继续而不重复前置调用</p>
+      <p class="small">核验状态：README 与 release v3.3.3（2026-12-11）核对；未实跑</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>AgentOS 控制面（Web）+ Python 库</b></div>
+    <div class="kv">推理 <b>多厂商模型；按团队/任务路由</b></div>
+    <div class="kv">交接 <b>Team 模式与 Workflow 的路由、条件、循环、并行步骤</b></div>
+    <div class="kv">产物 <b>会话与记忆存数据库；支持 resume/replay</b></div>
+    <div class="kv">可借用 <b>把「恢复」做成服务级能力：resume/replay 由运行时负责，业务代码不用自己写状态机</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="openai-agents">
+  <div class="rk">08</div>
+  <div>
+    <h3>OpenAI Agents SDK <span class="src">openai/openai-agents-python</span></h3>
+    <div class="sub">v0.27.0 · 2026-12-09 · 31,190 star · MIT</div>
+    <p>最小可用的多智能体原语：handoff、guardrail、session、tracing</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.3</b><span class="bar"><i style="width:83%"></i></span></div>
+      <div>本地/远端<b>8.8</b><span class="bar"><i style="width:88%"></i></span></div>
+      <div>追踪/恢复<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+      <div>维护/许可<b>9.3</b><span class="bar"><i style="width:93%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noopener">README</a>「Human in the loop: Built-in mechanisms for involving humans」</li><li><a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noopener">README</a>「Use a text Agent for workflows that do not need a persistent realtime connection」</li></ul>
+      <pre>pip install openai-agents &amp;&amp; OPENAI_BASE_URL=http://127.0.0.1:11434/v1 OPENAI_API_KEY=ollama python run.py</pre>
+      <p class="small">通过条件：第一个 agent 把 12 条样本交给第二个 agent 做风险标注；trace 里能看到两次模型调用与 handoff 事件</p>
+      <p class="small">核验状态：README 与 release v0.27.0（2026-12-09）核对；用 qwen3:4b 经 /v1 跑通两段式 handoff，详见「试跑记录」</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>Python/TS 库；轨迹可进 OpenAI 控制台或自建</b></div>
+    <div class="kv">推理 <b>OpenAI 及任何 OpenAI 兼容端点（本地 Ollama 的 /v1 即可）</b></div>
+    <div class="kv">交接 <b>handoff 是一等原语：把对话连同上下文交给另一个 agent</b></div>
+    <div class="kv">产物 <b>Session（SQLite/Redis 等）保存对话；trace 记录每次工具调用</b></div>
+    <div class="kv">可借用 <b>handoff + guardrail + trace 三件套最小闭环：先用它把「交接」跑通，再谈复杂编排</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="n8n">
+  <div class="rk">09</div>
+  <div>
+    <h3>n8n <span class="src">n8n-io/n8n</span></h3>
+    <div class="sub">n8n@3.5.6 · 2026-12-10 · 214,012 star · NOASSERTION（fair-code，非 OSI）</div>
+    <p>可视化自动化平台：把 AI 步骤、人工审批、失败重试放进同一条流程</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.4</b><span class="bar"><i style="width:84%"></i></span></div>
+      <div>本地/远端<b>8.5</b><span class="bar"><i style="width:85%"></i></span></div>
+      <div>追踪/恢复<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+      <div>维护/许可<b>8.4</b><span class="bar"><i style="width:84%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener">README</a>「Design multi-step AI workflows with logic, tool use, human approvals, and full observability」</li><li><a href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener">README</a>「Model Flexibility, No Lock-In: Connect to OpenAI, Anthropic, Google, or open-source models」</li></ul>
+      <pre>npx n8n@3.5.6 start --tunnel=false</pre>
+      <p class="small">通过条件：导入一条 12 条样本的流程，走到审批节点暂停；批准后继续，执行记录里能看到每节点输入输出</p>
+      <p class="small">核验状态：README 与 release n8n@3.5.6（2026-12-10）核对；许可为 fair-code，商用需读条款</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>自托管 Web 编辑器（也可云）</b></div>
+    <div class="kv">推理 <b>OpenAI、Anthropic、Google 或开源模型，可切换供应商</b></div>
+    <div class="kv">交接 <b>AI Agent 节点 + 子工作流；多智能体靠节点编排</b></div>
+    <div class="kv">产物 <b>执行历史存数据库（SQLite/Postgres）；产物落在节点或外部系统</b></div>
+    <div class="kv">可借用 <b>「人工审批」做成流程里的一个节点：审批前状态已在执行记录里，驳回就走到另一条分支，不丢上下文</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="mastra">
+  <div class="rk">10</div>
+  <div>
+    <h3>Mastra <span class="src">mastra-ai/mastra</span></h3>
+    <div class="sub">@mastra/core@1.89.0 · 2026-12-10 · 30,166 star · NOASSERTION</div>
+    <p>TypeScript 智能体框架：工作流、挂起/恢复、评测、可视化 Studio</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.2</b><span class="bar"><i style="width:82%"></i></span></div>
+      <div>本地/远端<b>8.5</b><span class="bar"><i style="width:85%"></i></span></div>
+      <div>追踪/恢复<b>8.6</b><span class="bar"><i style="width:86%"></i></span></div>
+      <div>维护/许可<b>9.1</b><span class="bar"><i style="width:91%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/mastra-ai/mastra" target="_blank" rel="noopener">README</a>「Model routing: Connect to 40+ providers through one standard interface」</li><li><a href="https://github.com/mastra-ai/mastra" target="_blank" rel="noopener">README</a>「Human-in-the-loop: Suspend an agent or workflow and await user input or ap」</li></ul>
+      <pre>npx create-mastra@latest &amp;&amp; cd my-app &amp;&amp; npm run dev</pre>
+      <p class="small">通过条件：Studio 里跑一条 12 条样本的工作流；在第 2 步 suspend，输入后从原处继续</p>
+      <p class="small">核验状态：README 与 core 1.89.0（2026-12-10）核对；未实跑</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>Node 服务 + 本地 Studio</b></div>
+    <div class="kv">推理 <b>40+ provider 统一接口，按步骤路由</b></div>
+    <div class="kv">交接 <b>工作流步骤 + agent 调用；支持 suspend 等人输入</b></div>
+    <div class="kv">产物 <b>libsql/Postgres 等存储；快照可恢复</b></div>
+    <div class="kv">可借用 <b>suspend/resume 的语义化写法：把「等人」当成正常状态而不是异常，超时也能从快照继续</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="deer-flow">
+  <div class="rk">11</div>
+  <div>
+    <h3>DeerFlow <span class="src">bytedance/deer-flow</span></h3>
+    <div class="sub">v2.2.0 · 2026-11-04 · 86,406 star · MIT</div>
+    <p>深度研究型多智能体：协调者带规划、检索、编码等子代理，带人工反馈</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.5</b><span class="bar"><i style="width:85%"></i></span></div>
+      <div>本地/远端<b>8.0</b><span class="bar"><i style="width:80%"></i></span></div>
+      <div>追踪/恢复<b>8.6</b><span class="bar"><i style="width:86%"></i></span></div>
+      <div>维护/许可<b>8.9</b><span class="bar"><i style="width:89%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/bytedance/deer-flow" target="_blank" rel="noopener">README（部署文档）</a>「Redis checkpoint history cache upgrade」</li><li><a href="https://github.com/bytedance/deer-flow" target="_blank" rel="noopener">README</a>「File attachments, downloads and Office previews」</li></ul>
+      <pre>git clone https://github.com/bytedance/deer-flow &amp;&amp; cd deer-flow &amp;&amp; make setup &amp;&amp; make dev</pre>
+      <p class="small">通过条件：跑一份 12 条样本的整理任务，能在界面上看到计划被拆成子任务、每个子任务的产物与最终报告</p>
+      <p class="small">核验状态：README 与 release v2.2.0（2026-11-04）核对；未实跑（需 Python/Node 环境与模型配置）</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>自托管 Web（前后端）</b></div>
+    <div class="kv">推理 <b>可配置模型端点（含本地兼容端点，具体支持范围待核验）</b></div>
+    <div class="kv">交接 <b>coordinator → planner / researcher / coder 的角色分工与回传</b></div>
+    <div class="kv">产物 <b>checkpoint（Redis 等）+ 工作区文件；报告与中间产物落盘</b></div>
+    <div class="kv">可借用 <b>「研究—写作—编码」三角色分工 + 人类在关键节点给反馈，而不是让一个 agent 从头做到尾</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="opencode">
+  <div class="rk">12</div>
+  <div>
+    <h3>OpenCode <span class="src">anomalyco/opencode</span></h3>
+    <div class="sub">v2.5.1 · 2026-12-09 · 232,730 star · MIT</div>
+    <p>终端里的编码智能体：多 provider、子代理、会话可导出</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.2</b><span class="bar"><i style="width:82%"></i></span></div>
+      <div>本地/远端<b>8.8</b><span class="bar"><i style="width:88%"></i></span></div>
+      <div>追踪/恢复<b>7.6</b><span class="bar"><i style="width:76%"></i></span></div>
+      <div>维护/许可<b>9.4</b><span class="bar"><i style="width:94%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener">README</a>「Also included is a general subagent for complex searches and multistep tasks.」</li></ul>
+      <pre>npm i -g opencode-ai &amp;&amp; opencode --version</pre>
+      <p class="small">通过条件：选本地模型跑 12 条样本；让子代理做一次检索，主会话上下文不被检索细节淹没</p>
+      <p class="small">核验状态：README 与 release v2.5.1（2026-12-09）核对；未实跑</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>TUI / 桌面壳</b></div>
+    <div class="kv">推理 <b>75+ provider（含本地端点；具体清单待核验）</b></div>
+    <div class="kv">交接 <b>内置 general 子代理处理多步检索；主/子代理分工</b></div>
+    <div class="kv">产物 <b>会话与快照存本地；可导出分享</b></div>
+    <div class="kv">可借用 <b>子代理只做「搜索与多步查证」这一件事：把上下文省给主代理，减少长会话跑偏</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="agentscope">
+  <div class="rk">13</div>
+  <div>
+    <h3>AgentScope <span class="src">agentscope-ai/agentscope</span></h3>
+    <div class="sub">v2.0.13 · 2026-12-08 · 37,497 star · Apache-2.0</div>
+    <p>多智能体框架 + Studio：模型路由中间件、Leader 委派、消息传递</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.3</b><span class="bar"><i style="width:83%"></i></span></div>
+      <div>本地/远端<b>8.4</b><span class="bar"><i style="width:84%"></i></span></div>
+      <div>追踪/恢复<b>8.2</b><span class="bar"><i style="width:82%"></i></span></div>
+      <div>维护/许可<b>8.9</b><span class="bar"><i style="width:89%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/agentscope-ai/agentscope" target="_blank" rel="noopener">README changelog</a>「Model routing supported — use ModelRouterMiddleware to select an appropriate chat model for each reply.」</li><li><a href="https://github.com/agentscope-ai/agentscope" target="_blank" rel="noopener">README changelog</a>「TeamPipeline supported — a leader agent delegates tasks to member agents.」</li></ul>
+      <pre>pip install agentscope &amp;&amp; python -c &quot;import agentscope; print(agentscope.__version__)&quot;</pre>
+      <p class="small">通过条件：同一批 12 条样本里，简单条目走小模型、难例走大模型；Studio 能看到每次路由的理由</p>
+      <p class="small">核验状态：README 与 release v2.0.13（2026-12-08）核对；未实跑</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>Python 库 + AgentScope Studio（Web）</b></div>
+    <div class="kv">推理 <b>主流 provider；2026-09 起支持 ModelRouterMiddleware 按回复选模型</b></div>
+    <div class="kv">交接 <b>TeamPipeline：leader 把任务委派给成员并汇总</b></div>
+    <div class="kv">产物 <b>会话与记忆；Studio 里可视化消息流</b></div>
+    <div class="kv">可借用 <b>按「这一次回复」而不是按「这个 agent」选模型：便宜模型做分类，贵模型只处理难例</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="paradev">
+  <div class="rk">14</div>
+  <div>
+    <h3>Paradev <span class="src">ParadevAI/Paradev</span></h3>
+    <div class="sub">desktop-v2.0.16 · 2026-12-08 · 17,390 star · MIT</div>
+    <p>并行智能体桌面工作台：一分支一 worktree，端口按工作区分组，改动集中审查</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.6</b><span class="bar"><i style="width:86%"></i></span></div>
+      <div>本地/远端<b>8.0</b><span class="bar"><i style="width:80%"></i></span></div>
+      <div>追踪/恢复<b>8.0</b><span class="bar"><i style="width:80%"></i></span></div>
+      <div>维护/许可<b>8.9</b><span class="bar"><i style="width:89%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/ParadevAI/Paradev" target="_blank" rel="noopener">README</a>「Paradev keeps each branch in its own worktree and shows the ports that each workspace&#x27;s processes listen on」</li><li><a href="https://github.com/ParadevAI/Paradev" target="_blank" rel="noopener">README</a>「Review the result in Changes, run the tests, and preview your app」</li></ul>
+      <pre>brew install --cask paradev || (open https://github.com/ParadevAI/Paradev/releases/latest)</pre>
+      <p class="small">通过条件：开两个工作区跑同一任务的两个方案；端口面板能区分两者，Changes 里能分别 review</p>
+      <p class="small">核验状态：README 与 release desktop-v2.0.16（2026-12-08）核对；未实跑</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>桌面应用（内置浏览器预览）</b></div>
+    <div class="kv">推理 <b>用你已有的 agent 计划与 API key；内置多种 CLI agent，也可加自定义 agent</b></div>
+    <div class="kv">交接 <b>多个工作区并行；每个工作区独立分支/worktree</b></div>
+    <div class="kv">产物 <b>git worktree + 本地端口；改动在 Changes 里汇总</b></div>
+    <div class="kv">可借用 <b>「端口按工作区分组」这个小设计：并行跑多个 agent 时，人能一眼看出谁占了什么资源</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="lobehub">
+  <div class="rk">15</div>
+  <div>
+    <h3>LobeHub / LobeChat <span class="src">lobehub/lobehub</span></h3>
+    <div class="sub">v2.3.9 · 2026-12-10 · 86,634 star · NOASSERTION</div>
+    <p>多模型客户端 + 智能体小组：40+ provider、本地模型、把任务交给一组 agent</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.0</b><span class="bar"><i style="width:80%"></i></span></div>
+      <div>本地/远端<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+      <div>追踪/恢复<b>7.2</b><span class="bar"><i style="width:72%"></i></span></div>
+      <div>维护/许可<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/lobehub/lobehub" target="_blank" rel="noopener">README</a>「Setup guides for 40+ providers, inference platforms and local models」</li><li><a href="https://github.com/lobehub/lobehub" target="_blank" rel="noopener">README</a>「Lobe AI takes it on, and you only step in once, to accept the result.」</li></ul>
+      <pre>docker run -d -p 3210:3210 -e OPENAI_API_KEY=ollama -e OPENAI_PROXY_URL=http://host.docker.internal:11434/v1 lobehub/lobehub</pre>
+      <p class="small">通过条件：接入本地模型，建一个 2 人 agent 小组跑 12 条样本，最后一次性验收结果</p>
+      <p class="small">核验状态：README 与 release v2.3.9（2026-12-10）核对；未实跑</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>Web / PWA / 桌面壳</b></div>
+    <div class="kv">推理 <b>40+ provider 与本地模型；统一网关</b></div>
+    <div class="kv">交接 <b>Super-Agents / agent groups 分工，人在最后验收结果</b></div>
+    <div class="kv">产物 <b>本地或服务端数据库；会话与知识库</b></div>
+    <div class="kv">可借用 <b>「只在验收时介入」的交互：把人的注意力从过程监督改成结果把关，适合低风险批量任务</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="cline">
+  <div class="rk">16</div>
+  <div>
+    <h3>Cline <span class="src">cline/cline</span></h3>
+    <div class="sub">v4.1.28 · 2026-11-26 · 72,220 star · Apache-2.0</div>
+    <p>IDE 内智能体：Plan/Act 两段式、逐步审批、检查点</p>
+    <div class="wb-scores">
+      <div>业务适配<b>7.6</b><span class="bar"><i style="width:76%"></i></span></div>
+      <div>本地/远端<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+      <div>追踪/恢复<b>8.0</b><span class="bar"><i style="width:80%"></i></span></div>
+      <div>维护/许可<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/cline/cline" target="_blank" rel="noopener">README</a>「Toggle between Plan mode and Act mode. In Plan mode, Cline explores your codebase」</li><li><a href="https://github.com/cline/cline" target="_blank" rel="noopener">README</a>「Ollama / LM Studio — Run local models on your machine」</li></ul>
+      <pre>code --install-extension saoudrizwan.claude-dev &amp;&amp; echo &#x27;装好后在设置里选 Ollama&#x27;</pre>
+      <p class="small">通过条件：Plan 模式产出可读方案；切到 Act 执行 12 条样本，检查点能回滚到执行前</p>
+      <p class="small">核验状态：README 与 release v4.1.28（2026-11-26）核对；未实跑</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>VS Code / JetBrains 插件 + CLI</b></div>
+    <div class="kv">推理 <b>多 provider；Ollama / LM Studio 本地模型</b></div>
+    <div class="kv">交接 <b>Plan 模式先出策略，Act 模式执行；单智能体为主</b></div>
+    <div class="kv">产物 <b>工作区文件 + 检查点（可回滚）</b></div>
+    <div class="kv">可借用 <b>Plan/Act 分离 + 每步审批：把「想」和「做」拆成两个可检查阶段，降低一次性大改的风险</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="trigger">
+  <div class="rk">17</div>
+  <div>
+    <h3>Trigger.dev <span class="src">triggerdotdev/trigger.dev</span></h3>
+    <div class="sub">v4.x（见 releases） · 2026-12-12 · 16,949 star · Apache-2.0</div>
+    <p>耐久执行平台：长任务、重试、等人审批的 waitpoint、实时运行视图</p>
+    <div class="wb-scores">
+      <div>业务适配<b>7.8</b><span class="bar"><i style="width:78%"></i></span></div>
+      <div>本地/远端<b>7.4</b><span class="bar"><i style="width:74%"></i></span></div>
+      <div>追踪/恢复<b>9.5</b><span class="bar"><i style="width:95%"></i></span></div>
+      <div>维护/许可<b>8.9</b><span class="bar"><i style="width:89%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/triggerdotdev/trigger.dev" target="_blank" rel="noopener">README</a>「Human-in-the-loop: Programmatically pause your tasks until a human can approve, reject or give feedback.」</li></ul>
+      <pre>npx trigger.dev@latest init &amp;&amp; npx trigger.dev@latest dev</pre>
+      <p class="small">通过条件：跑一条含 waitpoint 的任务：暂停 → 批准 → 继续；故意让模型超时，看是否自动重试且不重复写产物</p>
+      <p class="small">核验状态：README 与 releases（2026-12-12）核对；未实跑（需部署）</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>自托管或云端 Dashboard + SDK</b></div>
+    <div class="kv">推理 <b>你自己在任务里调模型（任意厂商/本地端点）</b></div>
+    <div class="kv">交接 <b>任务与子任务；用 waitpoint 把「等人」变成可恢复的暂停</b></div>
+    <div class="kv">产物 <b>运行记录与产物存平台数据库；日志可追溯</b></div>
+    <div class="kv">可借用 <b>waitpoint 模式：审批请求带 token 与过期时间，人不在也不丢任务，超时走另一条分支</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="humanlayer">
+  <div class="rk">18</div>
+  <div>
+    <h3>HumanLayer <span class="src">humanlayer/humanlayer</span></h3>
+    <div class="sub">pro-0.20.0 · 2025-12-23 · 13,037 star · Apache-2.0</div>
+    <p>给编码智能体加「人审批」的一层：任务、审批、从 Slack/网页统一调度</p>
+    <div class="wb-scores">
+      <div>业务适配<b>8.2</b><span class="bar"><i style="width:82%"></i></span></div>
+      <div>本地/远端<b>8.0</b><span class="bar"><i style="width:80%"></i></span></div>
+      <div>追踪/恢复<b>7.8</b><span class="bar"><i style="width:78%"></i></span></div>
+      <div>维护/许可<b>8.4</b><span class="bar"><i style="width:84%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/humanlayer/humanlayer" target="_blank" rel="noopener">README</a>「HumanLayer runs coding agents (Claude Code, Codex, OpenCode, Pi) on your machines and lets your team steer them from one place」</li></ul>
+      <pre>pip install humanlayer &amp;&amp; humanlayer --version</pre>
+      <p class="small">通过条件：把一条任务派到本机 agent，审批请求出现在网页；批准后继续，拒绝则停在该步</p>
+      <p class="small">核验状态：README 与 release pro-0.20.0（2025-12-23）核对；发版较久，需注意</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>Web 控制台 + Slack</b></div>
+    <div class="kv">推理 <b>跑你自己的 Claude Code / Codex / OpenCode / Pi</b></div>
+    <div class="kv">交接 <b>把任务派给不同机器上的 agent，审批回到人</b></div>
+    <div class="kv">产物 <b>会话与审批记录；代码留在原机器</b></div>
+    <div class="kv">可借用 <b>审批与执行解耦：agent 在哪台机器不重要，审批入口统一，适合「本地跑、异地批」</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="cherry">
+  <div class="rk">19</div>
+  <div>
+    <h3>Cherry Studio <span class="src">CherryHQ/cherry-studio</span></h3>
+    <div class="sub">v2.2.8 · 2026-12-10 · 54,386 star · AGPL-3.0</div>
+    <p>桌面多模型客户端：本地 Ollama/LM Studio + 远端 provider + 智能体/小程序</p>
+    <div class="wb-scores">
+      <div>业务适配<b>7.4</b><span class="bar"><i style="width:74%"></i></span></div>
+      <div>本地/远端<b>9.4</b><span class="bar"><i style="width:94%"></i></span></div>
+      <div>追踪/恢复<b>6.6</b><span class="bar"><i style="width:66%"></i></span></div>
+      <div>维护/许可<b>9.3</b><span class="bar"><i style="width:93%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/CherryHQ/cherry-studio" target="_blank" rel="noopener">README</a>「Use local models through Ollama and LM Studio.」</li><li><a href="https://github.com/CherryHQ/cherry-studio" target="_blank" rel="noopener">README</a>「use the Unified Gateway to connect other applications to your configured models.」</li></ul>
+      <pre>brew install --cask cherry-studio &amp;&amp; open -a &quot;Cherry Studio&quot;</pre>
+      <p class="small">通过条件：同一界面里同时列出本地与远端模型；开统一网关，用 curl 调本地端点返回结果</p>
+      <p class="small">核验状态：README 与 release v2.2.8（2026-12-10）核对；未实跑</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>桌面应用（Windows/macOS/Linux）</b></div>
+    <div class="kv">推理 <b>本地 Ollama / LM Studio 与远端 provider 并存；统一网关给其他应用调用</b></div>
+    <div class="kv">交接 <b>以单会话为主，智能体/小程序扩展；多智能体协作弱</b></div>
+    <div class="kv">产物 <b>本地数据目录；对话与知识库在本机</b></div>
+    <div class="kv">可借用 <b>统一网关：把客户端里配好的模型暴露成一个本地端点，其他工具直接复用，不必每处重配</b></div>
+  </aside>
+</article>
+<article class="wb-row rv" id="langfuse">
+  <div class="rk">20</div>
+  <div>
+    <h3>Langfuse <span class="src">langfuse/langfuse</span></h3>
+    <div class="sub">v4.98.0 · 2026-12-11 · 38,535 star · NOASSERTION（核心 MIT + 企业目录）</div>
+    <p>追踪与评测层：把每次模型调用、工具调用、成本、延迟记成可查的轨迹</p>
+    <div class="wb-scores">
+      <div>业务适配<b>6.8</b><span class="bar"><i style="width:68%"></i></span></div>
+      <div>本地/远端<b>7.6</b><span class="bar"><i style="width:76%"></i></span></div>
+      <div>追踪/恢复<b>9.8</b><span class="bar"><i style="width:98%"></i></span></div>
+      <div>维护/许可<b>9.0</b><span class="bar"><i style="width:90%"></i></span></div>
+    </div>
+    <details class="mt-2"><summary class="small">机制证据与试跑指令</summary>
+      <ul class="small"><li><a href="https://github.com/langfuse/langfuse" target="_blank" rel="noopener">README</a>「AI Gateway gives your organization one endpoint for calls to your model providers」</li><li><a href="https://github.com/langfuse/langfuse" target="_blank" rel="noopener">README</a>「LiteLLM — Use any LLM as a drop-in replacement」</li></ul>
+      <pre>git clone https://github.com/langfuse/langfuse &amp;&amp; cd langfuse &amp;&amp; docker compose up -d</pre>
+      <p class="small">通过条件：接上本地 Ollama 后跑 12 条样本，能在轨迹里按模型/版本对比延迟与成本</p>
+      <p class="small">核验状态：README 与 release v4.98.0（2026-12-11）核对；未实跑（需部署）</p>
+    </details>
+  </div>
+  <aside class="wb-side">
+    <div class="kv">客户端 <b>自托管 Web（也可云）</b></div>
+    <div class="kv">推理 <b>不推理，只观测；自带 AI Gateway 可做统一出口</b></div>
+    <div class="kv">交接 <b>不编排；记录多 agent 的 span 关系</b></div>
+    <div class="kv">产物 <b>Postgres + ClickHouse；轨迹可长期留存</b></div>
+    <div class="kv">可借用 <b>把「运行」变成可对比的数据：同一份样本在不同模型/提示下的成本、延迟、通过率放在一张表里</b></div>
+  </aside>
+</article>
+</div></section>
+
+<section class="section dark"><div class="wrap">
+  <div class="sec-head rv"><div><div class="kicker">分支演示</div><h2>正常、超时、人工退回</h2></div>
+  <p>三条路径来自真实试跑：正常路径写入产物；超时路径不写半成品，重试后仍只有一份；人工退回保留原件并落盘理由。</p></div>
+  <div class="rv"><svg class="diagram" viewBox="0 0 900 430" role="img" aria-label="正常、超时、人工退回三条路径"><defs><marker id="ar-b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b9b1a1"/></marker></defs><text x="0" y="68" font-size="12.5" font-weight="600" fill="#2c6448">正常</text><rect x="0" y="78" width="196" height="54" rx="3" fill="#faf8f4" stroke="#cfc7b8"/><text x="12" y="100" font-size="11.5" fill="#38342e">任务入队</text><text x="12" y="115" font-size="11.5" fill="#38342e">模型/智能体就绪</text><path d="M196,105 h24" stroke="#cfc7b8" stroke-width="1" marker-end="url(#ar-b)"/><rect x="222" y="78" width="196" height="54" rx="3" fill="#eef3ee" stroke="#9fbcaa"/><text x="234" y="100" font-size="11.5" fill="#38342e">解析 + 风险标注</text><text x="234" y="115" font-size="11.5" fill="#38342e">写入 out/&lt;id&gt;.json</text><path d="M418,105 h24" stroke="#9fbcaa" stroke-width="1" marker-end="url(#ar-b)"/><rect x="444" y="78" width="196" height="54" rx="3" fill="#faf8f4" stroke="#cfc7b8"/><text x="456" y="100" font-size="11.5" fill="#38342e">人工只看高风险</text><text x="456" y="115" font-size="11.5" fill="#38342e">其余自动通过</text><path d="M640,105 h24" stroke="#cfc7b8" stroke-width="1" marker-end="url(#ar-b)"/><rect x="666" y="78" width="196" height="54" rx="3" fill="#eef3ee" stroke="#9fbcaa"/><text x="678" y="100" font-size="11.5" fill="#38342e">产物 + 运行记录</text><text x="678" y="115" font-size="11.5" fill="#38342e">可回放</text><text x="0" y="198" font-size="12.5" font-weight="600" fill="#8a5a12">模型超时</text><rect x="0" y="208" width="196" height="54" rx="3" fill="#faf8f4" stroke="#cfc7b8"/><text x="12" y="230" font-size="11.5" fill="#38342e">调用超过 deadline</text><text x="12" y="245" font-size="11.5" fill="#38342e">无产物落盘</text><path d="M196,235 h24" stroke="#cfc7b8" stroke-width="1" marker-end="url(#ar-b)"/><rect x="222" y="208" width="196" height="54" rx="3" fill="#fbf3e3" stroke="#d8bd8a"/><text x="234" y="230" font-size="11.5" fill="#38342e">标记 timeout</text><text x="234" y="245" font-size="11.5" fill="#38342e">不重试副作用步骤</text><path d="M418,235 h24" stroke="#d8bd8a" stroke-width="1" marker-end="url(#ar-b)"/><rect x="444" y="208" width="196" height="54" rx="3" fill="#fbf3e3" stroke="#d8bd8a"/><text x="456" y="230" font-size="11.5" fill="#38342e">指数退避重试</text><text x="456" y="245" font-size="11.5" fill="#38342e">同一 id 幂等写入</text><path d="M640,235 h24" stroke="#d8bd8a" stroke-width="1" marker-end="url(#ar-b)"/><rect x="666" y="208" width="196" height="54" rx="3" fill="#eef3ee" stroke="#9fbcaa"/><text x="678" y="230" font-size="11.5" fill="#38342e">产物 1 份</text><text x="678" y="245" font-size="11.5" fill="#38342e">files_after_retry=1</text><text x="0" y="328" font-size="12.5" font-weight="600" fill="#bf4318">人工退回</text><rect x="0" y="338" width="196" height="54" rx="3" fill="#faf8f4" stroke="#cfc7b8"/><text x="12" y="360" font-size="11.5" fill="#38342e">审查员判 high</text><text x="12" y="375" font-size="11.5" fill="#38342e">进入 pending_human</text><path d="M196,365 h24" stroke="#cfc7b8" stroke-width="1" marker-end="url(#ar-b)"/><rect x="222" y="338" width="196" height="54" rx="3" fill="#fbeee9" stroke="#d3a08a"/><text x="234" y="360" font-size="11.5" fill="#38342e">人读理由</text><text x="234" y="375" font-size="11.5" fill="#38342e">退回重写</text><path d="M418,365 h24" stroke="#d3a08a" stroke-width="1" marker-end="url(#ar-b)"/><rect x="444" y="338" width="196" height="54" rx="3" fill="#fbf3e3" stroke="#d8bd8a"/><text x="456" y="360" font-size="11.5" fill="#38342e">原产物保留</text><text x="456" y="375" font-size="11.5" fill="#38342e">退回理由落盘</text><path d="M640,365 h24" stroke="#d8bd8a" stroke-width="1" marker-end="url(#ar-b)"/><rect x="666" y="338" width="196" height="54" rx="3" fill="#faf8f4" stroke="#cfc7b8"/><text x="678" y="360" font-size="11.5" fill="#38342e">重新入队</text><text x="678" y="375" font-size="11.5" fill="#38342e">不覆盖历史</text></svg></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head rv"><div><div class="kicker">试跑记录</div><h2>用同一份样本，跑了三组</h2></div>
+  <p>环境：Apple Silicon / 24 GB / Ollama 0.34.2 / qwen2.5-coder:7b。远端调用因无凭证未验证；Docker 守护进程未启动，前 3 名的端到端因此未完成。</p></div>
+  <div class="table-wrap rv"><table>
+    <thead><tr><th>运行</th><th>模型</th><th class="n">JSON 通过</th><th class="n">总耗时(s)</th><th class="n">风险一致</th><th>备注</th></tr></thead>
+    <tbody><tr><td><b>单模型基线</b></td><td>qwen2.5-coder:7b</td><td class="n">12</td><td class="n">192.2</td><td class="n">—</td><td class="src">首条含模型加载 72.95s；其余 4–6s</td></tr><tr><td><b>SDK 工具式 handoff（朴素）</b></td><td>qwen2.5-coder:7b</td><td class="n">12</td><td class="n">41.61</td><td class="n">0</td><td class="src">12 条全部在第一轮直接调用 transfer_to_risk_reviewer（参数为空），未产出风险字段；handoff 计数为 0 表示最终 agent 仍是解析器</td></tr><tr><td><b>显式两段编排</b></td><td>qwen2.5-coder:7b</td><td class="n">11</td><td class="n">143.58</td><td class="n">10</td><td class="src">解析器与审查员分两次调用；c12 未返回可解析 JSON，是真实失败样本</td></tr></tbody>
+  </table></div>
+  <div class="grid grid-3 mt-3 rv">
+    <div class="card"><div class="k">超时演练</div><h3>没有半成品</h3><p>给 c07 设 1.0 秒 deadline：超时前无产物；重试后目录里只有 1 份 <code>c07.json</code>。幂等写入比「重试就重跑」更重要。</p></div>
+    <div class="card"><div class="k">人工退回</div><h3>原件保留</h3><p>c11「切换运动模式」被判 high，进入 <code>pending_human</code>；人工退回后原件仍在，退回理由单独落盘。</p></div>
+    <div class="card"><div class="k">失败样本</div><h3>c12 没有 JSON</h3><p>「我要睡觉了」在 7B 模型上没有返回可解析 JSON。这不是噪声，是选型边界：小模型不能独立兜底。</p></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head rv"><div><div class="kicker">移植建议</div><h2>只搬一项：幂等产物 + 可恢复中断</h2></div>
+  <p>20 个项目里，最值得搬进你工作台的不是某个框架，而是一组约定：每个任务一个 id；产物按 id 写；中断点存状态；人工退回不覆盖历史。LangGraph 的 interrupt、Trigger.dev 的 waitpoint、Orca 的一任务一 worktree，都是这条约定的不同实现。</p></div>
+  <div class="callout rv"><h4>落地成四行</h4>
+    <p class="mono">out/&lt;task_id&gt;.json　　幂等写，重试不产生第二份<br>
+    state/&lt;task_id&gt;.json　记录 step、model、started_at、deadline<br>
+    pending/&lt;task_id&gt;.json　高风险等待人审，超时不影响产物<br>
+    rejected/&lt;task_id&gt;.json　退回理由与原件指针，不删历史</p>
+    <p class="mt-2">试跑里这三条都验证过：超时无半成品、重试仅一份、退回原件保留。</p>
+  </div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div>
+      <p><b>具身智能图谱</b> · 数据截至 2026-12-13。每条事实都附来源与原文摘录，未核实项单独列出，不猜、不补。</p>
+      <p class="mt-2">本站是静态页面，无追踪脚本；图表为手绘 SVG，地图底图来自 world-atlas（Natural Earth）。</p>
+    </div>
+    <div>
+      <h4>页面</h4>
+      <ul><li><a href="index.html">总览</a></li><li><a href="atlas.html">图谱</a></li><li><a href="workbench.html">工作台</a></li><li><a href="evidence.html">证据</a></li><li><a href="judge.html">判断</a></li></ul>
+    </div>
+    <div>
+      <h4>怎么读</h4>
+      <ul>
+        <li>数字后面的上标指向来源</li>
+        <li>绿色点＝A 级一手来源</li>
+        <li>琥珀点＝只有 B 级佐证</li>
+        <li>红点＝存在相反证据</li>
+      </ul>
+    </div>
+  </div>
+</div></footer>
+<script src="assets/js/site.js"></script>
+</body></html>

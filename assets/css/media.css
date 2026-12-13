@@ -1,0 +1,56 @@
+/* Photo gallery: asymmetric, captions as marginalia. */
+.gallery {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 14px;
+}
+@media (max-width: 780px) { .gallery { grid-template-columns: 1fr; } }
+.gallery figure { margin: 0; position: relative; background: var(--paper-3); }
+.gallery .lead { grid-row: span 2; }
+.gallery img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(0.86) contrast(1.02);
+  aspect-ratio: 4 / 5;
+}
+.gallery .lead img { aspect-ratio: 4 / 5; }
+.gallery .small-img img { aspect-ratio: 4 / 3; }
+.gallery figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 26px 14px 12px;
+  background: linear-gradient(to top, rgba(19,18,17,0.78), rgba(19,18,17,0));
+  color: #f0ece3; font-size: 11.5px; line-height: 1.5;
+}
+.gallery figcaption b { font-weight: 600; }
+.gallery figcaption .lic { color: #b9b1a1; display: block; margin-top: 2px; }
+
+/* Video facades: no third-party requests until the reader clicks. */
+.videos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (max-width: 780px) { .videos { grid-template-columns: 1fr; } }
+.video {
+  position: relative; background: #000; border: none; padding: 0;
+  cursor: pointer; overflow: hidden; text-align: left;
+}
+.video img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: 0.92; filter: saturate(0.9); }
+.video .play {
+  position: absolute; inset: 0; display: grid; place-items: center;
+}
+.video .play span {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: rgba(245,242,236,0.92); color: #14120f;
+  display: grid; place-items: center; font-size: 16px; padding-left: 3px;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+.video:hover .play span { transform: scale(1.06); background: #fff; }
+.video .cap {
+  display: block; padding: 11px 2px 2px;
+  background: transparent; color: #d8d2c6; font-size: 12px; line-height: 1.5;
+}
+.video .cap b { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 3px; color: #f0ece3; }
+.video .cap em { font-style: normal; color: #8f887c; display: block; margin-top: 2px; }
+.video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+
+.vitem { margin: 0; }
+.vitem .video { display: block; width: 100%; }
+.vitem .cap { padding-top: 10px; }
+.vitem .cap b { color: #f0ece3; }

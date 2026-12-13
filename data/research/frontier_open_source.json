@@ -1,0 +1,1652 @@
+{
+ "scope": "前沿/开源/标准",
+ "as_of": "2026-12-13",
+ "entities": [
+  {
+   "id": "lerobot",
+   "name_zh": "LeRobot",
+   "name_en": "huggingface/lerobot",
+   "kind": "open_source",
+   "layer": "brain",
+   "region": "全球",
+   "country": "",
+   "hq": "",
+   "founded": "2024-01（GitHub 仓库创建）",
+   "one_line_zh": "用统一接口与 LeRobotDataset 格式，把真机采集、训练、评测和部署收进一个开源库。",
+   "products_models": [
+    {
+     "name": "v0.7.1",
+     "date": "2026-12-10",
+     "fact_zh": "破坏性变更：Trackio 默认开启、自定义代码需显式 trust_remote_code、移除 Reachy2 支持。",
+     "source": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1"
+    },
+    {
+     "name": "v0.7.0",
+     "date": "2026-11-05",
+     "fact_zh": "重写安装、训练、推理与硬件层；FSDP1 换为 FSDP2/HSDP，W&B 换为 Trackio。",
+     "source": "https://github.com/huggingface/lerobot/releases/tag/v0.7.0"
+    },
+    {
+     "name": "v0.6.0",
+     "date": "2026-07-06",
+     "fact_zh": "策略侧把 GR00T N1.5 替换为 N1.7，最小安装默认不带训练依赖。",
+     "source": "https://github.com/huggingface/lerobot/releases/tag/v0.6.0"
+    }
+   ],
+   "deployments": [
+    {
+     "name": "LeRobotDataset 生态",
+     "date": "2026-12-13",
+     "fact_zh": "Hugging Face 上带 lerobot 标签的数据集分页到 skip=3000 仍满页，即已超过 4000 个。",
+     "source": "https://huggingface.co/api/datasets?filter=lerobot&limit=1000&skip=3000"
+    }
+   ],
+   "money": [],
+   "openness": {
+    "weights": "open",
+    "data": "open",
+    "license": "Apache-2.0",
+    "note_zh": "代码 Apache-2.0；本体不提供权重，权重随各策略仓库分发（π0.5、GR00T N1.7 等）。",
+    "source": "https://github.com/huggingface/lerobot"
+   },
+   "numbers": [
+    {
+     "label_zh": "GitHub stars",
+     "value": "29431",
+     "unit": "个",
+     "date": "2026-12-13",
+     "source": "https://github.com/huggingface/lerobot"
+    },
+    {
+     "label_zh": "GitHub forks",
+     "value": "6255",
+     "unit": "个",
+     "date": "2026-12-13",
+     "source": "https://github.com/huggingface/lerobot"
+    },
+    {
+     "label_zh": "2026 年发布次数",
+     "value": "8",
+     "unit": "次（v0.4.3→v0.7.1）",
+     "date": "2026-12-13",
+     "source": "https://github.com/huggingface/lerobot/releases"
+    },
+    {
+     "label_zh": "带 lerobot 标签的 HF 数据集",
+     "value": ">4000",
+     "unit": "个（下限）",
+     "date": "2026-12-13",
+     "source": "https://huggingface.co/api/datasets?filter=lerobot&limit=1000&skip=3000"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://github.com/huggingface/lerobot",
+     "publisher": "GitHub",
+     "title": "huggingface/lerobot repository",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "LeRobot: Making AI for Robotics more accessible with end-to-end learning"
+    },
+    {
+     "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.0",
+     "publisher": "GitHub",
+     "title": "Release v0.7.0",
+     "date": "2026-11-05",
+     "type": "official",
+     "grade": "A",
+     "quote": "v0.7.0 rebuilds installation, training, inference and the hardware layer"
+    },
+    {
+     "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
+     "publisher": "GitHub",
+     "title": "Release v0.7.1",
+     "date": "2026-12-10",
+     "type": "official",
+     "grade": "A",
+     "quote": "Reachy2 removed"
+    },
+    {
+     "url": "https://github.com/huggingface/lerobot/releases/tag/v0.6.0",
+     "publisher": "GitHub",
+     "title": "Release v0.6.0",
+     "date": "2026-07-06",
+     "type": "official",
+     "grade": "A",
+     "quote": "GR00T N1.5 is replaced by N1.7"
+    }
+   ],
+   "failure_or_counter_zh": "v0.7.x 连续两个版本做破坏性重构（FSDP 检查点不可续训、async_inference 删除、Reachy2 移除），下游复现成本上升；open issues 达 1106 个。",
+   "confidence": "high"
+  },
+  {
+   "id": "isaac-gr00t",
+   "name_zh": "NVIDIA Isaac GR00T N1.7",
+   "name_en": "NVIDIA/Isaac-GR00T",
+   "kind": "open_source",
+   "layer": "brain",
+   "region": "北美",
+   "country": "",
+   "hq": "",
+   "founded": "2025-03（仓库创建）",
+   "one_line_zh": "以 Cosmos-Reason2-2B 为骨干、用相对末端动作空间统一人机数据的人形 VLA。",
+   "products_models": [
+    {
+     "name": "GR00T N1.7 (GA)",
+     "date": "2026-04-18",
+     "fact_zh": "正式可用版：新 VLM 骨干 Cosmos-Reason2-2B，预训练加入 2 万小时 EgoScale 人类视频。",
+     "source": "https://github.com/NVIDIA/Isaac-GR00T/releases/tag/n1.7-release"
+    },
+    {
+     "name": "GR00T N1.6 / N1.6.1",
+     "date": "2026-04-15",
+     "fact_zh": "N1.7 的前一代，仍用 Eagle 骨干；N1.6.1 标签发布于 2026-04-23。",
+     "source": "https://github.com/NVIDIA/Isaac-GR00T/releases"
+    },
+    {
+     "name": "GR00T N1.5",
+     "date": "2025-12-15",
+     "fact_zh": "2025 年末版本，2026-07 起被 LeRobot v0.6.0 替换为 N1.7。",
+     "source": "https://github.com/NVIDIA/Isaac-GR00T/releases/tag/n1.5-release"
+    }
+   ],
+   "deployments": [
+    {
+     "name": "LeRobot groot policy",
+     "date": "2026-12-13",
+     "fact_zh": "LeRobot 通过 groot policy type 提供 N1.7 的训练、评测与 rollout 路径。",
+     "source": "https://github.com/NVIDIA/Isaac-GR00T"
+    },
+    {
+     "name": "Jetson AGX Thor 端侧",
+     "date": "2026-12-13",
+     "fact_zh": "README 给出 TensorRT 下 batch-1 LIBERO 的端侧吞吐。",
+     "source": "https://github.com/NVIDIA/Isaac-GR00T"
+    }
+   ],
+   "money": [],
+   "openness": {
+    "weights": "open",
+    "data": "partial",
+    "license": "Apache-2.0（代码）/ NVIDIA Open Model License（权重）",
+    "note_zh": "代码 Apache-2.0，权重为 NVIDIA Open Model License，可商用；预训练数据（含 EgoScale 人类视频）不公开。",
+    "source": "https://github.com/NVIDIA/Isaac-GR00T"
+   },
+   "numbers": [
+    {
+     "label_zh": "推理吞吐（RTX PRO 6000 Blackwell）",
+     "value": "~40",
+     "unit": "Hz",
+     "date": "2026-12-13",
+     "source": "https://github.com/NVIDIA/Isaac-GR00T"
+    },
+    {
+     "label_zh": "推理吞吐（Jetson AGX Thor）",
+     "value": "~28",
+     "unit": "Hz",
+     "date": "2026-12-13",
+     "source": "https://github.com/NVIDIA/Isaac-GR00T"
+    },
+    {
+     "label_zh": "人类视频预训练数据",
+     "value": "20000",
+     "unit": "小时（EgoScale）",
+     "date": "2026-04-18",
+     "source": "https://github.com/NVIDIA/Isaac-GR00T"
+    },
+    {
+     "label_zh": "GitHub stars",
+     "value": "8473",
+     "unit": "个",
+     "date": "2026-12-13",
+     "source": "https://github.com/NVIDIA/Isaac-GR00T"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://github.com/NVIDIA/Isaac-GR00T",
+     "publisher": "GitHub",
+     "title": "NVIDIA Isaac GR00T N1.7 README",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "trained on 20K hours of EgoScale human video data"
+    },
+    {
+     "url": "https://github.com/NVIDIA/Isaac-GR00T",
+     "publisher": "GitHub",
+     "title": "NVIDIA Isaac GR00T N1.7 README",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "Cosmos-Reason2-2B (Qwen3-VL architecture)"
+    },
+    {
+     "url": "https://github.com/NVIDIA/Isaac-GR00T/releases/tag/n1.7-release",
+     "publisher": "GitHub",
+     "title": "n1.7 release",
+     "date": "2026-04-18",
+     "type": "official",
+     "grade": "A",
+     "quote": "Early Access n1.7 release"
+    },
+    {
+     "url": "https://arxiv.org/abs/2503.14734",
+     "publisher": "arXiv",
+     "title": "NVIDIA Isaac-GR00T repository",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "A Foundation Model for Generalist Robots"
+    }
+   ],
+   "failure_or_counter_zh": "GitHub release 页把 n1.7 标为 GA，但 release note 正文只写 Early Access，两个口径不一致；N1.7 相对 N1.6 的官方说法是 comparable performance，提升主要在泛化与指令跟随。",
+   "confidence": "high"
+  },
+  {
+   "id": "openpi",
+   "name_zh": "openpi（π0 / π0.5）",
+   "name_en": "Physical-Intelligence/openpi",
+   "kind": "open_source",
+   "layer": "brain",
+   "region": "北美",
+   "country": "",
+   "hq": "",
+   "founded": "2024-10（仓库创建）",
+   "one_line_zh": "Physical Intelligence 开源的 π0/π0-FAST/π0.5 权重与微调代码。",
+   "products_models": [
+    {
+     "name": "π0.5",
+     "date": "2025-09",
+     "fact_zh": "用 knowledge insulation 训练的升级版 π0，开放世界泛化更好；仓库内只保留 flow matching 头。",
+     "source": "https://github.com/Physical-Intelligence/openpi"
+    },
+    {
+     "name": "π0-FAST",
+     "date": "2025-02",
+     "fact_zh": "基于 FAST 动作分词器的自回归 VLA。",
+     "source": "https://github.com/Physical-Intelligence/openpi"
+    },
+    {
+     "name": "PyTorch 支持",
+     "date": "2025-09",
+     "fact_zh": "README 更新日志最后一条记录是 2025 年 9 月的 PyTorch 支持。",
+     "source": "https://github.com/Physical-Intelligence/openpi"
+    }
+   ],
+   "deployments": [
+    {
+     "name": "DROID 全量训练配方",
+     "date": "2025-06",
+     "fact_zh": "仓库提供在完整 DROID 数据集上训练 VLA 的说明，接近 pi0-FAST-DROID 的训练流程。",
+     "source": "https://github.com/Physical-Intelligence/openpi"
+    }
+   ],
+   "money": [],
+   "openness": {
+    "weights": "open",
+    "data": "closed",
+    "license": "Apache-2.0",
+    "note_zh": "权重与代码开源，预训练数据（1 万小时以上真机数据）不公开；官方明言不保证在 ALOHA/DROID 之外的平台可用。",
+    "source": "https://github.com/Physical-Intelligence/openpi"
+   },
+   "numbers": [
+    {
+     "label_zh": "基座预训练数据量",
+     "value": ">10000",
+     "unit": "小时机器人数据",
+     "date": "2026-12-13",
+     "source": "https://github.com/Physical-Intelligence/openpi"
+    },
+    {
+     "label_zh": "GitHub stars",
+     "value": "14935",
+     "unit": "个",
+     "date": "2026-12-13",
+     "source": "https://github.com/Physical-Intelligence/openpi"
+    },
+    {
+     "label_zh": "微调显存下限（LoRA）",
+     "value": "22.5",
+     "unit": "GB",
+     "date": "2026-12-13",
+     "source": "https://github.com/Physical-Intelligence/openpi"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://github.com/Physical-Intelligence/openpi",
+     "publisher": "GitHub",
+     "title": "openpi README",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "pre-trained on 10k+ hours of robot data"
+    },
+    {
+     "url": "https://github.com/Physical-Intelligence/openpi",
+     "publisher": "GitHub",
+     "title": "openpi README",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "we currently only support the flow matching head"
+    }
+   ],
+   "failure_or_counter_zh": "仓库没有任何 GitHub Release 标签，README 更新日志停在 2025-09，最后一次提交为 2026-08-24；相对 LeRobot 的月度发版节奏，openpi 在 2026 年基本处于低频维护状态。",
+   "confidence": "high"
+  },
+  {
+   "id": "isaac-lab",
+   "name_zh": "Isaac Lab 3.0",
+   "name_en": "isaac-sim/IsaacLab",
+   "kind": "open_source",
+   "layer": "sim",
+   "region": "北美",
+   "country": "",
+   "hq": "",
+   "founded": "2022-11（仓库创建）",
+   "one_line_zh": "一套任务 API 下可换 Newton 或 PhysX 后端，Isaac Sim 变成可选项。",
+   "products_models": [
+    {
+     "name": "v3.0.0 (GA)",
+     "date": "2026-10-20",
+     "fact_zh": "正式版：一套任务 API 跨多物理/渲染后端，支持 kit-less 执行。",
+     "source": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0"
+    },
+    {
+     "name": "Newton 后端",
+     "date": "2026-10-20",
+     "fact_zh": "Warp 原生物理后端，含 MuJoCo-Warp、VBD、MPM 求解路径，覆盖刚体、可变形体与粒子。",
+     "source": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0"
+    },
+    {
+     "name": "OVPhysX / OVRTX",
+     "date": "2026-10-20",
+     "fact_zh": "把 PhysX 与 RTX 渲染拆成可独立调用的库。",
+     "source": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0"
+    }
+   ],
+   "deployments": [
+    {
+     "name": "NVIDIA RoboLab（PhAIL 仿真榜）",
+     "date": "2026-12-13",
+     "fact_zh": "PhAIL 的 Best in-sim 榜在 Isaac Sim 中跑 NVIDIA 的 120 个 RoboLab 任务。",
+     "source": "https://phail.ai/about"
+    }
+   ],
+   "money": [],
+   "openness": {
+    "weights": "open",
+    "data": "open",
+    "license": "GitHub 标记为 NOASSERTION（需人工核对具体条款）",
+    "note_zh": "仓库代码开源，但依赖的 Isaac Sim / OV 库有独立许可；GitHub 未能自动识别许可证。",
+    "source": "https://github.com/isaac-sim/IsaacLab"
+   },
+   "numbers": [
+    {
+     "label_zh": "GitHub stars",
+     "value": "8846",
+     "unit": "个",
+     "date": "2026-12-13",
+     "source": "https://github.com/isaac-sim/IsaacLab"
+    },
+    {
+     "label_zh": "目标 Isaac Sim 版本",
+     "value": "6.2",
+     "unit": "版本号",
+     "date": "2026-10-20",
+     "source": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0"
+    },
+    {
+     "label_zh": "配套 Newton 版本",
+     "value": "1.6.1",
+     "unit": "版本号",
+     "date": "2026-10-20",
+     "source": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0",
+     "publisher": "GitHub",
+     "title": "Isaac Lab 3.0 release",
+     "date": "2026-10-20",
+     "type": "official",
+     "grade": "A",
+     "quote": "Isaac Lab 3.0 is now generally available."
+    },
+    {
+     "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0",
+     "publisher": "GitHub",
+     "title": "Isaac Lab 3.0 release",
+     "date": "2026-10-20",
+     "type": "official",
+     "grade": "A",
+     "quote": "including MuJoCo-Warp, VBD, and MPM"
+    },
+    {
+     "url": "https://github.com/isaac-sim/IsaacLab",
+     "publisher": "GitHub",
+     "title": "isaac-sim/IsaacLab repository",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "Unified framework for robot learning with multi-physics/renderer support"
+    }
+   ],
+   "failure_or_counter_zh": "3.0 用 4 个预发布标签（beta、beta2、beta2.patch1、EA）在 7 个月内推进，升级路径长；许可证在 GitHub 侧无法识别，企业采用需单独法务确认。",
+   "confidence": "high"
+  },
+  {
+   "id": "mujoco",
+   "name_zh": "MuJoCo",
+   "name_en": "google-deepmind/mujoco",
+   "kind": "open_source",
+   "layer": "sim",
+   "region": "全球",
+   "country": "",
+   "hq": "",
+   "founded": "2021-08（GitHub 仓库创建）",
+   "one_line_zh": "通用物理引擎；4.0 加推测接触与弹塑性，4.1 用 SIMD 把 CPU 步进提速约 1.4 倍。",
+   "products_models": [
+    {
+     "name": "4.1.0",
+     "date": "2026-12-01",
+     "fact_zh": "CPU 步进平均约 1.4 倍提速；ALOHA 约 2.1 倍，Shadow Hand 约 2.2 倍。",
+     "source": "https://github.com/google-deepmind/mujoco/releases/tag/4.1.0"
+    },
+    {
+     "name": "4.0.0",
+     "date": "2026-11-06",
+     "fact_zh": "新增推测接触（speculative contacts）与弹塑性形变，配套 MuJoCo Live 浏览器演示。",
+     "source": "https://github.com/google-deepmind/mujoco/releases/tag/4.0.0"
+    },
+    {
+     "name": "3.17.0",
+     "date": "2026-10-22",
+     "fact_zh": "3.x 末段版本，之后进入 4.0。",
+     "source": "https://github.com/google-deepmind/mujoco/releases"
+    }
+   ],
+   "deployments": [
+    {
+     "name": "Ai2 MolmoSpaces（PhAIL 仿真榜）",
+     "date": "2026-12-13",
+     "fact_zh": "PhAIL 的 MolmoSpaces 榜在 MuJoCo 中跑 320 个任务。",
+     "source": "https://phail.ai/about"
+    },
+    {
+     "name": "MuJoCo-Warp（Newton 后端）",
+     "date": "2026-10-20",
+     "fact_zh": "被 Isaac Lab 3.0 列为 Newton 的求解路径之一。",
+     "source": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0"
+    }
+   ],
+   "money": [],
+   "openness": {
+    "weights": "open",
+    "data": "open",
+    "license": "Apache-2.0",
+    "note_zh": "代码 Apache-2.0；模型资产另由 MuJoCo Menagerie 分发。",
+    "source": "https://github.com/google-deepmind/mujoco"
+   },
+   "numbers": [
+    {
+     "label_zh": "CPU 步进平均提速（4.1.0）",
+     "value": "~1.4",
+     "unit": "倍",
+     "date": "2026-12-01",
+     "source": "https://github.com/google-deepmind/mujoco/releases/tag/4.1.0"
+    },
+    {
+     "label_zh": "ALOHA 场景提速",
+     "value": "~2.1",
+     "unit": "倍",
+     "date": "2026-12-01",
+     "source": "https://github.com/google-deepmind/mujoco/releases/tag/4.1.0"
+    },
+    {
+     "label_zh": "GitHub stars",
+     "value": "18952",
+     "unit": "个",
+     "date": "2026-12-13",
+     "source": "https://github.com/google-deepmind/mujoco"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://github.com/google-deepmind/mujoco/releases/tag/4.1.0",
+     "publisher": "GitHub",
+     "title": "Version 4.1.0",
+     "date": "2026-12-01",
+     "type": "official",
+     "grade": "A",
+     "quote": "averaging ~1.4x faster on x86-64"
+    },
+    {
+     "url": "https://github.com/google-deepmind/mujoco/releases/tag/4.0.0",
+     "publisher": "GitHub",
+     "title": "Version 4.0.0",
+     "date": "2026-11-06",
+     "type": "official",
+     "grade": "A",
+     "quote": "Added elasto-plasticity"
+    },
+    {
+     "url": "https://github.com/google-deepmind/mujoco",
+     "publisher": "GitHub",
+     "title": "google-deepmind/mujoco repository",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "A general purpose physics simulator"
+    }
+   ],
+   "failure_or_counter_zh": "4.0 到 4.1 只隔 25 天，3.15—3.17 一个月内连发三版，版本节奏密集；4.0 的接触与弹塑性改动对既有模型参数敏感，迁移需重标定（此为工程常识推断，未见官方回归报告）。",
+   "confidence": "high"
+  },
+  {
+   "id": "genesis-world",
+   "name_zh": "Genesis World",
+   "name_en": "Genesis-Embodied-AI/genesis-world",
+   "kind": "open_source",
+   "layer": "sim",
+   "region": "全球",
+   "country": "",
+   "hq": "",
+   "founded": "2024-12（项目自述启动时间）",
+   "one_line_zh": "多物理求解器、自研 Nyx 渲染器与 Quadrants 编译器，收在一个 Python 接口下。",
+   "products_models": [
+    {
+     "name": "v1.5.1",
+     "date": "2026-12-11",
+     "fact_zh": "最新补丁版本，2026 年内已迭代到 1.5 系列。",
+     "source": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.5.1"
+    },
+    {
+     "name": "v1.5.0",
+     "date": "2026-11-23",
+     "fact_zh": "新增动态视觉纹理、第三方渲染后端互操作层，并降低逐步调用 setter 的开销。",
+     "source": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.5.0"
+    },
+    {
+     "name": "Quadrants 编译器",
+     "date": "2026-12-13",
+     "fact_zh": "把 Python 内核代码下沉到 CUDA、ROCm、Metal、Vulkan、x86、ARM64。",
+     "source": "https://github.com/Genesis-Embodied-AI/genesis-world"
+    }
+   ],
+   "deployments": [],
+   "money": [],
+   "openness": {
+    "weights": "open",
+    "data": "open",
+    "license": "Apache-2.0",
+    "note_zh": "代码 Apache-2.0；Nyx 渲染器与 Quadrants 编译器为同组织下的独立仓库。",
+    "source": "https://github.com/Genesis-Embodied-AI/genesis-world"
+   },
+   "numbers": [
+    {
+     "label_zh": "GitHub stars",
+     "value": "30422",
+     "unit": "个",
+     "date": "2026-12-13",
+     "source": "https://github.com/Genesis-Embodied-AI/genesis-world"
+    },
+    {
+     "label_zh": "2026-10 至 12 月发布数",
+     "value": "6",
+     "unit": "次（v1.4.4—v1.5.1）",
+     "date": "2026-12-13",
+     "source": "https://github.com/Genesis-Embodied-AI/genesis-world/releases"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+     "publisher": "GitHub",
+     "title": "Genesis World README",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "started as an academic project since Dec 2024"
+    },
+    {
+     "url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.5.0",
+     "publisher": "GitHub",
+     "title": "Genesis World v1.5.0",
+     "date": "2026-11-23",
+     "type": "official",
+     "grade": "A",
+     "quote": "This releases adds supports of dynamic visual textures"
+    },
+    {
+     "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+     "publisher": "GitHub",
+     "title": "Genesis World README",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "a simulation platform for physical AI developments"
+    }
+   ],
+   "failure_or_counter_zh": "项目已从学术项目转为 Genesis AI 商业支持，仓库名与产品名两次变更（Genesis → Genesis World），引用与复现链接易失效；2024 年底对外宣称的数百倍实时加速未在本次核验中找到可复现的一手基准。",
+   "confidence": "medium"
+  },
+  {
+   "id": "libero",
+   "name_zh": "LIBERO",
+   "name_en": "LIBERO",
+   "kind": "benchmark",
+   "layer": "brain",
+   "region": "北美",
+   "country": "",
+   "hq": "",
+   "founded": "2023-04（仓库创建）",
+   "one_line_zh": "程序化生成 130 个操作任务、分四个套件，测知识迁移的终身学习基准。",
+   "products_models": [
+    {
+     "name": "LIBERO-Spatial / Object / Goal / 100",
+     "date": "2023-06",
+     "fact_zh": "前三个套件做受控分布漂移，LIBERO-100 再拆为 LIBERO-90 预训练与 LIBERO-10 测试。",
+     "source": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+    },
+    {
+     "name": "LIBERO 论文",
+     "date": "2023-06",
+     "fact_zh": "提出五个终身学习研究议题并给出可扩展的程序化生成管线。",
+     "source": "https://arxiv.org/abs/2306.03310"
+    }
+   ],
+   "deployments": [
+    {
+     "name": "LeRobot 内置评测环境",
+     "date": "2026-12-13",
+     "fact_zh": "LeRobot v0.6.0 起把 LIBERO 作为 CI 冒烟测试的仿真基准之一。",
+     "source": "https://github.com/huggingface/lerobot/releases/tag/v0.6.0"
+    },
+    {
+     "name": "GR00T 部署基准",
+     "date": "2026-12-13",
+     "fact_zh": "GR00T N1.7 的吞吐数字以 batch-1 LIBERO 为基准场景。",
+     "source": "https://github.com/NVIDIA/Isaac-GR00T"
+    }
+   ],
+   "money": [],
+   "openness": {
+    "weights": "open",
+    "data": "open",
+    "license": "MIT",
+    "note_zh": "基准代码与任务生成管线开源，评测用初始状态与演示数据随仓库发布。",
+    "source": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+   },
+   "numbers": [
+    {
+     "label_zh": "任务数",
+     "value": "130",
+     "unit": "个",
+     "date": "2026-12-13",
+     "source": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+    },
+    {
+     "label_zh": "任务套件数",
+     "value": "4",
+     "unit": "个",
+     "date": "2026-12-13",
+     "source": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+    },
+    {
+     "label_zh": "GitHub stars",
+     "value": "2611",
+     "unit": "个",
+     "date": "2026-12-13",
+     "source": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+     "publisher": "GitHub",
+     "title": "LIBERO README",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "130 tasks grouped into four task suites"
+    },
+    {
+     "url": "https://arxiv.org/abs/2306.03310",
+     "publisher": "arXiv",
+     "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+     "date": "2023-06",
+     "type": "paper",
+     "grade": "A",
+     "quote": "a novel benchmark of lifelong learning for robot manipulation"
+    },
+    {
+     "url": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+     "publisher": "GitHub",
+     "title": "LIBERO repository",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "Benchmarking Knowledge Transfer in Lifelong Robot Learning"
+    }
+   ],
+   "failure_or_counter_zh": "仓库最后推送为 2025-03-15，2026 年整年无更新，仍以 2023 年的任务集承担 2026 年 VLA 的主评测口径；PhAIL 论文指出公开仿真榜与真机排序仅弱相关（Kendall τ=0.42—0.50），直接削弱以 LIBERO 排名代表真机能力的做法。",
+   "confidence": "high"
+  },
+  {
+   "id": "roboarena",
+   "name_zh": "RoboArena",
+   "name_en": "RoboArena",
+   "kind": "benchmark",
+   "layer": "deploy",
+   "region": "北美",
+   "country": "",
+   "hq": "",
+   "founded": "2025-06（仓库创建）",
+   "one_line_zh": "不做固定任务集，把双盲成对评测众包给分布式评测者再聚合排名。",
+   "products_models": [
+    {
+     "name": "RoboArena 论文",
+     "date": "2025-06",
+     "fact_zh": "提出跨机构众包 + 双盲成对评测的分布式评测协议。",
+     "source": "https://arxiv.org/abs/2506.18123"
+    },
+    {
+     "name": "策略远程服务",
+     "date": "2025-06",
+     "fact_zh": "仓库提供把策略以远程 policy server 形式接入评测的示例代码。",
+     "source": "https://github.com/robo-arena/roboarena"
+    },
+    {
+     "name": "双盲成对评测协议",
+     "date": "2025-06",
+     "fact_zh": "评测者自选任务与环境，但必须对成对策略做双盲比较，再聚合偏好得到排名。",
+     "source": "https://arxiv.org/abs/2506.18123"
+    }
+   ],
+   "deployments": [],
+   "money": [],
+   "openness": {
+    "weights": "open",
+    "data": "open",
+    "license": "MIT（仓库代码）",
+    "note_zh": "评测协议与策略服务代码开源，rollout 数据在 HF 公开；排名本身依赖志愿者评测资源。",
+    "source": "https://github.com/robo-arena/roboarena"
+   },
+   "numbers": [
+    {
+     "label_zh": "GitHub stars",
+     "value": "117",
+     "unit": "个",
+     "date": "2026-12-13",
+     "source": "https://github.com/robo-arena/roboarena"
+    },
+    {
+     "label_zh": "仓库最后推送",
+     "value": "2026-04-28",
+     "unit": "日期",
+     "date": "2026-12-13",
+     "source": "https://github.com/robo-arena/roboarena"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2506.18123",
+     "publisher": "arXiv",
+     "title": "RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies",
+     "date": "2025-06",
+     "type": "paper",
+     "grade": "A",
+     "quote": "crowd-source evaluations across a distributed network of evaluators"
+    },
+    {
+     "url": "https://github.com/robo-arena/roboarena",
+     "publisher": "GitHub",
+     "title": "robo-arena/roboarena",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "Distributed, scalable benchmarking of generalist robot policies"
+    },
+    {
+     "url": "https://arxiv.org/abs/2506.18123",
+     "publisher": "arXiv",
+     "title": "RoboArena paper abstract",
+     "date": "2025-06",
+     "type": "paper",
+     "grade": "A",
+     "quote": "double-blind evaluations over pairs of policies"
+    }
+   ],
+   "failure_or_counter_zh": "仓库 2026-04 后无推送、星标仅 117，评测吞吐受志愿者与 DROID 机队规模限制；PhAIL 论文明确批评成对竞技场式评测丢弃平局、输出会漂移的 Elo 而非任务完成率。",
+   "confidence": "medium"
+  },
+  {
+   "id": "phail",
+   "name_zh": "PhAIL（Physical AI Leaderboard）",
+   "name_en": "PhAIL",
+   "kind": "benchmark",
+   "layer": "deploy",
+   "region": "全球",
+   "country": "",
+   "hq": "",
+   "founded": "2026-12（论文发布）",
+   "one_line_zh": "用加性对数几率模型分离策略能力与任务难度，在共享工位测真机完成率。",
+   "products_models": [
+    {
+     "name": "PhAIL 论文",
+     "date": "2026-12",
+     "fact_zh": "真实机器人闭环评测框架，含主动调度器按每分钟信息增益选下一组任务。",
+     "source": "https://arxiv.org/abs/2612.16633"
+    },
+    {
+     "name": "Best generalist policy 榜",
+     "date": "2026-12-13",
+     "fact_zh": "Franka FR3 上的 DROID 语言指令桌面任务，单集上限 240 秒。",
+     "source": "https://phail.ai/about"
+    },
+    {
+     "name": "Best in-sim 榜",
+     "date": "2026-12-13",
+     "fact_zh": "分 NVIDIA RoboLab（Isaac Sim，120 任务）与 Ai2 MolmoSpaces（MuJoCo，320 任务）两条仿真榜。",
+     "source": "https://phail.ai/about"
+    }
+   ],
+   "deployments": [
+    {
+     "name": "Nebius（创始算力伙伴）",
+     "date": "2026-12-13",
+     "fact_zh": "PhAIL 由开放联盟治理，Nebius 为创始算力伙伴，Toloka 为数据伙伴。",
+     "source": "https://phail.ai/about"
+    }
+   ],
+   "money": [],
+   "openness": {
+    "weights": "open",
+    "data": "open",
+    "license": "",
+    "note_zh": "论文称提供数据集、逐次 rollout 产物与端到端参考实现；具体许可条款未在已核验页面写明。",
+    "source": "https://arxiv.org/abs/2612.16633"
+   },
+   "numbers": [
+    {
+     "label_zh": "真机试验次数",
+     "value": "3800",
+     "unit": "次",
+     "date": "2026-12",
+     "source": "https://arxiv.org/abs/2612.16633"
+    },
+    {
+     "label_zh": "DROID 任务数",
+     "value": "289",
+     "unit": "个",
+     "date": "2026-12",
+     "source": "https://arxiv.org/abs/2612.16633"
+    },
+    {
+     "label_zh": "人类遥操作完成率",
+     "value": "95.6",
+     "unit": "%",
+     "date": "2026-12",
+     "source": "https://arxiv.org/abs/2612.16633"
+    },
+    {
+     "label_zh": "仿真榜与真机排序相关性",
+     "value": "0.42—0.50",
+     "unit": "Kendall τ",
+     "date": "2026-12",
+     "source": "https://arxiv.org/abs/2612.16633"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.16633",
+     "publisher": "arXiv",
+     "title": "PhAIL: Real-Robot Policy Benchmarking from First Principles",
+     "date": "2026-12",
+     "type": "paper",
+     "grade": "A",
+     "quote": "deployed across 3,800 physical trials on 289 DROID tasks"
+    },
+    {
+     "url": "https://arxiv.org/abs/2612.16633",
+     "publisher": "arXiv",
+     "title": "PhAIL: Real-Robot Policy Benchmarking from First Principles",
+     "date": "2026-12",
+     "type": "paper",
+     "grade": "A",
+     "quote": "correlate weakly with physical rankings"
+    },
+    {
+     "url": "https://phail.ai/about",
+     "publisher": "PhAIL",
+     "title": "PhAIL About",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "The console stops an episode at 240 s"
+    }
+   ],
+   "failure_or_counter_zh": "论文自己的结果是反面证据：所有自主范式在多步任务上不超过 37%，视频/世界动作模型（61—68%）明显高于标准 VLA（37—52%），说明当前 VLA 主线在长程任务上仍不成立；榜单依赖单一 Franka FR3 工位，跨本体外推未验证。",
+   "confidence": "high"
+  },
+  {
+   "id": "open-x-embodiment",
+   "name_zh": "Open X-Embodiment",
+   "name_en": "Open X-Embodiment (OXE)",
+   "kind": "dataset",
+   "layer": "data",
+   "region": "全球",
+   "country": "",
+   "hq": "",
+   "founded": "2023-10（仓库创建）",
+   "one_line_zh": "把 21 家机构、22 种机器人的操作数据统一成 RLDS 格式的跨本体底座。",
+   "products_models": [
+    {
+     "name": "OXE 数据集 + RT-1-X",
+     "date": "2023-10",
+     "fact_zh": "22 种机器人、21 家机构协作，覆盖 527 种技能、160266 个任务。",
+     "source": "https://arxiv.org/abs/2310.08864"
+    },
+    {
+     "name": "统一 RLDS 格式",
+     "date": "2026-12-13",
+     "fact_zh": "每个数据集表示为 RLDS 回合序列，便于下游统一读取。",
+     "source": "https://github.com/google-deepmind/open_x_embodiment"
+    }
+   ],
+   "deployments": [],
+   "money": [],
+   "openness": {
+    "weights": "open",
+    "data": "open",
+    "license": "Apache-2.0（仓库代码）；各子数据集许可不一",
+    "note_zh": "代码 Apache-2.0，数据按来源数据集各自的许可分发，商用需逐个子集核对。",
+    "source": "https://github.com/google-deepmind/open_x_embodiment"
+   },
+   "numbers": [
+    {
+     "label_zh": "机器人本体数",
+     "value": "22",
+     "unit": "种",
+     "date": "2023-10",
+     "source": "https://arxiv.org/abs/2310.08864"
+    },
+    {
+     "label_zh": "参与机构",
+     "value": "21",
+     "unit": "家",
+     "date": "2023-10",
+     "source": "https://arxiv.org/abs/2310.08864"
+    },
+    {
+     "label_zh": "任务数",
+     "value": "160266",
+     "unit": "个",
+     "date": "2023-10",
+     "source": "https://arxiv.org/abs/2310.08864"
+    },
+    {
+     "label_zh": "技能数",
+     "value": "527",
+     "unit": "种",
+     "date": "2023-10",
+     "source": "https://arxiv.org/abs/2310.08864"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2310.08864",
+     "publisher": "arXiv",
+     "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+     "date": "2023-10",
+     "type": "paper",
+     "grade": "A",
+     "quote": "22 different robots collected through a collaboration between 21 institutions"
+    },
+    {
+     "url": "https://github.com/google-deepmind/open_x_embodiment",
+     "publisher": "GitHub",
+     "title": "open_x_embodiment README",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "represented as a sequence of episodes"
+    },
+    {
+     "url": "https://github.com/google-deepmind/open_x_embodiment",
+     "publisher": "GitHub",
+     "title": "open_x_embodiment README",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "all open-sourced robotic data in the same unified format"
+    }
+   ],
+   "failure_or_counter_zh": "子数据集许可碎片化，商用需逐集核对；数据以 2023 年采集为主，动作空间与相机配置跨本体不统一，2026 年新模型更倾向改用自采或新增大规模数据集。",
+   "confidence": "high"
+  },
+  {
+   "id": "agibot-world",
+   "name_zh": "AgiBot World",
+   "name_en": "AgiBot World",
+   "kind": "dataset",
+   "layer": "data",
+   "region": "中国",
+   "country": "中国",
+   "hq": "",
+   "founded": "2024-12-30（Alpha 发布）",
+   "one_line_zh": "100 台双臂机器人、100 多个真实场景采出的百万级真机操作数据集。",
+   "products_models": [
+    {
+     "name": "AgiBot World Beta",
+     "date": "2025-03-01",
+     "fact_zh": "完整数据集 1,003,672 条轨迹，约 43.8T。",
+     "source": "https://github.com/OpenDriveLab/AgiBot-World"
+    },
+    {
+     "name": "AgiBot World Alpha",
+     "date": "2024-12-30",
+     "fact_zh": "Beta 的精选子集，92,214 条轨迹，约 8.5T。",
+     "source": "https://github.com/OpenDriveLab/AgiBot-World"
+    },
+    {
+     "name": "GO-1 基座模型",
+     "date": "2025-09-19",
+     "fact_zh": "在 AgiBot World 上预训练的机器人家模型开源，另有轻量版 GO-1 Air。",
+     "source": "https://github.com/OpenDriveLab/AgiBot-World"
+    }
+   ],
+   "deployments": [
+    {
+     "name": "2025 AgiBot World Challenge",
+     "date": "2025-05-26",
+     "fact_zh": "配套挑战赛数据集在 HF 独立发布（Challenge-2025）。",
+     "source": "https://huggingface.co/datasets/agibot-world/AgiBotWorldChallenge-2025"
+    }
+   ],
+   "money": [],
+   "openness": {
+    "weights": "open",
+    "data": "partial",
+    "license": "CC BY-NC-SA 4.0",
+    "note_zh": "数据为门控访问（需填表同意条款），许可为 CC BY-NC-SA 4.0，禁止商业使用；GO-1 权重在 HF 单独发布。",
+    "source": "https://huggingface.co/datasets/agibot-world/AgiBotWorld-Beta"
+   },
+   "numbers": [
+    {
+     "label_zh": "轨迹数（Beta）",
+     "value": "1003672",
+     "unit": "条",
+     "date": "2026-12-13",
+     "source": "https://github.com/OpenDriveLab/AgiBot-World"
+    },
+    {
+     "label_zh": "数据体量（Beta）",
+     "value": "43.8",
+     "unit": "T",
+     "date": "2026-12-13",
+     "source": "https://github.com/OpenDriveLab/AgiBot-World"
+    },
+    {
+     "label_zh": "采集机器人",
+     "value": "100",
+     "unit": "台",
+     "date": "2026-12-13",
+     "source": "https://github.com/OpenDriveLab/AgiBot-World"
+    },
+    {
+     "label_zh": "HF 数据集下载量",
+     "value": "126502",
+     "unit": "次",
+     "date": "2026-12-13",
+     "source": "https://huggingface.co/api/datasets/agibot-world/AgiBotWorld-Beta"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://github.com/OpenDriveLab/AgiBot-World",
+     "publisher": "GitHub",
+     "title": "AgiBot World README",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "1 million+ trajectories from 100 robots"
+    },
+    {
+     "url": "https://github.com/OpenDriveLab/AgiBot-World",
+     "publisher": "GitHub",
+     "title": "AgiBot World README",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "1,003,672 trajectories (~43.8T)"
+    },
+    {
+     "url": "https://huggingface.co/datasets/agibot-world/AgiBotWorld-Beta",
+     "publisher": "Hugging Face",
+     "title": "AgiBotWorld-Beta dataset card",
+     "date": "2026-12-13",
+     "type": "official",
+     "grade": "A",
+     "quote": "All the data and code within this repo are under"
+    },
+    {
+     "url": "https://arxiv.org/abs/2503.06669",
+     "publisher": "arXiv",
+     "title": "AgiBot World Colosseo technical report",
+     "date": "2025-03",
+     "type": "paper",
+     "grade": "B",
+     "quote": "AgiBot World"
+    }
+   ],
+   "failure_or_counter_zh": "CC BY-NC-SA 4.0 禁止商用，工业界只能用于研究；数据集为门控下载且 HF 卡片把体量标注为 n>1T，与 43.8T 的口径需区分（前者是存储桶标签，后者是 README 声明）。",
+   "confidence": "high"
+  },
+  {
+   "id": "iso-10218-2025",
+   "name_zh": "ISO 10218-1:2025 / ISO 10218-2:2025",
+   "name_en": "ISO 10218-1:2025 / ISO 10218-2:2025 Robotics — Safety requirements",
+   "kind": "standard",
+   "layer": "govern",
+   "region": "全球",
+   "country": "",
+   "hq": "",
+   "founded": "2025-02（第三版，Part 1）",
+   "one_line_zh": "工业机器人 C 类安全标准；Part 1 管本体，Part 2 管集成应用并并入 TS 15066。",
+   "products_models": [
+    {
+     "name": "ISO 10218-1:2025（第三版）",
+     "date": "2025-02",
+     "fact_zh": "规定机器人本体的本质安全设计、风险降低措施与使用信息，按部分完整机械处理。",
+     "source": "https://cdn.standards.iteh.ai/samples/73933/b5387b20934848a48b4518c9b2e5455d/ISO-10218-1-2025.pdf"
+    },
+    {
+     "name": "ISO 10218-2:2025",
+     "date": "2025",
+     "fact_zh": "覆盖集成、调试、功能测试与编程阶段对操作者的防护要求。",
+     "source": "https://cdn.standards.iteh.ai/samples/73933/b5387b20934848a48b4518c9b2e5455d/ISO-10218-1-2025.pdf"
+    },
+    {
+     "name": "ISO/TS 15066 并入",
+     "date": "2025-02",
+     "fact_zh": "Part 1 正文说明协作机器人技术规范的要求已并入 ISO 10218-2:2025。",
+     "source": "https://cdn.standards.iteh.ai/samples/73933/b5387b20934848a48b4518c9b2e5455d/ISO-10218-1-2025.pdf"
+    }
+   ],
+   "deployments": [],
+   "money": [],
+   "openness": {
+    "weights": null,
+    "data": null,
+    "license": "ISO 版权，需购买",
+    "note_zh": "标准文本付费，公开的仅是预览页；不属于开源许可范畴。",
+    "source": "https://cdn.standards.iteh.ai/samples/73933/b5387b20934848a48b4518c9b2e5455d/ISO-10218-1-2025.pdf"
+   },
+   "numbers": [
+    {
+     "label_zh": "版本号",
+     "value": "第三版",
+     "unit": "版次",
+     "date": "2025-02",
+     "source": "https://cdn.standards.iteh.ai/samples/73933/b5387b20934848a48b4518c9b2e5455d/ISO-10218-1-2025.pdf"
+    },
+    {
+     "label_zh": "标准层级",
+     "value": "type-C",
+     "unit": "ISO 12100 分类",
+     "date": "2025-02",
+     "source": "https://cdn.standards.iteh.ai/samples/73933/b5387b20934848a48b4518c9b2e5455d/ISO-10218-1-2025.pdf"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://cdn.standards.iteh.ai/samples/73933/b5387b20934848a48b4518c9b2e5455d/ISO-10218-1-2025.pdf",
+     "publisher": "ISO（预览页，iTeh 托管）",
+     "title": "ISO 10218-1:2025 Robotics — Safety requirements — Part 1: Industrial robots",
+     "date": "2025-02",
+     "type": "standards",
+     "grade": "A",
+     "quote": "This document addresses robots as partly completed machinery"
+    },
+    {
+     "url": "https://cdn.standards.iteh.ai/samples/73933/b5387b20934848a48b4518c9b2e5455d/ISO-10218-1-2025.pdf",
+     "publisher": "ISO（预览页，iTeh 托管）",
+     "title": "ISO 10218-1:2025 Foreword",
+     "date": "2025-02",
+     "type": "standards",
+     "grade": "A",
+     "quote": "requirements of ISO/TS 15066 have been incorporated into ISO 10218-2:2025"
+    },
+    {
+     "url": "https://cdn.standards.iteh.ai/samples/73933/b5387b20934848a48b4518c9b2e5455d/ISO-10218-1-2025.pdf",
+     "publisher": "ISO（预览页，iTeh 托管）",
+     "title": "ISO 10218-1:2025",
+     "date": "2025-02",
+     "type": "standards",
+     "grade": "A",
+     "quote": "This document is a type-C standard according to ISO 12100"
+    }
+   ],
+   "failure_or_counter_zh": "Part 2 的出版月份未能从 ISO 官网取得（iso.org 与 ANSI 书店均对本次抓取返回 403/Cloudflare 挑战），仅能由 Part 1 正文引用确认 10218-2:2025 已发布；标准文本付费且未公开征求意见记录，采用方需自行购买核对条款。",
+   "confidence": "medium"
+  },
+  {
+   "id": "eu-machinery-regulation-2023-1230",
+   "name_zh": "欧盟机械法规 (EU) 2023/1230",
+   "name_en": "Regulation (EU) 2023/1230 (Machinery Regulation)",
+   "kind": "policy",
+   "layer": "govern",
+   "region": "欧洲",
+   "country": "欧盟",
+   "hq": "布鲁塞尔",
+   "founded": "2023-06-14（通过）",
+   "one_line_zh": "取代 2006/42/EC 的机械法规，2027-01-20 起强制适用。",
+   "products_models": [
+    {
+     "name": "法规通过",
+     "date": "2023-06-14",
+     "fact_zh": "欧盟委员会页面载明该法规于 2023 年 6 月 14 日通过。",
+     "source": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en"
+    },
+    {
+     "name": "强制适用日",
+     "date": "2027-01-20",
+     "fact_zh": "自 2027 年 1 月 20 日起强制适用；此前投放市场的机械仍适用 2006/42/EC。",
+     "source": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en"
+    },
+    {
+     "name": "适用日期更正件",
+     "date": "2023",
+     "fact_zh": "因原始版本适用日期的笔误发布过一份更正件（corrigendum）。",
+     "source": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en"
+    }
+   ],
+   "deployments": [],
+   "money": [],
+   "openness": {
+    "weights": null,
+    "data": null,
+    "license": "",
+    "note_zh": "法规文本为公开立法，但 EUR-Lex 对本次抓取返回 AWS WAF 挑战页，未取得正文原文。",
+    "source": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en"
+   },
+   "numbers": [
+    {
+     "label_zh": "强制适用日",
+     "value": "2027-01-20",
+     "unit": "日期",
+     "date": "2026-12-13",
+     "source": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en"
+    },
+    {
+     "label_zh": "被取代指令",
+     "value": "2006/42/EC",
+     "unit": "指令号",
+     "date": "2026-12-13",
+     "source": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en",
+     "publisher": "European Commission",
+     "title": "Machinery — Internal Market, Industry, Entrepreneurship and SMEs",
+     "date": "2026-12-13",
+     "type": "regulator",
+     "grade": "A",
+     "quote": "applies on a mandatory basis as of 20 January 2027"
+    },
+    {
+     "url": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en",
+     "publisher": "European Commission",
+     "title": "Machinery — Internal Market, Industry, Entrepreneurship and SMEs",
+     "date": "2026-12-13",
+     "type": "regulator",
+     "grade": "A",
+     "quote": "was adopted on 14 June 2023"
+    },
+    {
+     "url": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en",
+     "publisher": "European Commission",
+     "title": "Machinery — Internal Market, Industry, Entrepreneurship and SMEs",
+     "date": "2026-12-13",
+     "type": "regulator",
+     "grade": "A",
+     "quote": "A corrigendum has been issued to address a clerical error"
+    }
+   ],
+   "failure_or_counter_zh": "法规原版出现过适用日期的笔误并需更正件；对具身智能更关键的是，协调标准（harmonised standards）尚未跟上，2027-01-20 强制适用时企业可能缺少可推定的符合性路径。",
+   "confidence": "high"
+  },
+  {
+   "id": "miit-humanoid-standardization",
+   "name_zh": "工信部人形机器人与具身智能标准化技术委员会（MIIT/TC8）",
+   "name_en": "MIIT/TC8 — Humanoid Robots and Embodied Intelligence Standardization Technical Committee",
+   "kind": "policy",
+   "layer": "govern",
+   "region": "中国",
+   "country": "中国",
+   "hq": "北京",
+   "founded": "2025-12-25",
+   "one_line_zh": "工信部设 MIIT/TC8 统管人形与具身智能行业标准，76 名委员。",
+   "products_models": [
+    {
+     "name": "工信部公告 2025 年第 44 号",
+     "date": "2025-12-25",
+     "fact_zh": "成立 MIIT/TC8，负责基础共性、关键技术、部组件、整机与系统、应用、安全等领域行业标准制修订。",
+     "source": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/gg/art/2025/art_c157671d4b3a4f5bb6a1bf4335adb2c4.html"
+    },
+    {
+     "name": "《人形机器人标准体系框架（V1.0版）》",
+     "date": "2025-04",
+     "fact_zh": "由 120 余家单位编制，从基础共性、关键技术、部组件、整机与系统、应用 5 个方面建立全链条体系。",
+     "source": "https://www.cie.org.cn/list_42/14587.html"
+    }
+   ],
+   "deployments": [],
+   "money": [],
+   "openness": {
+    "weights": null,
+    "data": null,
+    "license": "",
+    "note_zh": "政策与公告文本公开可读；标准体系框架文件本身的下载地址未在已核验页面给出。",
+    "source": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/gg/art/2025/art_c157671d4b3a4f5bb6a1bf4335adb2c4.html"
+   },
+   "numbers": [
+    {
+     "label_zh": "委员会编号",
+     "value": "MIIT/TC8",
+     "unit": "编号",
+     "date": "2025-12-25",
+     "source": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/gg/art/2025/art_c157671d4b3a4f5bb6a1bf4335adb2c4.html"
+    },
+    {
+     "label_zh": "委员人数",
+     "value": "76",
+     "unit": "名",
+     "date": "2025-12-25",
+     "source": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/gg/art/2025/art_c157671d4b3a4f5bb6a1bf4335adb2c4.html"
+    },
+    {
+     "label_zh": "参与编制单位",
+     "value": "120",
+     "unit": "余家",
+     "date": "2025-04",
+     "source": "https://www.cie.org.cn/list_42/14587.html"
+    }
+   ],
+   "video": [],
+   "sources": [
+    {
+     "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/gg/art/2025/art_c157671d4b3a4f5bb6a1bf4335adb2c4.html",
+     "publisher": "工业和信息化部",
+     "title": "中华人民共和国工业和信息化部公告2025年第44号",
+     "date": "2025-12-31",
+     "type": "regulator",
+     "grade": "A",
+     "quote": "工业和信息化部决定成立部人形机器人与具身智能标准化技术委员会"
+    },
+    {
+     "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/gg/art/2025/art_c157671d4b3a4f5bb6a1bf4335adb2c4.html",
+     "publisher": "工业和信息化部",
+     "title": "公告2025年第44号",
+     "date": "2025-12-31",
+     "type": "regulator",
+     "grade": "A",
+     "quote": "第一届工业和信息化部人形机器人与具身智能标准化技术委员会由76名委员组成"
+    },
+    {
+     "url": "https://www.cie.org.cn/list_42/14587.html",
+     "publisher": "中国电子学会",
+     "title": "中国电子学会牵头编制《人形机器人标准体系框架（V1.0版）》",
+     "date": "2025-05-06",
+     "type": "official",
+     "grade": "A",
+     "quote": "从基础共性、关键技术、部组件、整机与系统、应用等5个方面建立了全链条标准体系"
+    }
+   ],
+   "failure_or_counter_zh": "委员会 2025 年底才成立，2026 年内可核验的落地产出有限；秘书处与框架编制方同为中国电子学会，标准供给与产业需求的匹配度仍待检验。",
+   "confidence": "high"
+  }
+ ],
+ "cross_cutting": {
+  "stats": [
+   {
+    "label_zh": "arXiv 月度计数：abs:\"vision-language-action\" 2025 全年合计",
+    "value": "523",
+    "unit": "篇",
+    "date": "2025-01 至 2025-12",
+    "scope_zh": "arXiv 全站（12 个月取到数）",
+    "source": "https://export.arxiv.org/api/query (submittedDate 月度过滤；结果见 arxiv_counts.csv)",
+    "grade": "A",
+    "quote": "opensearch:totalResults"
+   },
+   {
+    "label_zh": "arXiv 月度计数：abs:\"vision-language-action\" 2026 年至今合计",
+    "value": "2403",
+    "unit": "篇",
+    "date": "2026-01 至 2026-12",
+    "scope_zh": "arXiv 全站（12 个月取到数；12 月仅统计至 12-13，非完整月）",
+    "source": "https://export.arxiv.org/api/query",
+    "grade": "A",
+    "quote": "opensearch:totalResults"
+   },
+   {
+    "label_zh": "arXiv 月度计数：abs:\"humanoid robot\" 2025 全年合计",
+    "value": "323",
+    "unit": "篇",
+    "date": "2025-01 至 2025-12",
+    "scope_zh": "arXiv 全站",
+    "source": "https://export.arxiv.org/api/query",
+    "grade": "A",
+    "quote": "opensearch:totalResults"
+   },
+   {
+    "label_zh": "arXiv 月度计数：abs:\"humanoid robot\" 2026 年至今合计",
+    "value": "535",
+    "unit": "篇",
+    "date": "2026-01 至 2026-12",
+    "scope_zh": "arXiv 全站（12 月仅统计至 12-13，非完整月）",
+    "source": "https://export.arxiv.org/api/query",
+    "grade": "A",
+    "quote": "opensearch:totalResults"
+   },
+   {
+    "label_zh": "同口径 1—11 月同比：abs:\"vision-language-action\"",
+    "value": "447 → 2189（390%）",
+    "unit": "篇",
+    "date": "2025 年 1—11 月 vs 2026 年 1—11 月",
+    "scope_zh": "剔除 12 月不完整月后的可比区间",
+    "source": "https://export.arxiv.org/api/query",
+    "grade": "A",
+    "quote": "opensearch:totalResults"
+   },
+   {
+    "label_zh": "同口径 1—11 月同比：abs:\"humanoid robot\"",
+    "value": "297 → 497（67%）",
+    "unit": "篇",
+    "date": "2025 年 1—11 月 vs 2026 年 1—11 月",
+    "scope_zh": "剔除 12 月不完整月后的可比区间",
+    "source": "https://export.arxiv.org/api/query",
+    "grade": "A",
+    "quote": "opensearch:totalResults"
+   },
+   {
+    "label_zh": "AgiBot World Beta 轨迹数",
+    "value": "1003672",
+    "unit": "条",
+    "date": "2026-12-13",
+    "scope_zh": "公开真机操作数据集",
+    "source": "https://github.com/OpenDriveLab/AgiBot-World",
+    "grade": "A",
+    "quote": "1,003,672 trajectories (~43.8T)"
+   },
+   {
+    "label_zh": "PhAIL 真机试验规模",
+    "value": "3800",
+    "unit": "次 / 289 个 DROID 任务",
+    "date": "2026-12",
+    "scope_zh": "单一 Franka FR3 工位",
+    "source": "https://arxiv.org/abs/2612.16633",
+    "grade": "A",
+    "quote": "3,800 physical trials on 289 DROID tasks"
+   },
+   {
+    "label_zh": "人类遥操作 vs 自主策略完成率差",
+    "value": "95.6 vs ≤37",
+    "unit": "%",
+    "date": "2026-12",
+    "scope_zh": "PhAIL 多步任务",
+    "source": "https://arxiv.org/abs/2612.16633",
+    "grade": "A",
+    "quote": "every autonomous paradigm stays at or below 37% on multi-step tasks"
+   },
+   {
+    "label_zh": "Hugging Face 上 lerobot 格式数据集",
+    "value": ">4000",
+    "unit": "个",
+    "date": "2026-12-13",
+    "scope_zh": "HF Hub filter=lerobot",
+    "source": "https://huggingface.co/api/datasets?filter=lerobot&limit=1000&skip=3000",
+    "grade": "A",
+    "quote": "matsujirushi/wani_20260812_174948"
+   }
+  ],
+  "trends": [
+   {
+    "title_zh": "VLA 论文量 2026 年继续放量，人形机器人条目增速更陡",
+    "evidence_zh": "同一口径下 abs:\"vision-language-action\" 由 2025 全年 523 篇升到 2026 年（截至 12-13）2403 篇；abs:\"humanoid robot\" 由 323 篇升到 535 篇。剔除不完整的 12 月后，1—11 月分别为 447→2189（390%）与 297→497（67%）。月度明细见 arxiv_counts.csv。",
+    "source": "https://export.arxiv.org/api/query"
+   },
+   {
+    "title_zh": "真机分布式评测开始取代固定仿真套件",
+    "evidence_zh": "PhAIL 在 289 个 DROID 任务上跑 3800 次真机试验，并量化出公开仿真榜与真机排序仅弱相关（Kendall τ=0.42—0.50）；RoboArena 用众包双盲成对评测绕开固定任务集。",
+    "source": "https://arxiv.org/abs/2612.16633"
+   },
+   {
+    "title_zh": "人类视频 + 相对末端动作空间成为跨本体主流做法",
+    "evidence_zh": "GR00T N1.7 用 20K 小时 EgoScale 人类视频预训练，并把动作统一为相对末端执行器增量；LeRobot v0.6.0 直接把 N1.7 设为默认 GR00T 策略。",
+    "source": "https://github.com/NVIDIA/Isaac-GR00T"
+   },
+   {
+    "title_zh": "物理引擎向 Newton / MuJoCo-Warp 收敛",
+    "evidence_zh": "Isaac Lab 3.0 把 Newton（含 MuJoCo-Warp、VBD、MPM）设为一等后端并让 Isaac Sim 变为可选；MuJoCo 4.1 同期做 SIMD 提速约 1.4 倍。",
+    "source": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0"
+   },
+   {
+    "title_zh": "标准从自愿走向强制时点",
+    "evidence_zh": "ISO 10218-1/-2:2025 已发布并把 TS 15066 并入 Part 2；EU 2023/1230 定于 2027-01-20 强制适用；工信部 2025-12-25 设 MIIT/TC8 统管人形与具身智能行业标准。",
+    "source": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en"
+   }
+  ],
+  "bottlenecks": [
+   {
+    "title_zh": "长程多步任务仍是硬墙",
+    "evidence_zh": "PhAIL 上所有自主范式在多步任务完成率不超过 37%，人类遥操作为 95.6%，差距不是靠换更大 VLM 能填的。",
+    "source": "https://arxiv.org/abs/2612.16633"
+   },
+   {
+    "title_zh": "仿真分数不能替代真机排序",
+    "evidence_zh": "PhAIL 测得公开仿真榜与物理排名的 Kendall τ 仅 0.42—0.50，意味着以 LIBERO 等仿真分数做选型会系统性误导。",
+    "source": "https://arxiv.org/abs/2612.16633"
+   },
+   {
+    "title_zh": "最大规模真机数据不可商用",
+    "evidence_zh": "AgiBot World 100 万条轨迹采用 CC BY-NC-SA 4.0 并需门控申请，工业落地只能回到自采数据。",
+    "source": "https://huggingface.co/datasets/agibot-world/AgiBotWorld-Beta"
+   },
+   {
+    "title_zh": "头部开源 VLA 的维护节奏分化",
+    "evidence_zh": "LeRobot 年内发到 v0.7.1，而 openpi 无 release 标签、最后提交停在 2026-08-24，openvla 更停在 2025-03-23。",
+    "source": "https://github.com/Physical-Intelligence/openpi"
+   }
+  ],
+  "failures": [
+   {
+    "date": "2025-03-23",
+    "what_zh": "OpenVLA 仓库最后一次提交，此后约 21 个月无更新，已不具备 2026 年开源 VLA 的基线地位。",
+    "source": "https://github.com/openvla/openvla",
+    "grade": "A"
+   },
+   {
+    "date": "2025-03-15",
+    "what_zh": "LIBERO 仓库最后一次推送，2026 年全年未更新，仍被当作主流评测口径。",
+    "source": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+    "grade": "A"
+   },
+   {
+    "date": "2026-12-10",
+    "what_zh": "LeRobot v0.7.1 移除 Reachy2 的机器人、遥操作、相机与安装包支持，用户被建议留在 0.7.0。",
+    "source": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
+    "grade": "A"
+   },
+   {
+    "date": "2023",
+    "what_zh": "EU 2023/1230 原版存在适用日期的笔误，需发布更正件（corrigendum）修正。",
+    "source": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en",
+    "grade": "A"
+   }
+  ]
+ },
+ "unverified": [
+  {
+   "claim_zh": "2025-04 的 abs:\"vision-language-action\" 月度值（仅 3 篇）是否代表真实发表量",
+   "tried": "重发同一查询两次均返回 3（相邻月份 2025-03=21、2025-05=49），数值可复现但与趋势严重不连续，疑为 arXiv 索引缺口或批量撤改，未找到 arXiv 官方说明，故按 API 原值保留并在图注中标注。"
+  },
+  {
+   "claim_zh": "RoboArena 是否仍以 DROID 为唯一实例化平台、当前参评策略数量",
+   "tried": "robo-arena.github.io 为纯 JS 渲染，抓取仅得标题 RoboArena；搜索结果摘要提到 DROID 与 24 个策略，但摘要不作依据，故不写入事实字段。"
+  },
+  {
+   "claim_zh": "ISO 10218-2:2025 的确切出版月份与版次（推测同为第三版 2025-02）",
+   "tried": "iso.org/standard/73934.html 返回 403 Cloudflare；webstore.ansi.org 返回 403；EUR-Lex 与 r.jina.ai 代理均被拦；仅能从 ISO 10218-1:2025 正文的规范性引用确认 10218-2:2025 已发布。"
+  },
+  {
+   "claim_zh": "Genesis 2024 年底宣称的数百倍/数十万倍实时加速比",
+   "tried": "仅读 GitHub README 与 v1.5.0 release note，未见可复现基准或第三方复现报告，故不写入事实字段。"
+  },
+  {
+   "claim_zh": "BEHAVIOR-1K 在 2026 年的实际使用规模与是否被 PhAIL 取代",
+   "tried": "仅取到 StanfordVL/BEHAVIOR-1K 仓库元数据（2026-12-13 仍在推送，1828 stars），未读其 2026 年榜单数据，故本轮不单列实体。"
+  },
+  {
+   "claim_zh": "openpi 在 2026 年是否发布 π0.6 或更新模型",
+   "tried": "README 更新日志止于 2025-09，仓库无 release 标签，未找到 2026 年新模型的一手页面。"
+  },
+  {
+   "claim_zh": "NVIDIA GR00T N2 是否存在",
+   "tried": "仓库 README 与 releases 仅到 N1.7/N1.6.1，未见 N2 条目。"
+  },
+  {
+   "claim_zh": "各实体公司总部与国别（lerobot/GR00T/openpi/IsaacLab/mujoco/genesis 的 hq、country 字段留空）",
+   "tried": "未逐一抓取企业注册信息，按铁律留空而非按常识填写。"
+  },
+  {
+   "claim_zh": "PhAIL 的数据与代码许可条款",
+   "tried": "论文摘要仅称提供数据集、逐次 rollout 产物与参考实现，未写明许可证；phail.ai/about 未列许可。"
+  },
+  {
+   "claim_zh": "LIBERO 已被饱和/不再具区分度的定量证据",
+   "tried": "本轮未找到一手定量研究；仅以 PhAIL 的仿真-真机弱相关结论作间接反面证据。"
+  }
+ ]
+}

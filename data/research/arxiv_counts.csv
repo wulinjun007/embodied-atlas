@@ -1,0 +1,49 @@
+month,query,count
+2025-01,vision-language-action,10
+2025-01,humanoid robot,16
+2025-02,vision-language-action,14
+2025-02,humanoid robot,24
+2025-03,vision-language-action,21
+2025-03,humanoid robot,31
+2025-04,vision-language-action,3
+2025-04,humanoid robot,17
+2025-05,vision-language-action,49
+2025-05,humanoid robot,34
+2025-06,vision-language-action,45
+2025-06,humanoid robot,29
+2025-07,vision-language-action,26
+2025-07,humanoid robot,20
+2025-08,vision-language-action,38
+2025-08,humanoid robot,27
+2025-09,vision-language-action,67
+2025-09,humanoid robot,36
+2025-10,vision-language-action,92
+2025-10,humanoid robot,32
+2025-11,vision-language-action,82
+2025-11,humanoid robot,31
+2025-12,vision-language-action,76
+2025-12,humanoid robot,26
+2026-01,vision-language-action,62
+2026-01,humanoid robot,24
+2026-02,vision-language-action,122
+2026-02,humanoid robot,37
+2026-03,vision-language-action,165
+2026-03,humanoid robot,52
+2026-04,vision-language-action,98
+2026-04,humanoid robot,24
+2026-05,vision-language-action,193
+2026-05,humanoid robot,35
+2026-06,vision-language-action,228
+2026-06,humanoid robot,58
+2026-07,vision-language-action,139
+2026-07,humanoid robot,31
+2026-08,vision-language-action,177
+2026-08,humanoid robot,28
+2026-09,vision-language-action,311
+2026-09,humanoid robot,61
+2026-10,vision-language-action,335
+2026-10,humanoid robot,69
+2026-11,vision-language-action,359
+2026-11,humanoid robot,78
+2026-12,vision-language-action,214
+2026-12,humanoid robot,38

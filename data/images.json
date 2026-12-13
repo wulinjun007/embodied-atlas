@@ -1,0 +1,42 @@
+[
+ {
+  "title": "File:Boston Dynamics Atlas (1).jpg",
+  "slug": "atlas",
+  "license": "CC BY-SA 4.0",
+  "artist": "Damian B Oh",
+  "desc": "Boston Dynamics Atlas robot at Hyundai Motorstudio Goyang.",
+  "page": "https://commons.wikimedia.org/wiki/File:Boston_Dynamics_Atlas_(1).jpg",
+  "file": "atlas.jpg",
+  "bytes": 425101
+ },
+ {
+  "title": "File:Spot by Boston Dynamics.jpg",
+  "slug": "spot",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jonte",
+  "desc": "The Robot Spot by Boston Dynamics",
+  "page": "https://commons.wikimedia.org/wiki/File:Spot_by_Boston_Dynamics.jpg",
+  "file": "spot.jpg",
+  "bytes": 495134
+ },
+ {
+  "title": "File:Unitree G1.jpg",
+  "slug": "unitree-g1",
+  "license": "CC0",
+  "artist": "Sayanesy",
+  "desc": "Unitree G1 at Uav expo 2024",
+  "page": "https://commons.wikimedia.org/wiki/File:Unitree_G1.jpg",
+  "file": "unitree-g1.jpg",
+  "bytes": 288482
+ },
+ {
+  "title": "File:Optimus bot at Tesla showroom - 20251118 - 01.jpg",
+  "slug": "optimus",
+  "license": "CC BY-SA 4.0",
+  "artist": "Sikander",
+  "desc": "Optimus bot at Tesla showroom",
+  "page": "https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
+  "file": "optimus.jpg",
+  "bytes": 512102
+ }
+]

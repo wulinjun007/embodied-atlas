@@ -1,0 +1,627 @@
+{
+  "scope": "中国",
+  "as_of": "2026-12-13",
+  "entities": [
+    {
+      "id": "unitree",
+      "name_zh": "宇树科技",
+      "name_en": "Unitree Robotics",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "杭州",
+      "founded": "2016",
+      "one_line_zh": "四足与人形双线量产，2026年8月科创板上市，2025年人形出货超5500台。",
+      "products_models": [
+        {"name": "H1", "date": "2023-08", "fact_zh": "首款全尺寸人形，身高约180cm、最快移动5m/s，2024年初完成电驱原地后空翻。", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"},
+        {"name": "G1", "date": "2024-05", "fact_zh": "中型人形，约132cm、23-43自由度；官网现价¥8.5万元起；招股书称其为2024至2025年全球最畅销人形。", "source": "https://www.unitree.com/cn/g1"},
+        {"name": "R1", "date": "2025-07", "fact_zh": "中小型人形，约123cm、25kg，关节与传感器全开放接口，面向开发者与教育。", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"},
+        {"name": "H2", "date": "2025-10", "fact_zh": "第二款全尺寸人形，31自由度，约182cm/70kg，面向具身大模型部署。", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"},
+        {"name": "G1-D", "date": "2025", "fact_zh": "轮式底盘机型，168x50x50cm、整机17自由度，面向车间快速部署与模型训练闭环。", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"}
+      ],
+      "deployments": [
+        {"customer": "高校与科研机构、科技公司", "fact_zh": "招股书称人形与四足机器人被众多国内外知名高校、科研机构与科技公司用于研发与二次开发。", "scale": "未披露台数", "date": "2025", "tier": "paid", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"},
+        {"customer": "央视春晚", "fact_zh": "2025年初16台H1以全AI驱动集群方式参与春晚舞蹈《秧BOT》。", "scale": "16台", "date": "2025-01", "tier": "demo", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"},
+        {"customer": "世界人形机器人运动会", "fact_zh": "H1夺1500米、400米、4×100米接力第一，G1以33.71秒获100米障碍赛第一，共11枚奖牌。", "scale": "多台", "date": "2025-08", "tier": "demo", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"}
+      ],
+      "money": [
+        {"date": "2026-08-19", "item_zh": "科创板上市，证券代码688836，发行价150.80元/股，发行后总股本404,464,340股", "value": "发行价150.80元/股", "source": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_J0IT.pdf"},
+        {"date": "2026-08-18", "item_zh": "上市公告书披露2025年营业收入16.99亿元、扣非前后孰低净利润2.78亿元", "value": "营收16.99亿元", "source": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_J0IT.pdf"}
+      ],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "G1/R1/H1的EDU款与H1、G1-D系列开放二次开发接口，可加装算法与模型，但权重与数据不开放。", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"},
+      "numbers": [
+        {"label_zh": "2025年营业收入", "value": "16.99", "unit": "亿元", "date": "2025", "source": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_J0IT.pdf"},
+        {"label_zh": "2025年人形机器人出货量", "value": "5500+", "unit": "台", "date": "2025", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"},
+        {"label_zh": "2025年1-9月人形机器人收入", "value": "5.95", "unit": "亿元", "date": "2025-09", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"},
+        {"label_zh": "2025年1-9月人形机器人收入占比", "value": "51.53", "unit": "%", "date": "2025-09", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"},
+        {"label_zh": "2024年营业收入", "value": "3.87", "unit": "亿元", "date": "2024", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"}
+      ],
+      "video": [
+        {"platform": "bilibili", "id": "BV1v8QdYHEB4", "title": "全球首次完成侧空翻的人形机器人：宇树G1", "publisher": "Unitree宇树科技", "date": "2025-03-19", "why_zh": "官方账号发布的侧空翻原片，播放量超157万，是G1动态能力的标志性演示。"}
+      ],
+      "sources": [
+        {"url": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_J0IT.pdf", "publisher": "上海证券交易所", "title": "宇树科技首次公开发行股票科创板上市公告书提示性公告", "date": "2026-08-18", "type": "filing", "grade": "A", "quote": "本次发行价格为 150.80 元/股"},
+        {"url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf", "publisher": "上海证券交易所（招股说明书）", "title": "宇树科技股份有限公司招股说明书", "date": "2026-03-20", "type": "filing", "grade": "A", "quote": "出货量已超 5,500 台"},
+        {"url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf", "publisher": "上海证券交易所（招股说明书）", "title": "宇树科技招股说明书·主营业务收入构成", "date": "2026-03-20", "type": "filing", "grade": "A", "quote": "人形机器人 59,518.79 51.53%"},
+        {"url": "https://www.unitree.com/cn/g1", "publisher": "宇树科技官网", "title": "Unitree G1 人形机器人", "date": "2026", "type": "official", "grade": "A", "quote": "¥8.5万元起"}
+      ],
+      "failure_or_counter_zh": "发行定价对应2025年扣非前后孰低摊薄市盈率219.23倍、市销率35.89倍，均高于同业均值；上市初期无限售流通股仅占发行后总股本7.44%，流动性风险被写入公告。收入仍高度依赖科研与开发者采购，工业客户未披露。",
+      "confidence": "high"
+    },
+    {
+      "id": "ubtech",
+      "name_zh": "优必选",
+      "name_en": "UBTECH Robotics",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "深圳",
+      "founded": "2012",
+      "one_line_zh": "港股上市整机商，2026上半年全尺寸人形收入5.9亿元、同比增14倍。",
+      "products_models": [
+        {"name": "Walker S2", "date": "2025-2026", "fact_zh": "工业双足人形，中报称其量产交付规模持续扩张，支撑全年万产能与多行业订单交付。", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+        {"name": "Walker C1", "date": "2026H1", "fact_zh": "商用服务人形，53自由度，3D打印晶格作肌肉结构，成为链博会官方首个“硅基代言人”。", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+        {"name": "Cruzr Y1", "date": "2026H1", "fact_zh": "轮式工业具身人形，国产算力芯片+ROSA系统，融合VLA与3D视觉，面向无序混料抓取投放。", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+        {"name": "U1系列", "date": "2026H1", "fact_zh": "超仿生人形，男女双形态、88自由度、19个主动自由度面部系统，面向情感陪伴。", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"}
+      ],
+      "deployments": [
+        {"customer": "汽车与制造产线客户（未点名）", "fact_zh": "中报称Walker S系列与Cruzr轮式系列完成起料箱搬运、上下料、快递分拣、SPS分拣、零件安装、质量检查等工位部署。", "scale": "多工位、多机协同", "date": "2026H1", "tier": "paid", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+        {"customer": "链博会", "fact_zh": "Walker C1成为链博会官方首个“硅基代言人”。", "scale": "1台以上", "date": "2026H1", "tier": "demo", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"}
+      ],
+      "money": [
+        {"date": "2026-08-28", "item_zh": "2026中期业绩：营业收入12.69亿元，同比增104.2%", "value": "12.69亿元", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+        {"date": "2026-08-28", "item_zh": "全尺寸具身智能人形机器人收入5.90亿元，占总收入46.5%，同比增1445%", "value": "5.90亿元", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+        {"date": "2026-08-28", "item_zh": "期内亏损3.39亿元，较上年同期4.40亿元收窄；毛利5.67亿元", "value": "亏损3.39亿元", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"}
+      ],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "中报强调以本体为智能载体、开放核心能力与标准化接口构建生态，但未披露模型或数据开放。", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+      "numbers": [
+        {"label_zh": "2026H1营业收入", "value": "12.69", "unit": "亿元", "date": "2026-06-30", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+        {"label_zh": "2026H1全尺寸人形收入", "value": "5.90", "unit": "亿元", "date": "2026-06-30", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+        {"label_zh": "2026H1单一大客户收入占比", "value": "24", "unit": "%", "date": "2026-06-30", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+        {"label_zh": "2025年营业收入（可比公司表）", "value": "20.01", "unit": "亿元", "date": "2025", "source": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_J0IT.pdf"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf", "publisher": "香港交易所披露易", "title": "截至2026年6月30日止六个月之中期业绩公告", "date": "2026-08-28", "type": "filing", "grade": "A", "quote": "Walker S2 量 產 交 付 規 模 持 續 擴 張"},
+        {"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf", "publisher": "香港交易所披露易", "title": "中期业绩公告·按产品类型划分的收入", "date": "2026-08-28", "type": "filing", "grade": "A", "quote": "590,299"},
+        {"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf", "publisher": "香港交易所披露易", "title": "中期业绩公告·营业收入", "date": "2026-08-28", "type": "filing", "grade": "A", "quote": "1,269,130"},
+        {"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf", "publisher": "香港交易所披露易", "title": "中期业绩公告·客户集中度", "date": "2026-08-28", "type": "filing", "grade": "A", "quote": "308,543,000"}
+      ],
+      "failure_or_counter_zh": "仍处亏损（2026H1亏3.39亿元，累计亏损78.2亿元）；单一客户贡献24%收入，客户集中度高；中报未点名任何工厂客户与订单金额，工业复购无法验证；2026年8月与11月两次公告银行信贷安排并变更配售所得款项用途。",
+      "confidence": "high"
+    },
+    {
+      "id": "agibot",
+      "name_zh": "智元机器人",
+      "name_en": "AgiBot",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "上海",
+      "founded": "2023-02",
+      "one_line_zh": "本体+基座模型+开源数据集三线并进，2026年9月第2万台整机下线。",
+      "products_models": [
+        {"name": "远征 A3 Ultra", "date": "2026", "fact_zh": "全尺寸人形，第20000台下线机型；官网列为其主力远征系列。", "source": "https://www.agibot.com.cn/"},
+        {"name": "精灵 G2", "date": "2026", "fact_zh": "2026年12月官网称精灵G2“入职”西门子，推进工业部署。", "source": "https://www.agibot.com.cn/"},
+        {"name": "GO-2（Genie Operator-2）", "date": "2026-04-09", "fact_zh": "新一代具身基座大模型，在智元AI发布周期间发布。", "source": "https://news.qq.com/rain/a/20260409A07LKR00"},
+        {"name": "AgiBot World / GO-1", "date": "2025-03", "fact_zh": "开源大规模操作平台，含100万条以上轨迹、217个任务、5类场景，并基于数据提出GO-1模型。", "source": "https://arxiv.org/abs/2503.06669"},
+        {"name": "灵犀X2 / 酷拓D1 Max / 绝尘C5 / 临界点灵巧手", "date": "2026", "fact_zh": "官网产品矩阵覆盖交互人形、四足、清洁与灵巧手部件。", "source": "https://www.agibot.com.cn/"}
+      ],
+      "deployments": [
+        {"customer": "长隆集团（横琴长隆飞船乐园）", "fact_zh": "第20000台远征A3 Ultra在该乐园下线并交付长隆，园区超300台智元机器人常态化上岗。", "scale": "300+台在园", "date": "2026-09-24", "tier": "paid", "source": "https://finance.sina.com.cn/tech/discovery/2026-09-24/doc-inisxhnx5257754.shtml"},
+        {"customer": "西门子", "fact_zh": "官网2026年12月8日发布“智元精灵G2入职西门子”，称加速全球伙伴工业部署。", "scale": "未披露", "date": "2026-12-08", "tier": "pilot", "source": "https://www.agibot.com.cn/"},
+        {"customer": "长电科技、华天科技", "fact_zh": "官网称联合推进芯片封测/芯片制造环节的具身智能端到端方案。", "scale": "未披露", "date": "2026-11", "tier": "pilot", "source": "https://www.agibot.com.cn/news"}
+      ],
+      "money": [
+        {"date": "2026-12-01", "item_zh": "完成数十亿元新融资，估值超600亿元；2026年7月已启动港股上市筹备", "value": "估值超600亿元", "source": "https://finance.sina.com.cn/wm/2026-12-01/doc-inkarhhe3064967.shtml"}
+      ],
+      "openness": {"weights": "partial", "data": "open", "license": "", "note_zh": "AgiBot World数据集与GO-1随论文/仓库开源；GO-2未披露权重开放情况。", "source": "https://arxiv.org/abs/2503.06669"},
+      "numbers": [
+        {"label_zh": "累计下线整机", "value": "20000", "unit": "台", "date": "2026-09-24", "source": "https://www.agibot.com.cn/"},
+        {"label_zh": "开源数据集轨迹数", "value": "100万+", "unit": "条", "date": "2025-03", "source": "https://arxiv.org/abs/2503.06669"},
+        {"label_zh": "AgiBot World任务数", "value": "217", "unit": "个", "date": "2025-03", "source": "https://arxiv.org/abs/2503.06669"},
+        {"label_zh": "最新估值", "value": "600+", "unit": "亿元", "date": "2026-12", "source": "https://finance.sina.com.cn/wm/2026-12-01/doc-inkarhhe3064967.shtml"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://www.agibot.com.cn/", "publisher": "智元机器人官网", "title": "智元机器人首页", "date": "2026-12", "type": "official", "grade": "A", "quote": "第20000台通用具身机器人量产下线"},
+        {"url": "https://www.agibot.com.cn/news", "publisher": "智元机器人官网", "title": "智元精灵G2「入职」西门子", "date": "2026-12-08", "type": "official", "grade": "A", "quote": "智元精灵G2「入职」西门子"},
+        {"url": "https://arxiv.org/abs/2503.06669", "publisher": "arXiv", "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform", "date": "2025-03", "type": "paper", "grade": "A", "quote": "over 1 million trajectories across 217 tasks"},
+        {"url": "https://finance.sina.com.cn/wm/2026-12-01/doc-inkarhhe3064967.shtml", "publisher": "新浪财经", "title": "智元完成新融资，估值超600亿元", "date": "2026-12-01", "type": "media", "grade": "B", "quote": "估值超600亿元"},
+        {"url": "https://finance.sina.com.cn/tech/discovery/2026-09-24/doc-inisxhnx5257754.shtml", "publisher": "新浪科技", "title": "刷新全球量产纪录！智元第20000台具身智能机器人下线", "date": "2026-09-24", "type": "media", "grade": "B", "quote": "远征A3 Ultra于横琴长隆飞船乐园下线并交付长隆集团"}
+      ],
+      "failure_or_counter_zh": "2万台里程碑的客户与园区细节仅见于媒体稿（新浪该篇标注“AI生成”），公司官网只给出台数未给客户；收入与毛利未披露，600亿元估值缺乏财务锚点；港股上市筹备2026年7月启动，截至12月未见递表公开记录。",
+      "confidence": "medium"
+    },
+    {
+      "id": "galbot",
+      "name_zh": "银河通用",
+      "name_en": "Galbot",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "北京",
+      "founded": "2023-05",
+      "one_line_zh": "以AstraBrain全身模型驱动零售药店闭环，单店日均履约400-500单。",
+      "products_models": [
+        {"name": "Galbot G1", "date": "2024-2025", "fact_zh": "轮式双臂药店机器人，可识别处理上万种商品，完成取药、核验、打包、入柜全流程。", "source": "https://www.thepaper.cn/newsDetail_forward_34179567"},
+        {"name": "AstraBrain（WAM/WBC/Dex）", "date": "2026", "fact_zh": "官网称其为全球首个集大脑—小脑—神经控制于一体的全身端到端具身大模型。", "source": "https://www.galbot.com/"},
+        {"name": "银河星仔", "date": "2026-09-03", "fact_zh": "官网称全球首个原生智能体机器人，处于预订阶段。", "source": "https://www.galbot.com/"}
+      ],
+      "deployments": [
+        {"customer": "老百姓大药房（上海徐汇虹漕路店）", "fact_zh": "即时零售智慧药房方案投入常态化商业运营，24小时药品零售，日均履约400-500单，单均68秒，拣货准确率100%。", "scale": "单店1台，日均400-500单", "date": "2026-09", "tier": "paid", "source": "https://www.thepaper.cn/newsDetail_forward_34179567"}
+      ],
+      "money": [],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "模型与数据均未开放，走“通用大模型+场景闭环”的自研路线。", "source": "https://www.galbot.com/"},
+      "numbers": [
+        {"label_zh": "单店日均履约", "value": "400-500", "unit": "单/日", "date": "2026-09", "source": "https://www.thepaper.cn/newsDetail_forward_34179567"},
+        {"label_zh": "单均作业时效", "value": "68", "unit": "秒", "date": "2026-09", "source": "https://www.thepaper.cn/newsDetail_forward_34179567"},
+        {"label_zh": "拣货准确率", "value": "100", "unit": "%", "date": "2026-09", "source": "https://www.thepaper.cn/newsDetail_forward_34179567"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://www.thepaper.cn/newsDetail_forward_34179567", "publisher": "澎湃新闻", "title": "24小时营业、日均400单、准确率100%：银河通用机器人与药师“搭档上岗”", "date": "2026-09-30", "type": "media", "grade": "B", "quote": "在老百姓大药房上海徐汇区虹漕路店投入常态化商业运营"},
+        {"url": "https://www.galbot.com/", "publisher": "银河通用官网", "title": "Galbot 银河通用机器人", "date": "2026-12", "type": "official", "grade": "A", "quote": "全球首个原生智能体机器人『银河星仔』火热预订中"},
+        {"url": "https://www.galbot.com/news", "publisher": "银河通用官网", "title": "银河通用落地上海老百姓大药房", "date": "2026-09-28", "type": "official", "grade": "A", "quote": "银河通用落地上海老百姓大药房"}
+      ],
+      "failure_or_counter_zh": "可验证的付费场景目前只有单店单台，规模仍属试点级；“日均400-500单”为企业自报口径，无第三方核验；官网高调宣传“全球唯一实现机器人自主打网球”等演示，与商业收入关联弱。",
+      "confidence": "medium"
+    },
+    {
+      "id": "robotera",
+      "name_zh": "星动纪元",
+      "name_en": "Robotera",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "北京",
+      "founded": "2023",
+      "one_line_zh": "清华持股的全栈自研整机商，靠ERA-42端到端模型与灵巧手交付头部科技客户。",
+      "products_models": [
+        {"name": "ERA-42", "date": "2024-12", "fact_zh": "端到端原生机器人大模型，配合五指灵巧手XHAND1，可驱动手部完成百余种任务。", "source": "https://www.36kr.com/p/3091124924840070"},
+        {"name": "星动XHAND1", "date": "2024-12", "fact_zh": "自研五指灵巧手，与ERA-42配套实现单模型驱动手部操作。", "source": "https://www.36kr.com/p/3091124924840070"}
+      ],
+      "deployments": [
+        {"customer": "全球市值TOP10科技公司中的9家", "fact_zh": "官网称全球市值TOP10科技公司中9家为其客户，并已实现产品规模化交付。", "scale": "9家头部客户（未披露台数）", "date": "2026", "tier": "paid", "source": "https://www.robotera.com/"}
+      ],
+      "money": [
+        {"date": "2025-11-20", "item_zh": "完成近10亿元A+轮融资，吉利资本领投，总订单额破5亿元", "value": "近10亿元", "source": "https://www.cyzone.cn/article/816391.html"},
+        {"date": "2025", "item_zh": "公司官网披露已完成近5亿元A轮融资", "value": "近5亿元", "source": "https://www.robotera.com/"}
+      ],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "主打软硬件全栈自研，ERA-42权重未公开；与斯坦福团队合作的Ctrl-World世界模型曾参与公开榜单。", "source": "https://www.robotera.com/"},
+      "numbers": [
+        {"label_zh": "A+轮融资", "value": "近10", "unit": "亿元", "date": "2025-11", "source": "https://www.cyzone.cn/article/816391.html"},
+        {"label_zh": "累计订单额", "value": "5+", "unit": "亿元", "date": "2025-11", "source": "https://www.cyzone.cn/article/816391.html"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://www.robotera.com/", "publisher": "星动纪元官网", "title": "北京星动纪元｜行业唯一软硬件全栈自研具身智能", "date": "2026-12", "type": "official", "grade": "A", "quote": "全球市值TOP10科技公司中9家为其客户"},
+        {"url": "https://www.cyzone.cn/article/816391.html", "publisher": "创业邦", "title": "星动纪元获近10亿元A+轮融资，吉利资本领投", "date": "2025-11-20", "type": "media", "grade": "B", "quote": "近10亿元A+轮融资"},
+        {"url": "https://www.36kr.com/p/3091124924840070", "publisher": "36氪", "title": "星动纪元发布端到端原生机器人大模型ERA-42", "date": "2024-12", "type": "media", "grade": "B", "quote": "端到端原生机器人大模型ERA-42"}
+      ],
+      "failure_or_counter_zh": "客户以“全球市值TOP10中的9家”表述，未点名亦未披露台数与金额，无法核验复购；2026年“二季度千台级交付、增速300%”仅见于自媒体，公司官网未确认。",
+      "confidence": "medium"
+    },
+    {
+      "id": "astribot",
+      "name_zh": "星尘智能",
+      "name_en": "Astribot",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "深圳",
+      "founded": "2022",
+      "one_line_zh": "全球首个量产绳驱AI机器人，半年融4轮、2026年10月估值150亿元。",
+      "products_models": [
+        {"name": "Astribot S1", "date": "2024-08", "fact_zh": "轮式双臂全能操作机器人，首创面向AI的软硬件一体化架构（DFAI）。", "source": "https://www.astribot.com/"},
+        {"name": "Lumo-1", "date": "2025-12", "fact_zh": "VLA模型，配合S1迭代。", "source": "https://www.tmtpost.com/8167619.html"},
+        {"name": "Lumo-2", "date": "2026-07", "fact_zh": "WMA（世界模型）方向模型，2026年7月发布。", "source": "https://www.tmtpost.com/8167619.html"}
+      ],
+      "deployments": [],
+      "money": [
+        {"date": "2026-10", "item_zh": "完成10亿元新一轮融资，投控东海（深投控）领投，投后估值150亿元", "value": "10亿元/估值150亿元", "source": "https://www.tmtpost.com/8167619.html"},
+        {"date": "2026-06", "item_zh": "B轮系列融资总额超10亿元，估值首次突破百亿元", "value": "10亿元+/估值100亿元", "source": "https://news.qq.com/rain/a/20261013A04SH700"}
+      ],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "未开源模型；核心资产为绳驱本体与遥操作采集的真实操作数据。", "source": "https://www.astribot.com/"},
+      "numbers": [
+        {"label_zh": "最新投后估值", "value": "150", "unit": "亿元", "date": "2026-10", "source": "https://www.tmtpost.com/8167619.html"},
+        {"label_zh": "半年融资轮次", "value": "4", "unit": "轮", "date": "2026-10", "source": "https://www.tmtpost.com/8167619.html"},
+        {"label_zh": "S1量产时间", "value": "2025-06", "unit": "月", "date": "2025-06", "source": "https://www.tmtpost.com/8167619.html"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://www.tmtpost.com/8167619.html", "publisher": "钛媒体", "title": "绳驱具身独角兽星尘智能再融10亿，投后估值150亿", "date": "2026-10-14", "type": "media", "grade": "B", "quote": "完成10亿元新一轮融资，投后估值达150亿元"},
+        {"url": "https://www.astribot.com/", "publisher": "星尘智能官网", "title": "星尘智能S1", "date": "2026-12", "type": "official", "grade": "A", "quote": "首创面向AI（Design for AI，DFAI）的软硬件一体化系统架构"},
+        {"url": "https://news.qq.com/rain/a/20261013A04SH700", "publisher": "腾讯新闻", "title": "星尘智能再获10亿融资、半年融4轮", "date": "2026-10-13", "type": "media", "grade": "B", "quote": "半年4轮融资"}
+      ],
+      "failure_or_counter_zh": "绳驱路线被自家投资方媒体描述为“更小众、成熟度也相对更低”；无公开付费客户与部署规模，估值主要靠融资节奏支撑而非收入。",
+      "confidence": "medium"
+    },
+    {
+      "id": "fourier",
+      "name_zh": "傅利叶",
+      "name_en": "Fourier Intelligence",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "上海",
+      "founded": "2015",
+      "one_line_zh": "从康复机器人延伸到康养人形，GR-3主打情感交互与医疗场景。",
+      "products_models": [
+        {"name": "GR-3", "date": "2025-07", "fact_zh": "第三代交互型“Care-bot”人形，搭载全感交互系统（视觉/听觉/触觉融合），2025年10月起交付。", "source": "https://www.fftai.com/grx/gr3"},
+        {"name": "GR-1 / GR-2", "date": "2023-2024", "fact_zh": "前两代人形，作为GR系列基础机型。", "source": "https://www.fftai.com/"}
+      ],
+      "deployments": [
+        {"customer": "康复与康养机构", "fact_zh": "官网定位以机器人为核心的康复与康养解决方案，GR-3面向社交陪伴与辅助陪护。", "scale": "未披露", "date": "2026", "tier": "paid", "source": "https://www.fftai.com/"}
+      ],
+      "money": [],
+      "openness": {"weights": "closed", "data": "partial", "license": "", "note_zh": "2025年3月开源康复数据集ActionNet；人形模型与权重未开放。", "source": "https://www.fftai.com/"},
+      "numbers": [],
+      "video": [],
+      "sources": [
+        {"url": "https://www.fftai.com/grx/gr3", "publisher": "傅利叶官网", "title": "GR-3 Series", "date": "2026", "type": "official", "grade": "A", "quote": "傅利叶 FOURIER | 以机器人科技赋能生活"},
+        {"url": "https://www.fftai.com/", "publisher": "傅利叶官网", "title": "Fourier", "date": "2026", "type": "official", "grade": "A", "quote": "Fourier is dedicated to creating human-centered robots"}
+      ],
+      "failure_or_counter_zh": "官网以品牌叙事为主，未披露GR-3交付台数、客户名单与收入；2026年融资与估值无一手信源可查，公司也未进入2026年上市申报名单。",
+      "confidence": "low"
+    },
+    {
+      "id": "engineai",
+      "name_zh": "众擎机器人",
+      "name_en": "EngineAI",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "深圳",
+      "founded": "2023-10",
+      "one_line_zh": "以高动态运动演示出圈，2026年4月完成2亿美元B轮、估值破百亿。",
+      "products_models": [
+        {"name": "SE01", "date": "2024", "fact_zh": "全尺寸人形，官网称全球首例实现拟人步态的全尺寸通用人形，航空级铝材机身、全栈自研关节。", "source": "https://www.engineai.com.cn/product-se01.html"},
+        {"name": "PM01", "date": "2024-12", "fact_zh": "138cm、24自由度、峰值扭矩130N·m，可完成前空翻与“斧头舞”，硬件接口与训练部署代码开放。", "source": "https://www.engineai.com.cn/product-pm01"},
+        {"name": "T800", "date": "2026", "fact_zh": "1.73米级人形，2026年9月在上海宝山体育馆进行铁笼格斗演示，视频被马斯克转发。", "source": "https://www.toutiao.com/article/7687467774548918818/"}
+      ],
+      "deployments": [
+        {"customer": "科研教育与开发者", "fact_zh": "PM01定位科研教育与工业制造，提供底层硬件接口与训练部署代码。", "scale": "未披露", "date": "2025-2026", "tier": "paid", "source": "https://www.engineai.com.cn/product-pm01"},
+        {"customer": "格斗演示（上海宝山体育馆）", "fact_zh": "两台T800进行铁笼格斗表演，属品牌演示性质。", "scale": "2台", "date": "2026-09-19", "tier": "demo", "source": "https://www.toutiao.com/article/7687467774548918818/"}
+      ],
+      "money": [
+        {"date": "2026-04", "item_zh": "完成2亿美元B轮融资，河南投资集团汇融基金与立讯精密联合领投，估值突破100亿元", "value": "2亿美元/估值100亿元+", "source": "https://news.pedaily.cn/202604/562596.shtml"}
+      ],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "PM01定位“全开放通用具身智能体”，开放硬件接口与训练部署代码，但模型权重未开源。", "source": "https://www.engineai.com.cn/product-pm01"},
+      "numbers": [
+        {"label_zh": "B轮融资", "value": "2", "unit": "亿美元", "date": "2026-04", "source": "https://news.pedaily.cn/202604/562596.shtml"},
+        {"label_zh": "PM01身高", "value": "138", "unit": "cm", "date": "2024-12", "source": "https://www.engineai.com.cn/product-pm01"},
+        {"label_zh": "PM01全身自由度", "value": "24", "unit": "个", "date": "2024-12", "source": "https://www.engineai.com.cn/product-pm01"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://www.engineai.com.cn/product-pm01", "publisher": "众擎机器人官网", "title": "PM01 全开放通用具身智能体", "date": "2026", "type": "official", "grade": "A", "quote": "全身24个自由度"},
+        {"url": "https://www.engineai.com.cn/product-se01.html", "publisher": "众擎机器人官网", "title": "SE01 全球首例拟人步态全尺寸通用人形机器人", "date": "2026", "type": "official", "grade": "A", "quote": "全球首例实现拟人步态的全尺寸通用人形机器人"},
+        {"url": "https://news.pedaily.cn/202604/562596.shtml", "publisher": "投资界", "title": "众擎机器人完成2亿美元B轮融资，估值破百亿", "date": "2026-04-10", "type": "media", "grade": "B", "quote": "众擎机器人完成2亿美元B轮融资，估值破百亿"}
+      ],
+      "failure_or_counter_zh": "出圈靠前空翻、斧头舞、铁笼格斗等演示，公开信源里没有付费客户名单与交付台数；8轮融资累计超20亿元而商业化收入未披露，估值与收入脱节。",
+      "confidence": "medium"
+    },
+    {
+      "id": "booster",
+      "name_zh": "加速进化",
+      "name_en": "Booster Robotics",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "北京",
+      "founded": "2023",
+      "one_line_zh": "以机器人足球为入口做开发者平台，2026年RoboCup包揽双足人形全部金牌。",
+      "products_models": [
+        {"name": "Booster T1", "date": "2025", "fact_zh": "全尺寸人形，清华火神队用其夺2026年RoboCup人形Large组冠军。", "source": "https://cn.chinadaily.com.cn/a/202607/06/WS6a4aeaa9a310d709c2fbbe48.html"},
+        {"name": "Booster K1", "date": "2025-10", "fact_zh": "95cm、19.5kg、22自由度、行走2m/s，定位具身开发入门平台，教育版与专业版带5Ah磁吸电池。", "source": "https://www.booster.tech/cn/booster-k1/"},
+        {"name": "Booster T2", "date": "2026", "fact_zh": "2026年机器人运动会开幕式上80台T2拼出“BEIJING”。", "source": "https://www.booster.tech/cn/"}
+      ],
+      "deployments": [
+        {"customer": "清华火神队 / 武大 / 德国B-Human", "fact_zh": "2026年RoboCup仁川，火神队用T1以6:2卫冕人形Large组；加速进化称包揽双足人形全部组别金牌。", "scale": "多支赛队", "date": "2026-07-05", "tier": "paid", "source": "https://cn.chinadaily.com.cn/a/202607/06/WS6a4aeaa9a310d709c2fbbe48.html"},
+        {"customer": "世界人形机器人运动会", "fact_zh": "80台T2在2026年运动会开幕式拼出“BEIJING”。", "scale": "80台", "date": "2026", "tier": "demo", "source": "https://www.booster.tech/cn/"}
+      ],
+      "money": [],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "开放Python/C++ SDK与开箱即用Agent，支持教学科研二次开发；本体与模型权重未开源。", "source": "https://www.booster.tech/cn/booster-k1/"},
+      "numbers": [
+        {"label_zh": "K1全身自由度", "value": "22", "unit": "个", "date": "2025-10", "source": "https://www.booster.tech/cn/booster-k1/"},
+        {"label_zh": "K1整机重量", "value": "19.5", "unit": "kg", "date": "2025-10", "source": "https://www.booster.tech/cn/booster-k1/"},
+        {"label_zh": "RoboCup 2026决赛比分", "value": "6:2", "unit": "—", "date": "2026-07-05", "source": "https://cn.chinadaily.com.cn/a/202607/06/WS6a4aeaa9a310d709c2fbbe48.html"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://www.booster.tech/cn/booster-k1/", "publisher": "加速进化官网", "title": "Booster K1 具身开发入门平台", "date": "2026", "type": "official", "grade": "A", "quote": "全身自由度 22个"},
+        {"url": "https://www.booster.tech/cn/", "publisher": "加速进化官网", "title": "加速进化 Booster Robotics", "date": "2026", "type": "official", "grade": "A", "quote": "80 台加速进化 T2 在2026年运动会开幕式上拼出"},
+        {"url": "https://cn.chinadaily.com.cn/a/202607/06/WS6a4aeaa9a310d709c2fbbe48.html", "publisher": "中国日报", "title": "成功卫冕！中国队夺得2026年RoboCup机器人世界杯冠军", "date": "2026-07-06", "type": "media", "grade": "B", "quote": "决赛中以6∶2击败农大山海队，成功卫冕人形组世界冠军"}
+      ],
+      "failure_or_counter_zh": "赛事冠军带来的是品牌与开发者生态，不等于商业收入；无融资、营收与出货数据公开，K1的2.99万元起售价仅见于媒体，官网未标价。",
+      "confidence": "medium"
+    },
+    {
+      "id": "deep-robotics",
+      "name_zh": "云深处科技",
+      "name_en": "Deep Robotics",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "杭州",
+      "founded": "2017",
+      "one_line_zh": "四足巡检龙头，2026年5月科创板IPO获受理，2025年营收3.4亿元转盈利。",
+      "products_models": [
+        {"name": "绝影X30 / X50", "date": "2023-2025", "fact_zh": "行业级四足机器人，X50主打更大负载与更强通行，是电力与应急巡检主力。", "source": "https://www.deeprobotics.cn/"},
+        {"name": "DR02", "date": "2026", "fact_zh": "行业级全天候人形机器人，官网列为主推产品之一。", "source": "https://www.deeprobotics.cn/"},
+        {"name": "山猫M20 / M20S", "date": "2026-04-27", "fact_zh": "轮足机器人，M20S在负载、防护、速度三项核心性能上升级。", "source": "https://news.qq.com/rain/a/20260518A09Y5Z00"}
+      ],
+      "deployments": [
+        {"customer": "电力、应急消防、水利等to B客户", "fact_zh": "招股书与官网定位电力巡检、应急消防等to B场景，四足与轮足为主要形态。", "scale": "未披露", "date": "2025-2026", "tier": "paid", "source": "https://news.qq.com/rain/a/20260518A09Y5Z00"}
+      ],
+      "money": [
+        {"date": "2026-05-18", "item_zh": "科创板IPO获受理，拟融资25.03亿元", "value": "25.03亿元", "source": "https://news.qq.com/rain/a/20260518A09Y5Z00"},
+        {"date": "2025-12-23", "item_zh": "启动上市辅导，2026年5月1日提交辅导工作完成报告", "value": "—", "source": "https://news.qq.com/rain/a/20260518A09Y5Z00"}
+      ],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "未开源模型与数据，走行业解决方案+自研关节部件路线。", "source": "https://www.deeprobotics.cn/"},
+      "numbers": [
+        {"label_zh": "2025年营业收入", "value": "3.4", "unit": "亿元", "date": "2025", "source": "https://news.qq.com/rain/a/20260518A09Y5Z00"},
+        {"label_zh": "2025年归母净利润", "value": "2868.4", "unit": "万元", "date": "2025", "source": "https://news.qq.com/rain/a/20260518A09Y5Z00"},
+        {"label_zh": "2024年营业收入", "value": "1.03", "unit": "亿元", "date": "2024", "source": "https://news.qq.com/rain/a/20260518A09Y5Z00"},
+        {"label_zh": "三年累计研发投入占累计营收", "value": "31.52", "unit": "%", "date": "2025", "source": "https://news.qq.com/rain/a/20260518A09Y5Z00"},
+        {"label_zh": "2026H1归母净利润", "value": "-880.63", "unit": "万元", "date": "2026-06-30", "source": "https://stock.10jqka.com.cn/20260928/c680334213.shtml"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://www.deeprobotics.cn/", "publisher": "云深处科技官网", "title": "云深处科技股份有限公司", "date": "2026-12", "type": "official", "grade": "A", "quote": "DR02 行业级全天候人形机器人"},
+        {"url": "https://news.qq.com/rain/a/20260518A09Y5Z00", "publisher": "腾讯新闻（凤凰网科技）", "title": "云深处科技IPO获受理 拟融资25.03亿元", "date": "2026-05-18", "type": "media", "grade": "B", "quote": "公司2025年度营业收入为3.4亿元"},
+        {"url": "https://stock.10jqka.com.cn/20260928/c680334213.shtml", "publisher": "同花顺财经（北京商报）", "title": "云深处科创板IPO更新财务资料，2026年上半年实现净利-880.63万元", "date": "2026-09-28", "type": "media", "grade": "B", "quote": "2026年上半年实现净利-880.63万元"}
+      ],
+      "failure_or_counter_zh": "2026年上半年由盈转亏（归母净利-880.63万元），收入结构仍以四足巡检为主；人形DR02尚无量产与客户证据；IPO于2026年7月27日进入问询，截至12月未见上市。",
+      "confidence": "high"
+    },
+    {
+      "id": "dobot",
+      "name_zh": "越疆科技",
+      "name_en": "Dobot",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "深圳",
+      "founded": "2015",
+      "one_line_zh": "协作机器人公司跨界全尺寸人形，Atom已进入第三批量产交付。",
+      "products_models": [
+        {"name": "Dobot Atom", "date": "2025-2026", "fact_zh": "全尺寸人形，28个上肢自由度端到端操作、直膝行走降能耗42%，分Max/Trainer/D-数据采集版。", "source": "https://www.dobot.cn/products/humanoid-robots/dobot-atom.html"},
+        {"name": "ROM-1", "date": "2025", "fact_zh": "机器人操作模型1代，1亿参数、24Hz端到端控制，融合基础模型与垂直行业模型。", "source": "https://www.dobot.cn/products/humanoid-robots/dobot-atom.html"}
+      ],
+      "deployments": [
+        {"customer": "车厂装配、连锁咖啡/药店", "fact_zh": "Atom面向车厂组装备料、咖啡店制饮、连锁药店夜间取药等连续作业场景，2026年2月开启第三批量产交付。", "scale": "第三批（未披露台数）", "date": "2026-02", "tier": "paid", "source": "https://www.21jingji.com/article/20260204/herald/7f3f3d9c4b3c27ab0043cd9a6179c0e5.html"}
+      ],
+      "money": [
+        {"date": "2026-08-18", "item_zh": "已为港股上市公司（02432.HK），宇树上市公告书披露其2025年营收4.92亿元、市值99.02亿元（截至2026-08-05）", "value": "2025年营收4.92亿元", "source": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_J0IT.pdf"}
+      ],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "提供产品手册与行业方案，模型与数据未开源。", "source": "https://www.dobot.cn/products/humanoid-robots/dobot-atom.html"},
+      "numbers": [
+        {"label_zh": "2025年营业收入", "value": "4.92", "unit": "亿元", "date": "2025", "source": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_J0IT.pdf"},
+        {"label_zh": "Atom上肢自由度", "value": "28", "unit": "个", "date": "2025", "source": "https://www.dobot.cn/products/humanoid-robots/dobot-atom.html"},
+        {"label_zh": "直膝行走能耗降幅", "value": "42", "unit": "%", "date": "2025", "source": "https://www.dobot.cn/products/humanoid-robots/dobot-atom.html"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://www.dobot.cn/products/humanoid-robots/dobot-atom.html", "publisher": "越疆科技官网", "title": "Dobot Atom 全尺寸通用具身智能人形机器人", "date": "2026", "type": "official", "grade": "A", "quote": "28个上肢自由度的端到端自主推理操作"},
+        {"url": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_J0IT.pdf", "publisher": "上海证券交易所", "title": "宇树科技上市公告书（可比公司表，含越疆02432.HK）", "date": "2026-08-18", "type": "filing", "grade": "A", "quote": "4.92"},
+        {"url": "https://www.21jingji.com/article/20260204/herald/7f3f3d9c4b3c27ab0043cd9a6179c0e5.html", "publisher": "21世纪经济报道", "title": "越疆第三批人形机器人ATOM量产交付", "date": "2026-02-04", "type": "media", "grade": "B", "quote": "第三批全尺寸工业人形机器人ATOM的2026年量产交付"}
+      ],
+      "failure_or_counter_zh": "人形业务相对2025年4.92亿元总营收仍是小头，交付以“批次”表述而非台数与客户名；协作机器人主业增速与人形投入的摊薄关系未披露。",
+      "confidence": "medium"
+    },
+    {
+      "id": "xiaomi",
+      "name_zh": "小米",
+      "name_en": "Xiaomi",
+      "kind": "company",
+      "layer": "brain",
+      "region": "中国",
+      "country": "中国",
+      "hq": "北京",
+      "founded": "2010",
+      "one_line_zh": "以开源VLA模型切入具身大脑，Xiaomi-Robotics-0/1两代模型对外发布。",
+      "products_models": [
+        {"name": "Xiaomi-Robotics-0", "date": "2026-02", "fact_zh": "47亿参数VLA模型，LIBERO平均成功率98.7%，可在消费级显卡实时推理，代码与后训练流程开源。", "source": "https://robotics.xiaomi.com/xiaomi-robotics-0.html"},
+        {"name": "Xiaomi-Robotics-1", "date": "2026", "fact_zh": "机器人基础模型，训练数据含超10万小时真实操作轨迹，面向未见环境下的移动操作。", "source": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-1"},
+        {"name": "CyberOne（铁大）", "date": "2022-08", "fact_zh": "小米首款全尺寸人形，后续代际与工厂落地情况本轮未取得一手确认。", "source": "https://robotics.xiaomi.com/"}
+      ],
+      "deployments": [],
+      "money": [],
+      "openness": {"weights": "partial", "data": "partial", "license": "", "note_zh": "Xiaomi-Robotics-0公开代码与后训练方案；训练数据约2亿时间步机器人轨迹+8000万视觉语言样本，部分来自开源数据集与遥操作自采。", "source": "https://robotics.xiaomi.com/xiaomi-robotics-0.html"},
+      "numbers": [
+        {"label_zh": "Xiaomi-Robotics-0参数量", "value": "4.7", "unit": "B", "date": "2026-02", "source": "https://robotics.xiaomi.com/xiaomi-robotics-0.html"},
+        {"label_zh": "LIBERO平均成功率", "value": "98.7", "unit": "%", "date": "2026-02", "source": "https://robotics.xiaomi.com/xiaomi-robotics-0.html"},
+        {"label_zh": "Xiaomi-Robotics-1训练数据", "value": "100K+", "unit": "小时", "date": "2026", "source": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-1"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://robotics.xiaomi.com/xiaomi-robotics-0.html", "publisher": "小米机器人官网", "title": "Xiaomi-Robotics-0", "date": "2026", "type": "official", "grade": "A", "quote": "98.7% on LIBERO"},
+        {"url": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-1", "publisher": "GitHub（小米机器人）", "title": "Xiaomi-Robotics-1", "date": "2026", "type": "official", "grade": "A", "quote": "over 100K hours of real-world manipulation trajectories"}
+      ],
+      "failure_or_counter_zh": "模型指标亮眼但无付费部署与出货数据；CyberOne进厂“连续3小时、成功率90.2%”等说法只出现在自媒体，官方页面本轮无法访问，未采纳。",
+      "confidence": "medium"
+    },
+    {
+      "id": "xpeng-iron",
+      "name_zh": "小鹏 IRON",
+      "name_en": "XPeng IRON",
+      "kind": "company",
+      "layer": "body",
+      "region": "中国",
+      "country": "中国",
+      "hq": "广州",
+      "founded": "2014",
+      "one_line_zh": "车规复用的高阶人形，2026年车展上岗，量产时点已推到2027年1月。",
+      "products_models": [
+        {"name": "IRON", "date": "2024-11", "fact_zh": "高阶通用人形，76自由度、1500+触点、3颗自研图灵芯片2250 TOPS，搭载IRON VLM支持十余种语言。", "source": "https://www.xiaopeng.com/news/company_news/5627.html"}
+      ],
+      "deployments": [
+        {"customer": "小鹏门店与展台", "fact_zh": "2026广州车展8台IRON首次公开亮相并“上岗”，承担迎宾接待、展区导览、车辆讲解。", "scale": "8台", "date": "2026-11-27", "tier": "pilot", "source": "https://www.xiaopeng.com/news/company_news/5627.html"}
+      ],
+      "money": [],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "全栈自研、车规复用（图灵芯片、物理世界基座模型），不对第三方开放。", "source": "https://www.xiaopeng.com/news/company_news/5627.html"},
+      "numbers": [
+        {"label_zh": "IRON全身自由度", "value": "76", "unit": "个", "date": "2026-11", "source": "https://www.xiaopeng.com/news/company_news/5627.html"},
+        {"label_zh": "有效算力", "value": "2250", "unit": "TOPS", "date": "2026-11", "source": "https://www.xiaopeng.com/news/company_news/5627.html"},
+        {"label_zh": "触点数", "value": "1500+", "unit": "个", "date": "2026-11", "source": "https://www.xiaopeng.com/news/company_news/5627.html"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://www.xiaopeng.com/news/company_news/5627.html", "publisher": "小鹏集团官网", "title": "小鹏集团亮相2026广州车展：高阶通用人形机器人IRON正式上岗并登台演讲", "date": "2026-11-27", "type": "official", "grade": "A", "quote": "2027年1月进入硬件量产阶段"},
+        {"url": "https://www.xiaopeng.com/news/company_news/5627.html", "publisher": "小鹏集团官网", "title": "IRON产品参数", "date": "2026-11-27", "type": "official", "grade": "A", "quote": "全身拥有76个自由度"}
+      ],
+      "failure_or_counter_zh": "量产时点后移：2026年11月官方时间表为2027年1月进入硬件量产、一季度门店实习、二季度对商业客户发布、2027下半年全球上市；此前“2026年工业化量产”的说法只见于百科与媒体转述，未取得公司一手确认。",
+      "confidence": "high"
+    },
+    {
+      "id": "huawei-cloudrobo",
+      "name_zh": "华为",
+      "name_en": "Huawei",
+      "kind": "company",
+      "layer": "deploy",
+      "region": "中国",
+      "country": "中国",
+      "hq": "深圳",
+      "founded": "1987",
+      "one_line_zh": "以云平台而非本体切入，CloudRobo做具身开发全流程与真机调测。",
+      "products_models": [
+        {"name": "CloudRobo", "date": "2026-06-05", "fact_zh": "全流程具身智能开发平台，覆盖资产管理、数据处理、模型训练、部署、评测与真机调测，6月30日公测。", "source": "https://www.huaweicloud.com/product/cloudrobo.html"},
+        {"name": "行业AI梦工厂·具身智能专区", "date": "2026-06-05", "fact_zh": "与CloudRobo同期发布，提供数据合成等一站式能力。", "source": "https://finance.sina.com.cn/tech/shenji/2026-06-05/doc-iniaikay8695810.shtml"}
+      ],
+      "deployments": [
+        {"customer": "五八智能科技", "fact_zh": "华为云称联合五八智能，基于其本体与CloudRobo及VLN大模型研发视觉语言导航系统。", "scale": "未披露", "date": "2026", "tier": "pilot", "source": "https://www.huaweicloud.com/product/cloudrobo.html"},
+        {"customer": "拓斯达", "fact_zh": "华为云具身智能专区案例称拓斯达部署轮式人形机器人做料箱扫码、搬运、码垛闭环。", "scale": "未披露", "date": "2026", "tier": "pilot", "source": "https://www.huaweicloud.com/ai/cloudrobo.html"},
+        {"customer": "乐聚机器人", "fact_zh": "2024年3月双方签署战略合作，探索“盘古大模型+夸父人形机器人”落地。", "scale": "未披露", "date": "2024-03-15", "tier": "pilot", "source": "https://beta.www.lejurobot.com/zh/news/240321-%E5%8D%8E%E4%B8%BA%E4%BA%91%E3%80%81%E4%B9%90%E8%81%9A%E7%AD%BE%E7%BD%B2%E5%90%88%E4%BD%9C"}
+      ],
+      "money": [],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "平台以云服务形式提供，模型与数据在华为云侧，非开源。", "source": "https://www.huaweicloud.com/product/cloudrobo.html"},
+      "numbers": [],
+      "video": [],
+      "sources": [
+        {"url": "https://www.huaweicloud.com/product/cloudrobo.html", "publisher": "华为云", "title": "具身智能开发平台CloudRobo", "date": "2026", "type": "official", "grade": "A", "quote": "具身智能开发平台CloudRobo"},
+        {"url": "https://finance.sina.com.cn/tech/shenji/2026-06-05/doc-iniaikay8695810.shtml", "publisher": "新浪科技", "title": "华为云发布全流程具身智能开发平台CloudRobo，将于6月30日公测", "date": "2026-06-05", "type": "media", "grade": "B", "quote": "将于6月30日公测"}
+      ],
+      "failure_or_counter_zh": "不做本体、不披露客户数量与平台付费规模；公开案例停留在“联合研发/适配”层面，缺少可核验的产线效率数据。",
+      "confidence": "medium"
+    },
+    {
+      "id": "alibaba-qwen-robot",
+      "name_zh": "阿里巴巴（千问）",
+      "name_en": "Alibaba Qwen",
+      "kind": "company",
+      "layer": "brain",
+      "region": "中国",
+      "country": "中国",
+      "hq": "杭州",
+      "founded": "1999",
+      "one_line_zh": "一次发布导航/操作/世界模型三件套，但明确不开放Manip与Nav权重。",
+      "products_models": [
+        {"name": "Qwen-RobotSuite（RobotNav/RobotManip/RobotWorld）", "date": "2026-06-16", "fact_zh": "千问首个完整具身模型系列：Nav统一五类导航任务，Manip做跨机型数据对齐，World以自然语言为动作接口联合训练20余种本体。", "source": "https://qwen.ai/blog?id=qwen-robotsuite"}
+      ],
+      "deployments": [
+        {"customer": "高德“途途”", "fact_zh": "2026年4月高德首款具身机器人产品“途途”亮相，可规避动静态障碍、穿越狭窄通道。", "scale": "未披露", "date": "2026-04", "tier": "demo", "source": "https://www.sohu.com/a/1037725612_122350775"}
+      ],
+      "money": [],
+      "openness": {"weights": "closed", "data": "closed", "license": "", "note_zh": "官方仓库明确：目前没有发布Qwen-RobotManip与Qwen-RobotNav权重的计划；仅提供报告资源。", "source": "https://github.com/QwenLM/Qwen-RobotManip"},
+      "numbers": [
+        {"label_zh": "纳入世界模型联合训练的机器人本体", "value": "20+", "unit": "种", "date": "2026-06", "source": "https://qwen.ai/blog?id=qwen-robotsuite"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://qwen.ai/blog?id=qwen-robotsuite", "publisher": "Qwen 官方博客", "title": "Qwen-RobotSuite：迈向物理世界智能的基础模型套件", "date": "2026-06", "type": "official", "grade": "A", "quote": "Qwen-RobotNav、Qwen-RobotManip与Qwen-RobotWorld"},
+        {"url": "https://github.com/QwenLM/Qwen-RobotManip", "publisher": "GitHub（QwenLM）", "title": "QwenLM/Qwen-RobotManip", "date": "2026", "type": "official", "grade": "A", "quote": "no plan to release the model weights for Qwen-RobotManip or Qwen-RobotNav"}
+      ],
+      "failure_or_counter_zh": "“开源大厂”在具身模型上选择闭源权重，只能通过API/报告获取能力，削弱了其作为公共基础设施的可复用性；落地案例（途途、菜鸟）均为媒体口径，无效率数据。",
+      "confidence": "high"
+    },
+    {
+      "id": "x-square-robot",
+      "name_zh": "自变量机器人",
+      "name_en": "X Square Robot",
+      "kind": "company",
+      "layer": "brain",
+      "region": "中国",
+      "country": "中国",
+      "hq": "深圳",
+      "founded": "2023",
+      "one_line_zh": "端到端具身基础模型+自研本体全栈，两个月融四轮、估值超200亿元。",
+      "products_models": [
+        {"name": "WALL-OSS", "date": "2025-09", "fact_zh": "开源具身基础模型，主打无需下游后训练即可执行多任务；2026年5月迭代WALL-OSS-0.5。", "source": "https://news.qq.com/rain/a/20260529A08L7O00"},
+        {"name": "WALL-B / WALL-WM", "date": "2026", "fact_zh": "公司称2026年发布全球首个世界统一模型；6月发布具事件级预测能力的世界模型WALL-WM。", "source": "https://x2robot.com/oss"},
+        {"name": "量子一号 / 量子二号", "date": "2026", "fact_zh": "自研本体，搭载不同模型进入数采工厂与落地场景。", "source": "https://finance.sina.cn/2026-06-29/detail-iniezxcc0277472.d.html?vt=4"}
+      ],
+      "deployments": [
+        {"customer": "自建数采工厂 + 家庭/物流场景", "fact_zh": "公司称自建数采工厂与数据管线，并已率先在家庭、物流等真实场景落地通用具身技术。", "scale": "未披露", "date": "2026", "tier": "pilot", "source": "https://x2robot.com/oss"}
+      ],
+      "money": [
+        {"date": "2026-06-29", "item_zh": "两个月内连续完成B+、B++、C轮，投后估值超200亿元", "value": "估值超200亿元", "source": "https://finance.sina.cn/2026-06-29/detail-iniezxcc0277472.d.html?vt=4"}
+      ],
+      "openness": {"weights": "open", "data": "partial", "license": "", "note_zh": "WALL-OSS系列开源权重；自研数采设备XR Zero G0与数据管线对外披露但数据未全量开放。", "source": "https://finance.sina.cn/2026-06-29/detail-iniezxcc0277472.d.html?vt=4"},
+      "numbers": [
+        {"label_zh": "投后估值", "value": "200+", "unit": "亿元", "date": "2026-06", "source": "https://finance.sina.cn/2026-06-29/detail-iniezxcc0277472.d.html?vt=4"},
+        {"label_zh": "两个月融资轮次", "value": "4", "unit": "轮", "date": "2026-06", "source": "https://finance.sina.cn/2026-06-29/detail-iniezxcc0277472.d.html?vt=4"}
+      ],
+      "video": [],
+      "sources": [
+        {"url": "https://x2robot.com/oss", "publisher": "自变量机器人官网", "title": "全球首个世界统一模型WALL-B", "date": "2026", "type": "official", "grade": "A", "quote": "2026年公司发布全球首个世界统一模型"},
+        {"url": "https://finance.sina.cn/2026-06-29/detail-iniezxcc0277472.d.html?vt=4", "publisher": "澎湃新闻（新浪转载）", "title": "两个月完成四轮融资！自变量机器人估值超200亿元", "date": "2026-06-29", "type": "media", "grade": "B", "quote": "投后估值超过200亿元"},
+        {"url": "https://news.qq.com/rain/a/20260529A08L7O00", "publisher": "腾讯新闻", "title": "自变量开源机器人大脑，不用微调也能完成多种任务", "date": "2026-05-29", "type": "media", "grade": "B", "quote": "自变量机器人开源了具身基础模型Wall-OSS"}
+      ],
+      "failure_or_counter_zh": "200亿元估值对应的是尚未披露的收入，商业化证据仅“家庭/物流场景落地”一句公司表述；四轮融资在两个月内完成，资本节奏远快于产品验证节奏。",
+      "confidence": "medium"
+    }
+  ],
+  "cross_cutting": {
+    "stats": [
+      {"label_zh": "2026上半年国内具身智能及机器人融资额", "value": "460+", "unit": "亿元", "date": "2026-H1", "scope_zh": "国内，288起融资、226家企业", "source": "https://news.pedaily.cn/202606/565245.shtml", "grade": "B", "quote": "披露融资额超460亿"},
+      {"label_zh": "前5家企业融资额占全行业比重", "value": "37", "unit": "%", "date": "2026-H1", "scope_zh": "千寻智能、曦望、星海图、自变量等5家合计约171亿", "source": "https://news.pedaily.cn/202606/565245.shtml", "grade": "B", "quote": "吞噬了全行业37%的资金"},
+      {"label_zh": "2026年5月融资额环比", "value": "-58.65", "unit": "%", "date": "2026-05", "scope_zh": "高工机器人统计，51起、86亿元", "source": "https://news.qq.com/rain/a/20260615A03KOV00", "grade": "B", "quote": "环比下滑58.65%"},
+      {"label_zh": "2026年至5月累计融资额", "value": "681", "unit": "亿元", "date": "2026-05", "scope_zh": "高工机器人统计，已超2025年全年668亿", "source": "https://news.qq.com/rain/a/20260615A03KOV00", "grade": "B", "quote": "全行业累计融资额就达到681亿元"},
+      {"label_zh": "2026年10月融资额较6月峰值降幅", "value": "-67", "unit": "%", "date": "2026-10", "scope_zh": "新浪财经援引，10月101.05亿元", "source": "https://finance.sina.com.cn/wm/2026-12-01/doc-inkarhhe3064967.shtml", "grade": "B", "quote": "较6月峰值308.92亿元减约67%"},
+      {"label_zh": "政策目标：2026年底形成落地能力", "value": "万台级", "unit": "规模", "date": "2026-06-08", "scope_zh": "工信部与国资委实景实训专项行动，百个以上高价值场景", "source": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f291ccd3da4c47ce95741de63cc088e6.html", "grade": "A", "quote": "带动形成万台级规模落地能力"}
+    ],
+    "trends": [
+      {"title_zh": "整机量产进入万台级竞赛", "evidence_zh": "宇树2025年人形出货超5500台；智元2026年9月第2万台下线；优必选中报称支撑全年万产能。", "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_QY8F.pdf"},
+      {"title_zh": "资本向头部极度集中，Q2后降温", "evidence_zh": "2026上半年460亿元中前5家拿走约171亿；5月融资环比-58.65%，10月融资额较6月峰值降约67%。", "source": "https://news.pedaily.cn/202606/565245.shtml"},
+      {"title_zh": "从演示转向有交易闭环的场景", "evidence_zh": "银河通用药房单店日均400-500单、准确率100%；越疆Atom进入第三批量产交付；智元在乐园/芯片封测上岗。", "source": "https://www.thepaper.cn/newsDetail_forward_34179567"},
+      {"title_zh": "IPO与上市辅导成为主要退出路径", "evidence_zh": "宇树2026-08-19科创板上市；云深处2026-05-18获受理；智元2026-07启动港股筹备；媒体报道超20家具身公司推进上市。", "source": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_J0IT.pdf"},
+      {"title_zh": "标准与监管同步收紧", "evidence_zh": "《人形机器人与具身智能标准体系（2026版）》发布；工信部与国资委启动实景实训专项；媒体称监管提高人形机器人IPO审批门槛。", "source": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f291ccd3da4c47ce95741de63cc088e6.html"}
+    ],
+    "bottlenecks": [
+      {"title_zh": "真实操作数据仍是稀缺资源", "evidence_zh": "AgiBot World以100万条轨迹、217任务成为最大开源数据集，行业仍以此为量级标杆。", "source": "https://arxiv.org/abs/2503.06669"},
+      {"title_zh": "盈利困难，亏损随规模扩大", "evidence_zh": "优必选2026H1仍亏3.39亿元、累计亏损78.2亿元；云深处2026H1由盈转亏880.63万元。", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+      {"title_zh": "客户集中与订单不透明", "evidence_zh": "优必选中报单一客户占收入24%，且未点名工厂客户；星动纪元仅以“TOP10中9家”表述客户。", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf"},
+      {"title_zh": "估值与收入脱节", "evidence_zh": "宇树发行价对应2025年市销率35.89倍、市盈率219.23倍；多家未披露收入的公司估值已达百亿至数百亿。", "source": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_J0IT.pdf"}
+    ],
+    "failures": [
+      {"date": "2026-11-27", "what_zh": "小鹏IRON量产时点后移：官方时间表改为2027年1月进入硬件量产、2027下半年全球上市，此前口径为2026年工业化量产。", "source": "https://www.xiaopeng.com/news/company_news/5627.html", "grade": "A"},
+      {"date": "2026-06-15", "what_zh": "人形融资Q2显著降温：5月融资86亿元，环比下滑58.65%，行业进入紧缩周期。", "source": "https://news.qq.com/rain/a/20260615A03KOV00", "grade": "B"},
+      {"date": "2026-08-28", "what_zh": "优必选仍未盈利：2026H1亏损3.39亿元，累计亏损78.2亿元，单客户占收入24%。", "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801692_c.pdf", "grade": "A"},
+      {"date": "2026-09-28", "what_zh": "云深处2026上半年由盈转亏，归母净利-880.63万元。", "source": "https://stock.10jqka.com.cn/20260928/c680334213.shtml", "grade": "B"}
+    ]
+  },
+  "unverified": [
+    {"claim_zh": "小米CyberOne三代进入北京亦庄汽车工厂压铸车间，连续3小时自主运行、双侧安装成功率90.2%，2026年底目标5万台产能", "tried": "抓取 hurobot.com.cn 相关页返回“网站维护中”；小米官网未见该数据；仅有头条/搜狐等自媒体转述，未采纳"},
+    {"claim_zh": "银河通用2026年完成24亿元融资", "tried": "官网新闻列表与澎湃报道均未给金额；百度聚合页提及24亿元，无一手信源，未写入money"},
+    {"claim_zh": "星动纪元2026年二季度开启千台级批量交付、增速300%，物流分拣峰值1200件/小时", "tried": "官网仅有“规模化交付/9家TOP10客户”表述；千台与1200件仅见头条自媒体，未采纳"},
+    {"claim_zh": "傅利叶2026年融资轮次与估值、GR-3交付台数", "tried": "fftai.com 为前端渲染页，正文不可读；百度百科提及2025年初E系列融资，属C级，未写入"},
+    {"claim_zh": "优必选Walker S2的具体工厂客户名单与在手订单金额", "tried": "通读2026中报全文，仅有工位类型与“单客户占24%”，未点名客户；搜索到比亚迪/东风等说法均为媒体猜测，未采纳"},
+    {"claim_zh": "众擎T800的售价、交付量与客户", "tried": "官网仅SE01/PM01产品页可读，T800仅有铁笼格斗报道；无价格与销量，未写入"},
+    {"claim_zh": "智元第20000台下线报道中的客户与园区细节", "tried": "新浪该篇文末标注“AI生成”，仅作B级引用；公司官网确认台数但未确认客户"},
+    {"claim_zh": "小鹏IRON“2026年工业化量产”的原始承诺（源自2024年AI科技日）", "tried": "仅百度百科与媒体报道转述，未找到小鹏官网2024年原文；本条仅保留2026-11官方新时间表作为证据"},
+    {"claim_zh": "2026上半年融资总额存在多套口径：投资界/IT桔子460亿元、东方财富研报引IT桔子935亿元、高工机器人至5月累计681亿元", "tried": "分别读取 pedaily 原文与高工原文；935亿来自研报摘要无法核对原始口径，未采用，仅在stats中标注460亿与681亿两套"}
+  ]
+}
