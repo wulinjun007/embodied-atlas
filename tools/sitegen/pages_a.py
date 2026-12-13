@@ -111,7 +111,7 @@ def index(entities, trial, wb):
 <section class="section"><div class="wrap">
   <div class="sec-head rv">
     <div><div class="kicker">结构</div><h2>四层，不是一个赛道</h2></div>
-    <p>把「具身智能」当一个整体看，会漏掉真正的瓶颈。拆成四层之后，谁在赚钱、谁在烧钱、谁在定规则，位置立刻不同。数字是本图谱收录的实体数，不是市场规模。</p>
+    <p>把「具身智能」当一个整体看，会漏掉瓶颈本身。拆成四层之后，谁在赚钱、谁在烧钱、谁在定规则，位置立刻不同。数字是本图谱收录的实体数，不是市场规模。</p>
   </div>
   <div class="two-col">
     <div class="rv">%s</div>
@@ -248,15 +248,17 @@ def atlas(entities):
         num = e.get("headline_number") or {}
         numtxt = ("%s %s" % (num.get("value"), num.get("unit") or "")).strip() if num else ""
         cards.append(
-            '<button class="entity" data-entity data-region="%s" data-layer="%s" data-open="%s">'
-            '<span class="top"><span><h4>%s</h4><span class="en">%s</span></span><span class="tag">%s</span></span>'
+            '<article class="entity" data-entity data-region="%s" data-layer="%s" data-open="%s" '
+            'tabindex="0" role="button" aria-label="查看 %s 的详情">'
+            '<div class="top"><div><h4>%s</h4><div class="en">%s</div></div><span class="tag">%s</span></div>'
             '<p class="one">%s</p>'
-            '<span class="foot"><span class="dot %s"></span><span class="small">%d 条来源</span>%s</span>'
-            '</button>' % (
+            '<div class="foot"><span class="dot %s"></span><span class="small">%d 条来源</span>%s</div>'
+            '</article>' % (
                 esc(e.get("region") or ""), esc(e.get("layer") or ""), esc(e.get("id")),
-                esc(e.get("name_zh") or e.get("name_en")), esc(e.get("name_en") or ""),
-                esc(e.get("layer_label") or ""), esc(e.get("one_line_zh") or ""),
-                grade, e.get("src_count", 0),
+                esc(e.get("name_zh") or e.get("name_en")),
+                esc(e.get("name_zh") or e.get("name_en")),
+                esc(e.get("name_en") or ""), esc(e.get("layer_label") or ""),
+                esc(e.get("one_line_zh") or ""), grade, e.get("src_count", 0),
                 ('<span class="small mono">%s</span>' % esc(numtxt)) if numtxt else ""))
 
     payload = json.dumps({e["id"]: e for e in ents}, ensure_ascii=False, separators=(",", ":"))

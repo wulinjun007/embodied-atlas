@@ -78,7 +78,7 @@
   }
 
   document.querySelectorAll("[data-entity]").forEach(function (el) {
-    el.addEventListener("click", function () {
+    function open() {
       var id = el.getAttribute("data-open");
       var e = E[id];
       if (!e) return;
@@ -88,6 +88,10 @@
       drawer.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
       drawer.querySelector(".drawer-inner").scrollTop = 0;
+    }
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); }
     });
   });
   drawer.addEventListener("click", function (ev) { if (ev.target === drawer) close(); });
